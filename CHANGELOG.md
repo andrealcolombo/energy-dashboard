@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-02 | Andrea | Claude | Latest: map of country prices (day-ahead or 7-day average) under the electricity cards |
 | 2026-11-26 | Andrea | Claude | Download link under every chart: the data drawn, as CSV |
 | 2026-11-26 | Andrea | Claude | Flows: table by border visible again; monthly demand chart removed |
 | 2026-11-26 | Andrea | Claude | Country selector larger, on its own row on phones |
@@ -61,6 +62,13 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 "Requested by: Claude" means a fix Claude found and made while working on another request.
 
 ## Details
+
+### 2026-12-02
+
+- **Price map on Latest** (asked by Andrea). Under the three electricity cards, a map of Europe with each country's
+  day-ahead price, coloured from yellow (cheap) to dark red. Chips switch between the latest day and the 7-day average.
+  With the EU27 selected every country is coloured; with one country selected only that one is, the others in grey with
+  their price. Uses the day most countries have (the EU27 average can lag while it waits for the month's demand data).
 
 ### 2026-11-26
 

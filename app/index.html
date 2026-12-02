@@ -107,6 +107,14 @@
       <div class="ti" id="t-w7"><div class="lab">7-day average · <span data-draw="t-w7-per">—</span></div><div class="v"><span data-draw="t-w7" data-source="kpi_power" data-field="avg7" data-where="area=EU27">—</span><span class="u">€/MWh</span></div><div class="c" data-draw="t-w7-chg">—</div></div>
       <div class="ti" id="t-relec"><div class="lab">Household · <span data-draw="t-relec-per">—</span></div><div class="v"><span data-draw="t-relec" data-source="retail_latest" data-field="elec_eur_mwh" data-where="geo=EU27">—</span><span class="u">€/MWh</span></div><div class="c" data-draw="t-relec-chg">—</div></div>
     </div>
+    <div class="row" id="pm-controls">
+      <span class="muted">Map of country prices:</span>
+      <button class="chip" data-pm="day" aria-pressed="true">Day-ahead</button>
+      <button class="chip" data-pm="avg7" aria-pressed="false">7-day average</button>
+      <span class="muted" data-draw="pm-per">—</span>
+    </div>
+    <div class="chart map" id="price-map" data-draw="price-map" data-source="kpi_power geo_europe" role="img" aria-label="Map of EU countries coloured by their day-ahead electricity price"></div>
+    <p class="note wide">With the EU27 selected every country is coloured; with one country selected only that country is, and the others show their price in grey. Luxembourg shares the German price (DE-LU bidding zone). Cyprus and Malta have no day-ahead market.</p>
 
     <h3 id="latest-gas">Gas · wholesale (TTF), storage and household</h3>
     <div class="kpis">
@@ -312,6 +320,7 @@
       <table class="changes">
         <thead><tr><th>Date</th><th>Requested by</th><th>Made by</th><th>Change</th></tr></thead>
         <tbody>
+          <tr><td>2026-12-02</td><td>Andrea</td><td>Claude</td><td>Latest: map of country prices (day-ahead or 7-day average) under the electricity cards</td></tr>
           <tr><td>2026-11-26</td><td>Andrea</td><td>Claude</td><td>Download link under every chart: the data drawn, as CSV</td></tr>
           <tr><td>2026-11-26</td><td>Andrea</td><td>Claude</td><td>Flows: table by border visible again; monthly demand chart removed</td></tr>
           <tr><td>2026-11-26</td><td>Andrea</td><td>Claude</td><td>Country selector larger, on its own row on phones</td></tr>

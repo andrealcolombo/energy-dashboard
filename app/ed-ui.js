@@ -894,3 +894,87 @@ window.EDL = {
     el.append(s0, document.createTextNode(msg)); el.style.display = '';
   });
 })();
+
+// ---------- Latest: price map (day-ahead or 7-day average, by country) ----------
+(function () {
+  const {f} = ED, {row} = EDL;
+  const mode = () => EDS.pm || 'day';
+  const ZONE = {LU: 'DE'}; // Luxembourg is part of the DE-LU bidding zone
+  let geo = null;
+
+  document.querySelectorAll('.ed [data-pm]').forEach((b) => b.addEventListener('click', () => {
+    EDS.pm = b.dataset.pm;
+    document.querySelectorAll('.ed [data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('price-map'); dash.draw('pm-per');
+  }));
+
+  // Price of each country for the chosen measure, on the latest day most countries have
+  // (the EU27 average can lag: it waits for the month's demand data)
+  function values() {
+    const k = dash.data('kpi_power');
+    if (k.status !== 'ok' || !Array.isArray(k.data)) return null;
+    const cs = k.data.filter((r) => r.area !== 'EU27' && !r.area.includes('_'));
+    if (!cs.length) return null;
+    const n = new Map(); cs.forEach((r) => n.set(r.last_date, (n.get(r.last_date) || 0) + 1));
+    let day = null; n.forEach((c, d) => { if (day === null || c > n.get(day) || (c === n.get(day) && d > day)) day = d; });
+    const m = new Map();
+    cs.forEach((r) => {
+      if (r.last_date !== day) return;
+      const v = mode() === 'day' ? r.last_day : r.avg7;
+      if (v !== null && Number.isFinite(+v)) m.set(r.area, +v);
+    });
+    return {m, day};
+  }
+  const per = (v) => (mode() === 'day' ? ED.dayFmt(ED.parseDay(v.day)) : '7 days to ' + ED.dayFmt(ED.parseDay(v.day)));
+
+  dash.draw('pm-per', (el) => { const v = values(); el.textContent = v ? per(v) : '—'; });
+
+  dash.draw('price-map', (el) => {
+    el.replaceChildren();
+    const g = dash.data('geo_europe'), v = values();
+    if (g.status !== 'ok') { ED.placeholder(el, g.status); return; }
+    if (!v) { ED.placeholder(el, dash.data('kpi_power').status, 'No price data yet'); return; }
+    if (!geo) geo = g.data.filter((r) => r.geometry && r.id !== 'RU').map((r) => ({id: r.id, lon: +r.lon, lat: +r.lat, geometry: JSON.parse(r.geometry)}));
+    const val = (id) => v.m.get(ZONE[id] || id);
+    const sel = EDS.c, all = sel === 'EU27';
+    const W = Math.max(300, el.clientWidth), H = Math.max(380, Math.min(640, Math.round(W * 0.78)));
+    const small = W < 560;
+    const box = {type: 'MultiPoint', coordinates: [[-9.5, 36], [-10, 52], [28, 35], [34, 60], [25, 70.5], [5, 62]]};
+    const proj = d3.geoAzimuthalEqualArea().rotate([-12, -52]).clipAngle(38).fitExtent([[10, 10], [W - 10, H - 46]], box).clipExtent([[0, 0], [W, H]]);
+    const path = d3.geoPath(proj);
+    const max = Math.max(50, Math.ceil((d3.max(Array.from(v.m.values())) || 1) / 50) * 50);
+    const col = (x) => d3.interpolateYlOrRd(0.1 + 0.9 * Math.max(0, Math.min(1, x / max)));
+    const lit = (id) => val(id) !== undefined && (all || id === sel);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+    const showTip = (ev, t) => { tip.textContent = t; tip.hidden = false; const r = el.getBoundingClientRect(); tip.style.left = Math.max(0, Math.min(ev.clientX - r.left + 12, el.clientWidth - tip.offsetWidth)) + 'px'; tip.style.top = Math.max(0, ev.clientY - r.top - 30) + 'px'; };
+    const label = (id) => (id === 'LU' ? 'Luxembourg (DE-LU zone)' : ED.name(id));
+    svg.append('g').selectAll('path').data(geo).join('path').attr('d', (x) => path({type: 'Feature', geometry: x.geometry}))
+      .style('fill', (x) => (lit(x.id) ? col(val(x.id)) : val(x.id) !== undefined ? 'var(--cds-chart-muted)' : 'transparent'))
+      .style('fill-opacity', (x) => (lit(x.id) ? 1 : 0.35))
+      .style('stroke', (x) => (x.id === sel ? 'var(--color-fg)' : 'var(--cds-chart-axis)')).style('stroke-width', (x) => (x.id === sel ? 1.6 : 0.5))
+      .on('pointermove', (ev, x) => { const p = val(x.id); if (p === undefined) { tip.hidden = true; return; } showTip(ev, label(x.id) + ': ' + f.n1(p) + ' €/MWh'); })
+      .on('pointerleave', () => { tip.hidden = true; });
+    if (!all) svg.select('g').selectAll('path').filter((x) => x.id === sel).raise();
+    // Prices on the map: every country with a price; the selected one larger, with its name
+    const T = svg.append('g').style('pointer-events', 'none');
+    geo.filter((x) => v.m.has(x.id) && Number.isFinite(x.lon)).forEach((x) => {
+      const p = proj([x.lon, x.lat]); if (!p) return;
+      const on = lit(x.id), big = !all && x.id === sel;
+      if (big) T.append('text').attr('class', 'lbl').attr('x', p[0]).attr('y', p[1] - 14).attr('text-anchor', 'middle').style('fill', 'var(--color-fg)').style('font-size', '13px').text(ED.name(x.id));
+      T.append('text').attr('class', 'lbl').attr('x', p[0]).attr('y', p[1] + 4).attr('text-anchor', 'middle')
+        .style('fill', on ? 'var(--color-fg)' : 'var(--color-fg-muted)').style('font-weight', on ? 600 : 400)
+        .style('font-size', big ? '15px' : small ? '9px' : on ? '11px' : '10px').text(f.n0(v.m.get(x.id)));
+    });
+    // Colour scale
+    const lw = Math.min(260, W - 40), lx = 14, ly = H - 30, gid = 'pm-grad-' + Math.random().toString(36).slice(2, 8);
+    const gr = svg.append('defs').append('linearGradient').attr('id', gid);
+    d3.range(0, 1.01, 0.1).forEach((t) => gr.append('stop').attr('offset', t * 100 + '%').attr('stop-color', col(t * max)));
+    svg.append('rect').attr('x', lx).attr('y', ly).attr('width', lw).attr('height', 8).attr('rx', 2).attr('fill', `url(#${gid})`);
+    const sx = d3.scaleLinear().domain([0, max]).range([lx, lx + lw]);
+    svg.append('g').selectAll('text').data(sx.ticks(4)).join('text').attr('x', (d) => sx(d)).attr('y', ly + 20).attr('text-anchor', 'middle').text((d) => f.n0(d));
+    svg.append('text').attr('x', lx).attr('y', ly - 5).text('€/MWh');
+    ED.dl(el, ['country', 'price (€/MWh)', 'measure', 'period'], Array.from(v.m).sort((a, b) => ED.name(a[0]).localeCompare(ED.name(b[0]), 'en'))
+      .map(([c, p]) => [ED.name(c), p, mode() === 'day' ? 'day-ahead daily average' : '7-day average', per(v)]));
+  });
+})();
