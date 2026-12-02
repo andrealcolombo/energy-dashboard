@@ -27,6 +27,31 @@ window.ED = (function () {
     else if (msg) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = msg; el.append(p); }
   }
 
+  // Where each dataset's numbers come from: written under the rows of every CSV download
+  const ENTSOE = 'ENTSO-E Transparency Platform';
+  const SRC = {
+    prices_daily: ENTSOE + ', day-ahead prices; country and EU27 averages: own elaboration (see Methods)',
+    prices_monthly: ENTSOE + ', day-ahead prices; country and EU27 averages: own elaboration (see Methods)',
+    kpi_power: ENTSOE + ', day-ahead prices; country and EU27 averages: own elaboration (see Methods)',
+    mix_monthly: ENTSOE + ', actual generation per production type', mix_weekly: ENTSOE + ', actual generation per production type',
+    mix_ytd: ENTSOE + ', actual generation per production type', load_monthly: ENTSOE + ', total load',
+    day_profile: ENTSOE + ', day-ahead prices, total load and actual generation per production type',
+    day_mix: ENTSOE + ', actual generation per production type, total load and cross-border physical flows',
+    flows_daily: ENTSOE + ', cross-border physical flows', flows_monthly: ENTSOE + ', cross-border physical flows',
+    flows_hours_profile: ENTSOE + ', cross-border physical flows', flows_hours_recent: ENTSOE + ', cross-border physical flows',
+    geo_europe: 'Natural Earth, country borders',
+    retail_semiannual: 'Eurostat, nrg_pc_204 (electricity) and nrg_pc_202 (gas), household consumers, all taxes included',
+    retail_latest: 'Eurostat, nrg_pc_204 (electricity) and nrg_pc_202 (gas), household consumers, all taxes included',
+    fuels_weekly: 'European Commission, Weekly Oil Bulletin (prices with taxes)', fuels_latest: 'European Commission, Weekly Oil Bulletin (prices with taxes)',
+    dgener_weekly: 'Internal elaborations of the European Commission (DG ENER), weekly', nl_latest: 'Internal elaborations of the European Commission (DG ENER), weekly',
+    profile: ENTSOE + '; Eurostat; European Commission, Weekly Oil Bulletin (see Methods)',
+  };
+  function sources(el) {
+    const host = el.closest('[data-source]');
+    const ids = host ? host.getAttribute('data-source').split(/\s+/) : [];
+    return Array.from(new Set(ids.map((id) => SRC[id]).filter(Boolean)));
+  }
+
   // "Download the data" link under a chart: the numbers drawn, as CSV (built only when clicked)
   function dl(el, header, rows) {
     const p = document.createElement('div'); p.className = 'dl';
@@ -34,7 +59,8 @@ window.ED = (function () {
     a.onclick = (ev) => {
       ev.preventDefault();
       const q = (v) => { if (typeof v === 'number') v = Number.isFinite(v) ? Math.round(v * 100) / 100 : ''; const t = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-      const csv = [header].concat(rows).map((r) => r.map(q).join(',')).join('\n');
+      const src = sources(el);
+      const csv = [header].concat(rows, src.length ? [[]].concat(src.map((t) => ['Source: ' + t])) : []).map((r) => r.map(q).join(',')).join('\n');
       const url = URL.createObjectURL(new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'}));
       const l = document.createElement('a'); l.href = url; l.download = (el.dataset.draw || 'chart') + (window.EDS ? '_' + EDS.c : '') + '.csv';
       document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);

@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-02 | Andrea | Claude | Sources under each row of cards and under the map; sources written in every CSV download |
 | 2026-12-02 | Andrea | Claude | Latest: generation mix chart removed; gas and pump prices first, then electricity with the map |
 | 2026-12-02 | Andrea | Claude | Latest: map of country prices (day-ahead or 7-day average) under the electricity cards |
 | 2026-11-26 | Andrea | Claude | Download link under every chart: the data drawn, as CSV |
@@ -66,6 +67,9 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 ### 2026-12-02
 
+- **Sources shown** (asked by Andrea). On Latest, a line under each row of cards (gas, pump prices, electricity) and
+  under the price map says where the numbers come from. Every "Download the data of this chart (CSV)" file now ends
+  with one "Source:" line per dataset used, after an empty row.
 - **Latest reordered** (asked by Andrea). The generation mix chart (last 7 days) is removed from Latest, as it was
   rarely looked at; the mix stays in Power system. The page now opens with gas (TTF, storage, household) and pump
   prices, then electricity with the price map.
