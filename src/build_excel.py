@@ -19,6 +19,9 @@ SHEETS = [
      "ENTSO-E Transparency Platform"),
     ("prices_monthly", "Day-ahead electricity prices, monthly average (€/MWh) and hours with negative prices, since 2021.",
      "ENTSO-E Transparency Platform"),
+    ("swing_periods", "Price range within the day: typical (median) lowest and highest day-ahead price of the days in each month "
+     "and season, and average price (€/MWh and % of the day's average), since 2021. Winter = December to February.",
+     "ENTSO-E Transparency Platform"),
     ("mix_monthly", "Electricity generation by source group (GWh and % of total), monthly, since 2021. Running month excluded.",
      "ENTSO-E Transparency Platform"),
     ("mix_weekly", "Generation by source over the last 7 published days and the 28 days before (GWh and %).",
@@ -41,6 +44,7 @@ METHOD = [
     "Daily averages are time-weighted (hourly products until September 2025, 15-minute products after).",
     "Country price for countries with several zones (DK, IT, SE): simple mean of the zones (for Italy, not the PUN).",
     "EU27 price: country prices weighted by monthly electricity demand.",
+    "Lowest and highest price of the day: cheapest and dearest interval; for countries with several zones the mean of the zones' values; for the EU27 the countries' values weighted by demand.",
     "Days and months follow Brussels time.",
     "Battery storage = ENTSO-E 'Energy storage', reported by only some countries.",
     "Cross-border flows are physical flows (what crossed the border), not commercial exchanges; days with more than four missing hours are left out.",

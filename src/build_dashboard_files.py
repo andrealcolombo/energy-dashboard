@@ -3,6 +3,7 @@
 Writes to data/dashboard/:
   prices_daily.csv     last ~18 months, by area (bidding zone, country, EU27)
   prices_monthly.csv   since 2021, by area
+  swing_periods.csv    price range within the day, typical day by month and season, since 2021
   mix_monthly.csv      generation by country (and EU27), month, source group: GWh and share
   load_monthly.csv     load by country (and EU27), month
   fuels_weekly.csv     consumer fuel prices with taxes, selected countries + EU (if available)
@@ -10,6 +11,9 @@ Writes to data/dashboard/:
 Aggregates computed here (documented in the app's sources):
   country price  = simple average of the country's bidding zones (DK, IT, SE)
   EU27 price     = average of country prices weighted by each country's monthly load
+  daily low/high = the day's cheapest and dearest interval; for countries with several zones the mean of
+                   the zones' lows and highs (so zone differences don't inflate the range); for the EU27 the
+                   load-weighted mean of the countries' lows and highs
 """
 
 from __future__ import annotations
@@ -68,8 +72,8 @@ def prices(load: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     split = p.groupby("country")["zone"].transform("nunique") > 1
     ctry = (p.groupby(["country", "date"], as_index=False)
-              .agg(avg_eur_mwh=("avg_eur_mwh", "mean"), min_eur_mwh=("min_eur_mwh", "min"),
-                   max_eur_mwh=("max_eur_mwh", "max"), negative_hours=("negative_hours", "mean")))
+              .agg(avg_eur_mwh=("avg_eur_mwh", "mean"), min_eur_mwh=("min_eur_mwh", "mean"),
+                   max_eur_mwh=("max_eur_mwh", "mean"), negative_hours=("negative_hours", "mean")))
     ctry_all = ctry.rename(columns={"country": "area"})
     ctry_all["level"] = "country"
     ctry_all["country"] = ctry_all["area"]
@@ -78,14 +82,13 @@ def prices(load: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     ctry["month"] = ctry["date"].str[:7]
     w = load[["country", "month", "gwh"]]
     eu = ctry.merge(w, on=["country", "month"], how="inner")
-    eu = (eu.assign(wp=eu["avg_eur_mwh"] * eu["gwh"])
-            .groupby("date").agg(wp=("wp", "sum"), w=("gwh", "sum"), n=("country", "nunique"),
-                                 min_eur_mwh=("avg_eur_mwh", "min"), max_eur_mwh=("avg_eur_mwh", "max"))
+    eu = (eu.assign(wp=eu["avg_eur_mwh"] * eu["gwh"], wl=eu["min_eur_mwh"] * eu["gwh"], wh=eu["max_eur_mwh"] * eu["gwh"])
+            .groupby("date").agg(wp=("wp", "sum"), wl=("wl", "sum"), wh=("wh", "sum"), w=("gwh", "sum"), n=("country", "nunique"))
             .reset_index())
     eu = eu[eu["n"] >= 20]
     eu = pd.DataFrame({"area": "EU27", "country": "EU27", "level": "EU", "date": eu["date"],
                        "avg_eur_mwh": (eu["wp"] / eu["w"]).round(2),
-                       "min_eur_mwh": eu["min_eur_mwh"], "max_eur_mwh": eu["max_eur_mwh"]})
+                       "min_eur_mwh": (eu["wl"] / eu["w"]).round(2), "max_eur_mwh": (eu["wh"] / eu["w"]).round(2)})
 
     # countries with one zone appear once, as "paese"
     zones = zones[zones["country"].isin(set(p.loc[split, "country"]))]
@@ -93,6 +96,8 @@ def prices(load: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     daily = daily[["date", "area", "country", "level", "avg_eur_mwh", "min_eur_mwh", "max_eur_mwh", "negative_hours"]]
     daily["avg_eur_mwh"] = daily["avg_eur_mwh"].round(2)
     daily["negative_hours"] = daily["negative_hours"].round(2)
+    daily["min_eur_mwh"] = daily["min_eur_mwh"].round(2)
+    daily["max_eur_mwh"] = daily["max_eur_mwh"].round(2)
 
     daily["month"] = daily["date"].str[:7]
     monthly = (daily.groupby(["month", "area", "country", "level"], as_index=False)
@@ -103,7 +108,44 @@ def prices(load: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     last = pd.Timestamp(daily["date"].max())
     recent = daily[daily["date"] >= (last - pd.DateOffset(months=18)).strftime("%Y-%m-%d")]
-    return recent.drop(columns="month"), monthly
+    return recent.drop(columns="month"), monthly, swing_periods(daily[daily["level"] != "zone"])
+
+
+SEASON = {12: "Winter", 1: "Winter", 2: "Winter", 3: "Spring", 4: "Spring", 5: "Spring",
+          6: "Summer", 7: "Summer", 8: "Summer", 9: "Autumn", 10: "Autumn", 11: "Autumn"}
+
+
+def swing_periods(daily: pd.DataFrame) -> pd.DataFrame:
+    """Typical day by month and by season: median of the days' low and high, mean of their average.
+
+    Also low and high as % of each day's average (days with an average under 20 EUR/MWh are left out
+    of the % columns, where the ratio says little). Winter = December to February; December counts
+    with the following winter. The running month and season are included up to the last day.
+    """
+    d = daily.copy()
+    d["m"] = d["date"].str[5:7].astype(int)
+    d["y"] = d["date"].str[:4].astype(int)
+    ok = d["avg_eur_mwh"] > 20
+    d["low_pct"] = (100 * d["min_eur_mwh"] / d["avg_eur_mwh"]).where(ok)
+    d["high_pct"] = (100 * d["max_eur_mwh"] / d["avg_eur_mwh"]).where(ok)
+    d["season"] = d["m"].map(SEASON)
+    d["season_year"] = d["y"] + (d["m"] == 12).astype(int)
+    agg = dict(low=("min_eur_mwh", "median"), high=("max_eur_mwh", "median"), avg=("avg_eur_mwh", "mean"),
+               low_pct=("low_pct", "median"), high_pct=("high_pct", "median"), days=("date", "nunique"))
+    mo = d.groupby(["area", "y", "m"], as_index=False).agg(**agg)
+    mo["grain"] = "month"
+    mo["period"] = mo["y"].astype(str) + "-" + mo["m"].astype(str).str.zfill(2)
+    mo["season"] = mo["m"].map(SEASON)
+    se = d.groupby(["area", "season_year", "season"], as_index=False).agg(**agg).rename(columns={"season_year": "y"})
+    se = se[se["y"] <= d["y"].max()]  # December of the last year starts next winter: keep it until it has days
+    se["grain"] = "season"
+    order = {"Winter": 1, "Spring": 2, "Summer": 3, "Autumn": 4}
+    se["period"] = se["y"].astype(str) + "-" + se["season"].map(order).astype(str) + "-" + se["season"]
+    out = pd.concat([mo, se], ignore_index=True)
+    out = out.rename(columns={"y": "year"})
+    for c in ["low", "high", "avg", "low_pct", "high_pct"]:
+        out[c] = out[c].round(1)
+    return out[["area", "grain", "period", "year", "season", "low", "high", "avg", "low_pct", "high_pct", "days"]].sort_values(["area", "grain", "period"])
 
 
 CURRENT_MONTH = pd.Timestamp.now(tz="Europe/Brussels").strftime("%Y-%m")
@@ -344,9 +386,10 @@ def flows_hours() -> tuple[pd.DataFrame, pd.DataFrame]:
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     load = pd.read_csv(DATA / "load_monthly.csv")
-    d, m = prices(load)
+    d, m, sw = prices(load)
     d.to_csv(OUT / "prices_daily.csv", index=False)
     m.to_csv(OUT / "prices_monthly.csv", index=False)
+    sw.to_csv(OUT / "swing_periods.csv", index=False)
     mix().to_csv(OUT / "mix_monthly.csv", index=False)
     loadm().to_csv(OUT / "load_monthly.csv", index=False)
     mw = mix_weekly()

@@ -148,7 +148,7 @@ window.EDL = {
 (function () {
   const {label} = EDL;
   const colorFor = (a) => { const i = EDS.areas.indexOf(a); return dash.colors[i % dash.colors.length]; };
-  const redraw = () => ['area-chips', 'price-daily', 'price-monthly', 'price-neg'].forEach((n) => dash.draw(n));
+  const redraw = () => ['area-chips', 'price-daily', 'price-monthly'].forEach((n) => dash.draw(n));
 
   dash.draw('area-chips', (el) => {
     el.replaceChildren();
@@ -199,13 +199,6 @@ window.EDL = {
     const ser = EDS.areas.map((a) => ({label: label(a), color: colorFor(a), width: a === 'EU27' ? 2.2 : 1.4, values: d.data.filter((r) => r.area === a).map((r) => ({x: ED.parseMonth(r.month), y: +r.avg_eur_mwh}))}));
     const ref = d3.mean(d.data.filter((r) => r.area === 'EU27' && r.month >= '2021-01' && r.month <= '2021-06'), (r) => +r.avg_eur_mwh);
     ED.lineChart(el, ser, {monthly: true, unit: '€/MWh', legend: true, refY: ref, tipX: (x) => ED.mLabel(x), empty: 'Pick at least one area'});
-  });
-
-  dash.draw('price-neg', (el) => {
-    const d = dash.data('prices_monthly');
-    if (d.status !== 'ok') { ED.placeholder(el, d.status); return; }
-    const ser = EDS.areas.filter((a) => a !== 'EU27').map((a) => ({label: label(a), color: colorFor(a), values: d.data.filter((r) => r.area === a).map((r) => ({x: ED.parseMonth(r.month), y: +r.negative_hours}))}));
-    ED.lineChart(el, ser, {monthly: true, height: 200, unit: 'h', legend: true, tipFmt: ED.f.n0, tipX: (x) => ED.mLabel(x), empty: 'Pick a country or a bidding zone (not computed for the EU27)'});
   });
 })();
 
@@ -397,7 +390,7 @@ window.EDL = {
   const SNAME = Object.fromEntries(SEASONS.map(([k, l]) => [k, l]));
   const COLS = ['price', 'load', 'solar', 'wind', 'gas', 'coal', 'nuclear', 'hydro', 'other', 'pumped_out', 'pumped_in', 'battery_out', 'battery_in'];
   const MODES = [['years', 'Years'], ['countries', 'Countries'], ['seasons', 'Seasons']];
-  const ALL = ['dp-season', 'dp-unit', 'dp-mode', 'dp-price-title', 'dp-years', 'dp-countries', 'dp-price', 'dp-note', 'dp-swing-title', 'dp-swing'];
+  const ALL = ['dp-season', 'dp-unit', 'dp-mode', 'dp-price-title', 'dp-years', 'dp-countries', 'dp-price', 'dp-note'];
   const redraw = () => ALL.forEach((n) => dash.draw(n));
   const hourDate = (h) => new Date(Date.UTC(2000, 0, 1, h));
   const mode = () => EDS.dpMode || 'years';
@@ -471,12 +464,12 @@ window.EDL = {
       const ps = periods(), on = shown().map((p) => p.label);
       ps.forEach((p) => el.append(chip(p.full, on.includes(p.label), () => {
         EDS.dpYears = on.includes(p.label) ? on.filter((x) => x !== p.label) : on.concat(p.label);
-        ['dp-years', 'dp-price', 'dp-swing'].forEach((n) => dash.draw(n));
+        ['dp-years', 'dp-price'].forEach((n) => dash.draw(n));
       }, on.includes(p.label) ? colorOf(p) : null)));
       return;
     }
     el.append(lab('Year'));
-    calYears().forEach((y) => el.append(chip(String(y), y === year(), () => { EDS.dpYear = y; ['dp-years', 'dp-price-title', 'dp-price', 'dp-note', 'dp-swing-title', 'dp-swing'].forEach((n) => dash.draw(n)); })));
+    calYears().forEach((y) => el.append(chip(String(y), y === year(), () => { EDS.dpYear = y; ['dp-years', 'dp-price-title', 'dp-price', 'dp-note'].forEach((n) => dash.draw(n)); })));
   });
 
   dash.draw('dp-countries', (el) => {
@@ -512,11 +505,6 @@ window.EDL = {
       (EDS.dp === 'EU27' || (m === 'countries' && (EDS.dpCmp || []).includes('EU27')) ? ' EU27: country prices weighted by each country\'s demand in that hour.' : '');
   });
 
-  dash.draw('dp-swing-title', (el) => { el.textContent = 'Daily price swing · highest hour minus lowest hour, % of the day\'s average' + (mode() === 'years' ? '' : mode() === 'countries' ? ' · by country' : ' · by season'); });
-  dash.draw('dp-swing', (el) => {
-    const data = lines(true).map((l) => { const v = l.rows.map((r) => r.v.price).filter(Number.isFinite); const avg = d3.mean(v); return {label: l.label, value: v.length && avg > 0 ? 100 * (d3.max(v) - d3.min(v)) / avg : NaN, color: l.on === false ? 'var(--cds-chart-muted)' : l.color}; }).filter((x) => Number.isFinite(x.value));
-    ED.divBars(el, data, {unit: '%', noSign: true, fmt: f.n0});
-  });
 
 })();
 
@@ -976,5 +964,105 @@ window.EDL = {
     svg.append('text').attr('x', lx).attr('y', ly - 5).text('€/MWh');
     ED.dl(el, ['country', 'price (€/MWh)', 'measure', 'period'], Array.from(v.m).sort((a, b) => ED.name(a[0]).localeCompare(ED.name(b[0]), 'en'))
       .map(([c, p]) => [ED.name(c), p, mode() === 'day' ? 'day-ahead daily average' : '7-day average', per(v)]));
+  });
+})();
+
+// ---------- Prices: range within the day, by day, month or season ----------
+(function () {
+  const {f} = ED;
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const SEA = ['Winter', 'Spring', 'Summer', 'Autumn'];
+  const SC = {Winter: 'var(--c-wind)', Spring: 'var(--c-bio)', Summer: 'var(--c-solar)', Autumn: 'var(--c-gas)'};
+  const seaOf = (m) => (m === 12 || m <= 2 ? 'Winter' : m <= 5 ? 'Spring' : m <= 8 ? 'Summer' : 'Autumn');
+  const grain = () => EDS.rgG || 'd', unit = () => EDS.rgU || 'eur', span = () => EDS.rgR || 90;
+  const ALL = ['rg-take', 'rg-chart', 'rg-legend'];
+  const press = (attr, v) => document.querySelectorAll('.ed [' + attr + ']').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute(attr) === String(v))));
+  const showPeriod = () => document.querySelectorAll('.ed #rg-period').forEach((x) => { x.hidden = grain() !== 'd'; });
+  document.querySelectorAll('.ed [data-rg]').forEach((b) => b.addEventListener('click', () => { EDS.rgG = b.dataset.rg; press('data-rg', EDS.rgG); showPeriod(); ALL.forEach((n) => dash.draw(n)); }));
+  document.querySelectorAll('.ed [data-rgr]').forEach((b) => b.addEventListener('click', () => { EDS.rgR = +b.dataset.rgr; press('data-rgr', EDS.rgR); ALL.forEach((n) => dash.draw(n)); }));
+  document.querySelectorAll('.ed [data-rgu]').forEach((b) => b.addEventListener('click', () => { EDS.rgU = b.dataset.rgu; press('data-rgu', EDS.rgU); ALL.forEach((n) => dash.draw(n)); }));
+  showPeriod();
+
+  // Bars of the selected country: [{k, lab, sea, lo, hi, avg, lop, hip, year}]
+  function bars() {
+    const c = EDS.c;
+    if (grain() === 'd') {
+      const d = dash.data('prices_daily'); if (d.status !== 'ok') return {status: d.status, rows: []};
+      const rows = d.data.filter((r) => r.area === c && r.min_eur_mwh !== null && r.min_eur_mwh !== '' && r.max_eur_mwh !== null && r.max_eur_mwh !== '')
+        .sort((a, b) => (a.date < b.date ? -1 : 1)).slice(-span()).map((r) => {
+          const a = +r.avg_eur_mwh, lo = +r.min_eur_mwh, hi = +r.max_eur_mwh;
+          return {k: r.date, lab: ED.dayFmt(ED.parseDay(r.date)), sea: seaOf(+r.date.slice(5, 7)), lo, hi, avg: a, lop: a > 20 ? 100 * lo / a : null, hip: a > 20 ? 100 * hi / a : null, year: +r.date.slice(0, 4), date: r.date};
+        });
+      return {status: 'ok', rows};
+    }
+    const s = dash.data('swing_periods'); if (s.status !== 'ok') return {status: s.status, rows: []};
+    const g = grain() === 'm' ? 'month' : 'season';
+    const num = (v) => (v === null || v === '' ? null : +v);
+    const rows = s.data.filter((r) => r.area === c && r.grain === g).sort((a, b) => (a.period < b.period ? -1 : 1)).map((r) => ({
+      k: r.period, lab: g === 'month' ? MON[+r.period.slice(5, 7) - 1] + ' ' + r.year : r.season + ' ' + (r.season === 'Winter' ? (r.year - 1) + '/' + String(r.year).slice(2) : r.year),
+      sea: r.season, lo: num(r.low), hi: num(r.high), avg: num(r.avg), lop: num(r.low_pct), hip: num(r.high_pct), year: +r.year, m: g === 'month' ? +r.period.slice(5, 7) : null, days: +r.days}));
+    return {status: 'ok', rows};
+  }
+  const val = (r) => (unit() === 'pct' ? {lo: r.lop, hi: r.hip, a: 100} : {lo: r.lo, hi: r.hi, a: r.avg});
+
+  dash.draw('rg-take', (el) => {
+    const {rows} = bars(); if (!rows.length) { el.textContent = ''; return; }
+    const who = ED.name(EDS.c);
+    if (grain() === 'd') {
+      const ok = rows.filter((r) => r.lop !== null);
+      el.textContent = `Over the last ${span() === 90 ? '90 days' : 'year'}, the price in ${who} moved on average by ${f.n0(d3.mean(rows, (r) => r.hi - r.lo))} €/MWh within a day` + (ok.length ? `, ${f.n0(d3.mean(ok, (r) => r.hip - r.lop))}% of the day's average.` : '.');
+      return;
+    }
+    const s = dash.data('swing_periods').data.filter((r) => r.area === EDS.c && r.grain === 'season' && r.season === 'Summer' && r.high_pct !== '' && r.high_pct !== null).sort((a, b) => a.year - b.year);
+    const a = s[0], b = s[s.length - 1];
+    el.textContent = a && b && a !== b ? `A typical summer day in ${who} went from ${f.n0(+b.low_pct)}% to ${f.n0(+b.high_pct)}% of its average price in ${b.year}, against ${f.n0(+a.low_pct)}% to ${f.n0(+a.high_pct)}% in ${a.year}.` : '';
+  });
+
+  dash.draw('rg-legend', (el) => {
+    el.replaceChildren();
+    SEA.forEach((s) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = SC[s]; i.style.opacity = '.75'; sp.append(i, document.createTextNode(s)); el.append(sp); });
+    const sp = document.createElement('span'); sp.textContent = unit() === 'pct' ? 'Dashed line: the day\'s average = 100%' : 'Dark tick: average price'; el.append(sp);
+  });
+
+  dash.draw('rg-chart', (el) => {
+    el.replaceChildren();
+    const {status, rows: all} = bars();
+    if (status !== 'ok') { ED.placeholder(el, status); return; }
+    const rs = all.filter((r) => { const v = val(r); return v.lo !== null && v.hi !== null && Number.isFinite(v.lo) && Number.isFinite(v.hi); });
+    if (!rs.length) { ED.placeholder(el, 'empty', 'No data for this country'); return; }
+    const W = Math.max(300, el.clientWidth), H = Math.round(Math.min(400, Math.max(280, W * 0.42))), m = {t: 14, r: 12, b: 26, l: 46};
+    const pct = unit() === 'pct';
+    const x = d3.scaleBand().domain(rs.map((r) => r.k)).range([m.l, W - m.r]).paddingInner(grain() === 's' ? 0.25 : 0.2);
+    const vs = rs.map(val);
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(vs, (v) => v.lo)), d3.max(vs, (v) => v.hi)]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat((v) => (pct ? f.n0(v) + '%' : f.n0(v))));
+    ya.select('.domain').remove(); ya.selectAll('line').style('stroke', 'var(--cds-chart-grid)');
+    const g0 = grain();
+    const tv = rs.filter((r) => (g0 === 'd' ? r.date.slice(8) === '01' && (span() === 90 || +r.date.slice(5, 7) % 2 === 1) : g0 === 'm' ? r.m === 1 : r.sea === 'Winter')).map((r) => r.k);
+    const tf = (k) => { const r = rs.find((z) => z.k === k); return g0 === 'd' ? d3.utcFormat(span() === 90 ? '%-d %b' : '%b %Y')(ED.parseDay(r.date)) : String(r.year); };
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(tv).tickFormat(tf)).selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
+    if (y.domain()[0] < 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+    if (pct) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(100)).attr('y2', y(100)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    const bw = x.bandwidth();
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+    const fm = (n) => (pct ? f.n0(n) + '%' : f.n0(n) + ' €/MWh');
+    const G = svg.append('g');
+    rs.forEach((r) => {
+      const v = val(r), cx = x(r.k);
+      G.append('rect').attr('x', cx).attr('width', Math.max(1, bw)).attr('y', y(v.hi)).attr('height', Math.max(1, y(v.lo) - y(v.hi))).attr('rx', Math.min(2, bw / 3)).style('fill', SC[r.sea]).style('fill-opacity', 0.75);
+      if (!pct && r.avg !== null) G.append('line').attr('x1', cx - (bw > 4 ? 1 : 0)).attr('x2', cx + bw + (bw > 4 ? 1 : 0)).attr('y1', y(r.avg)).attr('y2', y(r.avg)).style('stroke', 'var(--color-fg)').attr('stroke-width', bw > 4 ? 2 : 1.5);
+      G.append('rect').attr('x', cx - 1).attr('width', bw + 2).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          tip.replaceChildren();
+          const b0 = document.createElement('b'); b0.textContent = r.lab; tip.append(b0);
+          [(g0 === 'd' ? '' : 'typical ') + 'low ' + fm(v.lo) + ' · high ' + fm(v.hi), 'range ' + fm(v.hi - v.lo) + (r.avg !== null ? ' · average ' + f.n0(r.avg) + ' €/MWh' : '')].forEach((t) => { tip.append(document.createElement('br'), document.createTextNode(t)); });
+          tip.hidden = false; const bb = el.getBoundingClientRect();
+          tip.style.left = Math.max(0, Math.min(ev.clientX - bb.left + 12, el.clientWidth - tip.offsetWidth)) + 'px'; tip.style.top = Math.max(0, ev.clientY - bb.top - 56) + 'px';
+        })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+    ED.dl(el, [g0 === 'd' ? 'date' : 'period', 'season', pct ? 'low (% of day average)' : 'low (€/MWh)', pct ? 'high (% of day average)' : 'high (€/MWh)', 'average (€/MWh)'],
+      rs.map((r) => [g0 === 'd' ? r.date : r.lab, r.sea, val(r).lo, val(r).hi, r.avg]));
   });
 })();

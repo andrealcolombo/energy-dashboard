@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-03 | Andrea | Claude | Prices: new chart of the price range within the day (by day, month or season); negative-hours and daily-swing charts removed |
 | 2026-12-02 | Andrea | Claude | Map note shortened: explanation of the colouring removed |
 | 2026-12-02 | Andrea | Claude | Sources under each row of cards and under the map; sources written in every CSV download |
 | 2026-12-02 | Andrea | Claude | Latest: generation mix chart removed; gas and pump prices first, then electricity with the map |
@@ -65,6 +66,17 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 "Requested by: Claude" means a fix Claude found and made while working on another request.
 
 ## Details
+
+### 2026-12-03
+
+- **Price range within the day** (asked by Andrea). New chart in Prices, "Prices through the day": one bar per day,
+  month or season, from the cheapest to the dearest price of the day, with the average price; in €/MWh or as % of the
+  day's average, coloured by season. It replaces the "daily price swing" bars (measured on the average day, so it
+  missed the real swing within each day). The "hours with negative prices" chart is removed (the indicator stays in
+  Compare countries). New file `data/dashboard/swing_periods.csv` (median low and high by month and season since 2021).
+  The daily lowest and highest price of countries with several zones is now the mean of the zones (it was the lowest
+  and highest zone, which mixed zone differences into the range), and for the EU27 the demand-weighted mean of the
+  countries (it was the lowest and highest country average).
 
 ### 2026-12-02
 

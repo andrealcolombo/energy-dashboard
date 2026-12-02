@@ -33,6 +33,7 @@ window.ED = (function () {
     prices_daily: ENTSOE + ', day-ahead prices; country and EU27 averages: own elaboration (see Methods)',
     prices_monthly: ENTSOE + ', day-ahead prices; country and EU27 averages: own elaboration (see Methods)',
     kpi_power: ENTSOE + ', day-ahead prices; country and EU27 averages: own elaboration (see Methods)',
+    swing_periods: ENTSOE + ', day-ahead prices; typical lowest and highest price of the day by month and season: own elaboration (see Methods)',
     mix_monthly: ENTSOE + ', actual generation per production type', mix_weekly: ENTSOE + ', actual generation per production type',
     mix_ytd: ENTSOE + ', actual generation per production type', load_monthly: ENTSOE + ', total load',
     day_profile: ENTSOE + ', day-ahead prices, total load and actual generation per production type',

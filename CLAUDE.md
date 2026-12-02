@@ -28,7 +28,7 @@ and the CSV files in `data/dashboard/`.
 - `src/config.py` — countries, bidding zones, start date.
 - `src/fetch_entsoe.py` — downloads prices (daily), generation and load (weekly, Sundays).
 - `src/fetch_oil_bulletin.py` — EC Weekly Oil Bulletin (weekly).
-- `src/build_dashboard_files.py` — compact files read by the app, in `data/dashboard/` (incl. `day_mix.csv`: hourly balance for the Power system chart).
+- `src/build_dashboard_files.py` — compact files read by the app, in `data/dashboard/` (incl. `day_mix.csv`: hourly balance for the Power system chart; `swing_periods.csv`: typical lowest and highest price of the day by month and season).
 - `.github/workflows/fetch-entsoe.yml` — daily schedule; `backfill.yml` — one-off parallel history.
 - `src/fetch_intraday.py` — day profiles (average price, load, generation by hour, per month); `intraday-backfill.yml` for history.
 - `src/fetch_flows.py` — cross-border physical flows (daily GWh, hour-of-day profiles, last 35 days hourly); `KIND=commercial` for scheduled exchanges; `flows-backfill.yml` for probe, history and gap filling. Borders in `config.FLOW_BORDERS`.
