@@ -48,7 +48,7 @@
   .ed .defs dt { font-weight: var(--cds-font-weight-medium); }
   .ed .note.wide { max-width: none; }
   .ed .note.src { margin-top: var(--cds-gap-xs); }
-  .ed #rg-period[hidden] { display: none; }
+  .ed #rg-period[hidden], .ed #pl-range[hidden] { display: none; }
   .ed .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
   .ed .pair h4 { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-body); }
   .ed .warn { margin: var(--cds-gap-sm) 0 0; padding: var(--cds-gap-sm) var(--cds-gap-md); border-left: 3px solid var(--color-warning, #b7791f); background: var(--color-bg-subtle, rgba(183,121,31,.08)); font-size: var(--cds-font-size-caption); }
@@ -142,30 +142,21 @@
     <p class="take" data-draw="tk-prices" data-source="prices_monthly"></p>
     <div class="row" data-draw="area-chips" data-source="prices_daily"></div>
     <div class="row">
-      <button class="chip" data-range="90" aria-pressed="false">90 days</button>
-      <button class="chip" data-range="365" aria-pressed="true">12 months</button>
-      <button class="chip" data-range="550" aria-pressed="false">18 months</button>
+      <span class="muted">By:</span>
+      <button class="chip" data-pg="d" aria-pressed="true">Day</button>
+      <button class="chip" data-pg="m" aria-pressed="false">Month</button>
+      <span id="pl-range" class="row" style="margin:0">
+        <span class="muted">Period:</span>
+        <button class="chip" data-range="90" aria-pressed="false">90 days</button>
+        <button class="chip" data-range="365" aria-pressed="true">12 months</button>
+        <button class="chip" data-range="550" aria-pressed="false">18 months</button>
+      </span>
     </div>
-    <h3 id="prices-daily">Daily day-ahead price (€/MWh)</h3>
-    <div class="chart" data-draw="price-daily" data-source="prices_daily" role="img" aria-label="Daily day-ahead prices for the selected areas"></div>
-
-    <h3 id="prices-monthly">Monthly average since 2021 (€/MWh)</h3>
-    <div class="chart" data-draw="price-monthly" data-source="prices_monthly" role="img" aria-label="Monthly day-ahead prices since 2021 for the selected areas"></div>
-    <p class="note">Dashed line: EU27 average in the first half of 2021, before the crisis.</p>
+    <h3 id="prices-daily">Day-ahead price, daily or monthly average (€/MWh)</h3>
+    <div class="chart" data-draw="price-line" data-source="prices_daily prices_monthly" role="img" aria-label="Day-ahead prices for the selected areas, daily or monthly since 2021"></div>
+    <p class="note">Month view: monthly averages since 2021; the dashed line is the EU27 average in the first half of 2021, before the crisis.</p>
 
     <h2 id="prices-day">Prices through the day</h2>
-    <p class="take" data-draw="tk-day" data-source="day_profile"></p>
-    <div class="row">
-      <span data-draw="dp-season"></span>
-      <span data-draw="dp-unit"></span>
-    </div>
-    <div class="row" data-draw="dp-mode"></div>
-    <h3><span data-draw="dp-price-title" data-source="day_profile">Average price by hour</span></h3>
-    <div class="row" data-draw="dp-years" data-source="day_profile"></div>
-    <div class="row" data-draw="dp-countries" data-source="day_profile"></div>
-    <div class="chart" data-draw="dp-price" data-source="day_profile" role="img" aria-label="Average day-ahead price by hour of the day"></div>
-    <p class="note" data-draw="dp-note" data-source="day_profile"></p>
-
     <h3 id="prices-range">Price within the day: from the cheapest to the dearest moment</h3>
     <p class="take" data-draw="rg-take" data-source="prices_daily swing_periods"></p>
     <div class="row" id="rg-controls">
@@ -185,6 +176,21 @@
     <div class="chart" data-draw="rg-chart" data-source="prices_daily swing_periods" role="img" aria-label="For each day, month or season: the range from the cheapest to the dearest day-ahead price of the day, and the average price"></div>
     <div class="legend" data-draw="rg-legend"></div>
     <p class="note wide">Each bar runs from the cheapest to the dearest price of the day. By month or season it runs from the typical (median) cheapest to the typical dearest price of the days in that period, so a few extreme days don't move it; the line with dark ticks is the average price. In "% of the day's average" each day's average is 100%, so years with very different price levels can be compared (days averaging under 20 €/MWh are left out there). Winter runs from December to February. Countries with several zones (Italy, Denmark, Sweden): mean of the zones' lowest and highest prices; EU27: countries' lowest and highest prices weighted by demand. Hourly prices until September 2025, quarter-hours from October 2025, so bars are slightly longer from then by construction. Source: ENTSO-E Transparency Platform, day-ahead prices.</p>
+
+    <details class="more">
+      <summary>More detail · average price by hour of the day</summary>
+      <p class="take" data-draw="tk-day" data-source="day_profile"></p>
+      <div class="row">
+        <span data-draw="dp-season"></span>
+        <span data-draw="dp-unit"></span>
+      </div>
+      <div class="row" data-draw="dp-mode"></div>
+      <h3><span data-draw="dp-price-title" data-source="day_profile">Average price by hour</span></h3>
+      <div class="row" data-draw="dp-years" data-source="day_profile"></div>
+      <div class="row" data-draw="dp-countries" data-source="day_profile"></div>
+      <div class="chart" data-draw="dp-price" data-source="day_profile" role="img" aria-label="Average day-ahead price by hour of the day"></div>
+      <p class="note" data-draw="dp-note" data-source="day_profile"></p>
+    </details>
   </section>
 
   <!-- ============ POWER SYSTEM ============ -->
@@ -325,6 +331,7 @@
       <table class="changes">
         <thead><tr><th>Date</th><th>Requested by</th><th>Made by</th><th>Change</th></tr></thead>
         <tbody>
+          <tr><td>2026-12-03</td><td>Andrea</td><td>Claude</td><td>Prices: daily and monthly charts merged (Day/Month buttons); hourly profile moved to "More detail"</td></tr>
           <tr><td>2026-12-03</td><td>Andrea</td><td>Claude</td><td>Price range chart: average prices joined by a line</td></tr>
           <tr><td>2026-12-03</td><td>Andrea</td><td>Claude</td><td>Prices: new chart of the price range within the day (by day, month or season); negative-hours and daily-swing charts removed</td></tr>
           <tr><td>2026-12-02</td><td>Andrea</td><td>Claude</td><td>Map note shortened: explanation of the colouring removed</td></tr>

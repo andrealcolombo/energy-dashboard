@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-03 | Andrea | Claude | Prices: daily and monthly charts merged (Day/Month buttons); hourly profile moved to "More detail" |
 | 2026-12-03 | Andrea | Claude | Price range chart: average prices joined by a line |
 | 2026-12-03 | Andrea | Claude | Prices: new chart of the price range within the day (by day, month or season); negative-hours and daily-swing charts removed |
 | 2026-12-02 | Andrea | Claude | Map note shortened: explanation of the colouring removed |
@@ -70,6 +71,9 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 ### 2026-12-03
 
+- **Prices tab simplified** (asked by Andrea). The daily and the monthly price charts are one chart with Day/Month
+  buttons (the period buttons apply to the day view; the month view keeps the 2021 pre-crisis reference). The average
+  price by hour of the day moves into a closed "More detail" block under the price range chart.
 - **Average line on the price range chart** (asked by Andrea). The average-price ticks are joined by a line, in €/MWh
   (in "% of the day's average" the average is always 100%, shown by the dashed line).
 - **Price range within the day** (asked by Andrea). New chart in Prices, "Prices through the day": one bar per day,

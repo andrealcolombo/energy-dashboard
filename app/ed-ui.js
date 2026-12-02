@@ -39,7 +39,7 @@ window.EDU = (function () {
   document.querySelectorAll('.ed [data-range]').forEach((b) => b.addEventListener('click', () => {
     EDS.range = +b.dataset.range;
     document.querySelectorAll('.ed [data-range]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    dash.draw('price-daily');
+    dash.draw('price-line');
   }));
   return {EU, redrawAll};
 })();
@@ -148,7 +148,7 @@ window.EDL = {
 (function () {
   const {label} = EDL;
   const colorFor = (a) => { const i = EDS.areas.indexOf(a); return dash.colors[i % dash.colors.length]; };
-  const redraw = () => ['area-chips', 'price-daily', 'price-monthly'].forEach((n) => dash.draw(n));
+  const redraw = () => ['area-chips', 'price-line'].forEach((n) => dash.draw(n));
 
   dash.draw('area-chips', (el) => {
     el.replaceChildren();
@@ -184,16 +184,26 @@ window.EDL = {
   });
   const f0 = ED.f.n0;
 
-  dash.draw('price-daily', (el) => {
-    const d = dash.data('prices_daily');
-    if (d.status !== 'ok') { ED.placeholder(el, d.status); return; }
-    const last = d3.max(d.data, (r) => r.date); if (!last) { ED.placeholder(el, 'empty', 'No data'); return; }
-    const from = new Date(Date.parse(last) - (EDS.range - 1) * 86400000).toISOString().slice(0, 10);
-    const ser = EDS.areas.map((a) => ({label: label(a), color: colorFor(a), width: a === 'EU27' ? 2.2 : 1.4, values: d.data.filter((r) => r.area === a && r.date >= from).map((r) => ({x: ED.parseDay(r.date), y: +r.avg_eur_mwh}))}));
-    ED.lineChart(el, ser, {unit: '€/MWh', legend: true, xTick: EDS.range <= 90 ? ED.dayShort : (x) => ED.mLabel(x), empty: 'Pick at least one area'});
-  });
+  // One chart, by day (last 90 days to 18 months) or by month (since 2021, with the EU27 pre-crisis reference)
+  const pg = () => EDS.pg || 'd';
+  const showRange = () => document.querySelectorAll('.ed #pl-range').forEach((x) => { x.hidden = pg() !== 'd'; });
+  document.querySelectorAll('.ed [data-pg]').forEach((b) => b.addEventListener('click', () => {
+    EDS.pg = b.dataset.pg;
+    document.querySelectorAll('.ed [data-pg]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    showRange(); dash.draw('price-line');
+  }));
+  showRange();
 
-  dash.draw('price-monthly', (el) => {
+  dash.draw('price-line', (el) => {
+    if (pg() === 'd') {
+      const d = dash.data('prices_daily');
+      if (d.status !== 'ok') { ED.placeholder(el, d.status); return; }
+      const last = d3.max(d.data, (r) => r.date); if (!last) { ED.placeholder(el, 'empty', 'No data'); return; }
+      const from = new Date(Date.parse(last) - (EDS.range - 1) * 86400000).toISOString().slice(0, 10);
+      const ser = EDS.areas.map((a) => ({label: label(a), color: colorFor(a), width: a === 'EU27' ? 2.2 : 1.4, values: d.data.filter((r) => r.area === a && r.date >= from).map((r) => ({x: ED.parseDay(r.date), y: +r.avg_eur_mwh}))}));
+      ED.lineChart(el, ser, {unit: '€/MWh', legend: true, xTick: EDS.range <= 90 ? ED.dayShort : (x) => ED.mLabel(x), empty: 'Pick at least one area'});
+      return;
+    }
     const d = dash.data('prices_monthly');
     if (d.status !== 'ok') { ED.placeholder(el, d.status); return; }
     const ser = EDS.areas.map((a) => ({label: label(a), color: colorFor(a), width: a === 'EU27' ? 2.2 : 1.4, values: d.data.filter((r) => r.area === a).map((r) => ({x: ED.parseMonth(r.month), y: +r.avg_eur_mwh}))}));
