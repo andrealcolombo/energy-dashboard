@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-02 | Andrea | Claude | Latest: generation mix chart removed; gas and pump prices first, then electricity with the map |
 | 2026-12-02 | Andrea | Claude | Latest: map of country prices (day-ahead or 7-day average) under the electricity cards |
 | 2026-11-26 | Andrea | Claude | Download link under every chart: the data drawn, as CSV |
 | 2026-11-26 | Andrea | Claude | Flows: table by border visible again; monthly demand chart removed |
@@ -65,6 +66,9 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 ### 2026-12-02
 
+- **Latest reordered** (asked by Andrea). The generation mix chart (last 7 days) is removed from Latest, as it was
+  rarely looked at; the mix stays in Power system. The page now opens with gas (TTF, storage, household) and pump
+  prices, then electricity with the price map.
 - **Price map on Latest** (asked by Andrea). Under the three electricity cards, a map of Europe with each country's
   day-ahead price, coloured from yellow (cheap) to dark red. Chips switch between the latest day and the 7-day average.
   With the EU27 selected every country is coloured; with one country selected only that one is, the others in grey with

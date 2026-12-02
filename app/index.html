@@ -101,6 +101,18 @@
 
   <!-- ============ LATEST ============ -->
   <section id="latest" data-section>
+    <h3 id="latest-gas">Gas · wholesale (TTF), storage and household</h3>
+    <div class="kpis">
+      <div class="ti" id="t-ttf"><div class="lab">TTF · EU · <span data-draw="t-ttf-per">—</span></div><div class="v"><span data-draw="t-ttf" data-source="nl_latest" data-field="value" data-where="indicator=gas_ttf">—</span><span class="u">€/MWh</span></div><div class="c" data-draw="t-ttf-chg">—</div></div>
+      <div class="ti" id="t-sto"><div class="lab">Storage · EU · <span data-draw="t-sto-per">—</span></div><div class="v"><span data-draw="t-sto" data-source="nl_latest" data-field="value" data-where="indicator=gas_storage">—</span><span class="u">% full</span></div><div class="c" data-draw="t-sto-chg">—</div></div>
+      <div class="ti" id="t-rgas"><div class="lab">Household · <span data-draw="t-rgas-per">—</span></div><div class="v"><span data-draw="t-rgas" data-source="retail_latest" data-field="gas_eur_mwh" data-where="geo=EU27">—</span><span class="u">€/MWh</span></div><div class="c" data-draw="t-rgas-chg">—</div></div>
+    </div>
+
+    <h3 id="latest-fuels">Road fuels, pump price with taxes</h3>
+    <div class="kpis">
+      <div class="ti" id="t-dsl"><div class="lab">Diesel · <span data-draw="t-dsl-per">—</span></div><div class="v"><span data-draw="t-dsl" data-source="fuels_latest" data-field="diesel" data-where="country=EU">—</span><span class="u">€/l</span></div><div class="c" data-draw="t-dsl-chg">—</div></div>
+      <div class="ti" id="t-pet"><div class="lab">Petrol 95 · <span data-draw="t-pet-per">—</span></div><div class="v"><span data-draw="t-pet" data-source="fuels_latest" data-field="petrol_95" data-where="country=EU">—</span><span class="u">€/l</span></div><div class="c" data-draw="t-pet-chg">—</div></div>
+    </div>
     <h3 id="latest-elec">Electricity · wholesale (day-ahead) and household</h3>
     <div class="kpis">
       <div class="ti" id="t-whole"><div class="lab">Day-ahead · <span data-draw="t-whole-date">—</span></div><div class="v"><span data-draw="t-whole" data-source="kpi_power" data-field="last_day" data-where="area=EU27">—</span><span class="u">€/MWh</span></div><div class="c" data-draw="t-whole-chg">—</div></div>
@@ -116,25 +128,7 @@
     <div class="chart map" id="price-map" data-draw="price-map" data-source="kpi_power geo_europe" role="img" aria-label="Map of EU countries coloured by their day-ahead electricity price"></div>
     <p class="note wide">With the EU27 selected every country is coloured; with one country selected only that country is, and the others show their price in grey. Luxembourg shares the German price (DE-LU bidding zone). Cyprus and Malta have no day-ahead market.</p>
 
-    <h3 id="latest-gas">Gas · wholesale (TTF), storage and household</h3>
-    <div class="kpis">
-      <div class="ti" id="t-ttf"><div class="lab">TTF · EU · <span data-draw="t-ttf-per">—</span></div><div class="v"><span data-draw="t-ttf" data-source="nl_latest" data-field="value" data-where="indicator=gas_ttf">—</span><span class="u">€/MWh</span></div><div class="c" data-draw="t-ttf-chg">—</div></div>
-      <div class="ti" id="t-sto"><div class="lab">Storage · EU · <span data-draw="t-sto-per">—</span></div><div class="v"><span data-draw="t-sto" data-source="nl_latest" data-field="value" data-where="indicator=gas_storage">—</span><span class="u">% full</span></div><div class="c" data-draw="t-sto-chg">—</div></div>
-      <div class="ti" id="t-rgas"><div class="lab">Household · <span data-draw="t-rgas-per">—</span></div><div class="v"><span data-draw="t-rgas" data-source="retail_latest" data-field="gas_eur_mwh" data-where="geo=EU27">—</span><span class="u">€/MWh</span></div><div class="c" data-draw="t-rgas-chg">—</div></div>
-    </div>
-
-    <h3 id="latest-fuels">Road fuels, pump price with taxes</h3>
-    <div class="kpis">
-      <div class="ti" id="t-dsl"><div class="lab">Diesel · <span data-draw="t-dsl-per">—</span></div><div class="v"><span data-draw="t-dsl" data-source="fuels_latest" data-field="diesel" data-where="country=EU">—</span><span class="u">€/l</span></div><div class="c" data-draw="t-dsl-chg">—</div></div>
-      <div class="ti" id="t-pet"><div class="lab">Petrol 95 · <span data-draw="t-pet-per">—</span></div><div class="v"><span data-draw="t-pet" data-source="fuels_latest" data-field="petrol_95" data-where="country=EU">—</span><span class="u">€/l</span></div><div class="c" data-draw="t-pet-chg">—</div></div>
-    </div>
     <p class="note wide">▲▼ change on: the previous day (d/d) for the day-ahead price; the previous week (w/w) for 7-day averages, TTF, storage and pump prices; the same half-year a year earlier (y/y) for household prices. Red = higher price. w/e = week ending. TTF and gas storage are EU-wide.</p>
-
-    <h2 id="latest-mix">Generation mix · last 7 days <span class="muted" data-draw="wk-period">—</span></h2>
-    <div class="grid2">
-      <div class="chart short" data-draw="week-pie" data-source="mix_weekly" role="img" aria-label="Generation mix over the last 7 days"></div>
-      <div><div class="legend" data-draw="wk-legend"></div><p class="note" data-draw="week-note">—</p></div>
-    </div>
   </section>
 
   <!-- ============ PRICES ============ -->
@@ -320,6 +314,7 @@
       <table class="changes">
         <thead><tr><th>Date</th><th>Requested by</th><th>Made by</th><th>Change</th></tr></thead>
         <tbody>
+          <tr><td>2026-12-02</td><td>Andrea</td><td>Claude</td><td>Latest: generation mix chart removed; gas and pump prices first, then electricity with the map</td></tr>
           <tr><td>2026-12-02</td><td>Andrea</td><td>Claude</td><td>Latest: map of country prices (day-ahead or 7-day average) under the electricity cards</td></tr>
           <tr><td>2026-11-26</td><td>Andrea</td><td>Claude</td><td>Download link under every chart: the data drawn, as CSV</td></tr>
           <tr><td>2026-11-26</td><td>Andrea</td><td>Claude</td><td>Flows: table by border visible again; monthly demand chart removed</td></tr>
