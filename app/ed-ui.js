@@ -1021,7 +1021,7 @@ window.EDL = {
   dash.draw('rg-legend', (el) => {
     el.replaceChildren();
     SEA.forEach((s) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = SC[s]; i.style.opacity = '.75'; sp.append(i, document.createTextNode(s)); el.append(sp); });
-    const sp = document.createElement('span'); sp.textContent = unit() === 'pct' ? 'Dashed line: the day\'s average = 100%' : 'Dark tick: average price'; el.append(sp);
+    const sp = document.createElement('span'); sp.textContent = unit() === 'pct' ? 'Dashed line: the day\'s average = 100%' : 'Line and ticks: average price'; el.append(sp);
   });
 
   dash.draw('rg-chart', (el) => {
@@ -1062,6 +1062,12 @@ window.EDL = {
         })
         .on('pointerleave', () => { tip.hidden = true; });
     });
+    // Average price: the ticks joined by a line (in % the average is always 100, the dashed line)
+    if (!pct) {
+      const ln = rs.filter((r) => r.avg !== null && Number.isFinite(r.avg));
+      svg.append('path').datum(ln).style('pointer-events', 'none').attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('stroke-opacity', 0.8)
+        .attr('d', d3.line().x((r) => x(r.k) + bw / 2).y((r) => y(r.avg)));
+    }
     ED.dl(el, [g0 === 'd' ? 'date' : 'period', 'season', pct ? 'low (% of day average)' : 'low (€/MWh)', pct ? 'high (% of day average)' : 'high (€/MWh)', 'average (€/MWh)'],
       rs.map((r) => [g0 === 'd' ? r.date : r.lab, r.sea, val(r).lo, val(r).hi, r.avg]));
   });

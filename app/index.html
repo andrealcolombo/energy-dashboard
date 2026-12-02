@@ -184,7 +184,7 @@
     </div>
     <div class="chart" data-draw="rg-chart" data-source="prices_daily swing_periods" role="img" aria-label="For each day, month or season: the range from the cheapest to the dearest day-ahead price of the day, and the average price"></div>
     <div class="legend" data-draw="rg-legend"></div>
-    <p class="note wide">Each bar runs from the cheapest to the dearest price of the day. By month or season it runs from the typical (median) cheapest to the typical dearest price of the days in that period, so a few extreme days don't move it; the dark tick is the average price. In "% of the day's average" each day's average is 100%, so years with very different price levels can be compared (days averaging under 20 €/MWh are left out there). Winter runs from December to February. Countries with several zones (Italy, Denmark, Sweden): mean of the zones' lowest and highest prices; EU27: countries' lowest and highest prices weighted by demand. Hourly prices until September 2025, quarter-hours from October 2025, so bars are slightly longer from then by construction. Source: ENTSO-E Transparency Platform, day-ahead prices.</p>
+    <p class="note wide">Each bar runs from the cheapest to the dearest price of the day. By month or season it runs from the typical (median) cheapest to the typical dearest price of the days in that period, so a few extreme days don't move it; the line with dark ticks is the average price. In "% of the day's average" each day's average is 100%, so years with very different price levels can be compared (days averaging under 20 €/MWh are left out there). Winter runs from December to February. Countries with several zones (Italy, Denmark, Sweden): mean of the zones' lowest and highest prices; EU27: countries' lowest and highest prices weighted by demand. Hourly prices until September 2025, quarter-hours from October 2025, so bars are slightly longer from then by construction. Source: ENTSO-E Transparency Platform, day-ahead prices.</p>
   </section>
 
   <!-- ============ POWER SYSTEM ============ -->
@@ -325,6 +325,7 @@
       <table class="changes">
         <thead><tr><th>Date</th><th>Requested by</th><th>Made by</th><th>Change</th></tr></thead>
         <tbody>
+          <tr><td>2026-12-03</td><td>Andrea</td><td>Claude</td><td>Price range chart: average prices joined by a line</td></tr>
           <tr><td>2026-12-03</td><td>Andrea</td><td>Claude</td><td>Prices: new chart of the price range within the day (by day, month or season); negative-hours and daily-swing charts removed</td></tr>
           <tr><td>2026-12-02</td><td>Andrea</td><td>Claude</td><td>Map note shortened: explanation of the colouring removed</td></tr>
           <tr><td>2026-12-02</td><td>Andrea</td><td>Claude</td><td>Sources under each row of cards and under the map; sources written in every CSV download</td></tr>
