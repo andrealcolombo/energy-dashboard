@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe or download"
+        description: "probe, probe_ida or download"
         default: "probe"
       parts:
         description: "parts to download (JSON list)"
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   probe:
-    if: inputs.mode == 'probe'
+    if: startsWith(inputs.mode, 'probe')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -32,7 +32,7 @@ jobs:
       - run: pip install -r requirements.txt
       - env:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
-          MODE: probe
+          MODE: ${{ inputs.mode }}
         run: python -u src/fetch_hungary.py
 
   fetch:

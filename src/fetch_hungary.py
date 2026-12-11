@@ -392,7 +392,9 @@ def part_eua(_c=None) -> None:
         sys.exit("no EEX auction table found")
     df = pd.concat(frames, ignore_index=True)
     df = df[df["date"] >= "2023-01-01"].sort_values("date")
-    keep = {"Time": "time_cet", "Auction Name": "auction", "Contract": "contract", "Status": "status",
+    # "Time" is when EEX published the result, Frankfurt local time: converted to UTC
+    df["Time"] = pd.to_datetime(df["Time"], errors="coerce").dt.tz_localize("Europe/Berlin", ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC").dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    keep = {"Time": "result_published_utc", "Auction Name": "auction", "Contract": "contract", "Status": "status",
             "Auction Price €/tCO2": "price_eur_t", "Minimum Bid €/tCO2": "min_bid_eur_t", "Maximum Bid €/tCO2": "max_bid_eur_t",
             "Mean €/tCO2": "mean_bid_eur_t", "Median €/tCO2": "median_bid_eur_t", "Auction Volume tCO2": "volume_t",
             "Total Amount of Bids": "bids_t", "Cover Ratio": "cover_ratio", "Total Number of Bidders": "bidders",
@@ -412,9 +414,34 @@ PARTS = {"eua": part_eua, "system": part_system, "prices": part_prices, "capacit
          "reserves": part_reserves, "balancing": part_balancing, "intraday": part_intraday}
 
 
+def probe_ida() -> None:
+    """Which zones publish intraday auction (IDA) prices on ENTSO-E: HU against other zones."""
+    from entsoe.mappings import lookup_area
+
+    c = client()
+    for s, e in [(pd.Timestamp("2024-07-01", tz="UTC"), pd.Timestamp("2024-07-03", tz="UTC")),
+                 (pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=3), pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=1))]:
+        for z in ["HU", "DE_LU", "AT", "NL", "SI", "HR", "RO", "SK", "PL", "IT_NORD", "ES"]:
+            for seq in (1, 2, 3, None):
+                try:
+                    area = lookup_area(z)
+                    params = {"documentType": "A44", "in_Domain": area.code, "out_Domain": area.code, "contract_MarketAgreement.type": "A07"}
+                    if seq:
+                        params["classificationSequence_AttributeInstanceComponent.position"] = seq
+                    r = c._base_request(params=params, start=s, end=e)
+                    t = r.text
+                    print(f"IDA {s:%Y-%m-%d} {z} seq={seq}: {len(t)} chars, Points={t.count('<Point>')} "
+                          f"resolution={t[t.find('<resolution>') + 12:t.find('</resolution>')] if '<resolution>' in t else '-'}", flush=True)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"IDA {s:%Y-%m-%d} {z} seq={seq}: {type(exc).__name__} {str(exc)[:160]}", flush=True)
+
+
 def main() -> None:
     if os.environ.get("MODE") == "probe":
         probe()
+        return
+    if os.environ.get("MODE") == "probe_ida":
+        probe_ida()
         return
     part = os.environ.get("PART", "")
     if part not in PARTS:
