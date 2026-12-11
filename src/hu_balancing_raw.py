@@ -108,8 +108,11 @@ def intervals(xml: bytes) -> list[dict]:
     return rows
 
 
-def request_all(c, params: dict, start: pd.Timestamp, end: pd.Timestamp, paged: bool, log: list, label: str) -> list[dict]:
-    """All points for [start, end): yearly requests (with offset paging when asked), falling back to months."""
+def request_all(c, params: dict, start: pd.Timestamp, end: pd.Timestamp, paged: bool, log: list, label: str,
+                monthly: bool = False) -> list[dict]:
+    """All points for [start, end): yearly requests (monthly when asked), with offset paging when asked;
+    a failed year is retried month by month. Contracted reserves use monthly requests: a yearly request
+    lost aFRR and mFRR daily contracts from mid-Sep to Dec 2025 (found 12 Dec 2026)."""
     out = []
 
     def one(a, b):
@@ -142,7 +145,7 @@ def request_all(c, params: dict, start: pd.Timestamp, end: pd.Timestamp, paged: 
 
     cur = start
     while cur < end:
-        nxt = min(end, pd.Timestamp(year=cur.year + 1, month=1, day=1, tz="UTC"))
+        nxt = min(end, (cur + pd.offsets.MonthBegin(1)).normalize() if monthly else pd.Timestamp(year=cur.year + 1, month=1, day=1, tz="UTC"))
         t0 = time.time()
         try:
             rows = one(cur, nxt)
@@ -245,7 +248,7 @@ def reserves(c, process: str, start, log, agreements=("A01", "A03", "A13")) -> p
         params = {"documentType": "A81", "businessType": "B95", "controlArea_Domain": AREA,
                   "processType": process, "type_MarketAgreement.Type": agr}
         rows += [dict(r, doc="A81") for r in request_all(c, params, start, end, True, log,
-                                                        f"contracted {PRODUCT[process]} {AGREEMENT[agr]} A81")]
+                                                        f"contracted {PRODUCT[process]} {AGREEMENT[agr]} A81", monthly=True)]
     if not rows:
         return pd.DataFrame()
     df = pd.DataFrame(rows)

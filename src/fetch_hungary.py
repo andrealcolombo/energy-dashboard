@@ -520,7 +520,22 @@ def probe_currency() -> None:
         print(df.groupby(["m", "currency_Unit.name"])["v"].median().to_string(), flush=True)
 
 
+def probe_fx() -> None:
+    """Print ECB EUR/HUF daily reference rates (HUF per EUR) from Jul 2025, for analysis outside the repository."""
+    import requests
+
+    r = requests.get("https://data-api.ecb.europa.eu/service/data/EXR/D.HUF.EUR.SP00.A",
+                     params={"format": "csvdata", "startPeriod": "2025-07-01"}, timeout=120)
+    r.raise_for_status()
+    df = pd.read_csv(__import__("io").StringIO(r.text))
+    for _, x in df[["TIME_PERIOD", "OBS_VALUE"]].iterrows():
+        print(f"FX {x.TIME_PERIOD},{x.OBS_VALUE}", flush=True)
+
+
 def main() -> None:
+    if os.environ.get("MODE") == "probe_fx":
+        probe_fx()
+        return
     if os.environ.get("MODE") == "probe_currency":
         probe_currency()
         return
