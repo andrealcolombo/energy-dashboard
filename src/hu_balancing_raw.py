@@ -20,6 +20,22 @@ import xml.etree.ElementTree as ET
 import pandas as pd
 
 AREA = "10YHU-MAVIR----U"
+# MAVIR's balancing prices are in HUF until 30 Sep 2026 and in EUR from 1 Oct 2026 00:00 Budapest time
+# (the day Hungary joined PICASSO and MARI). ENTSO-E's currency label is not reliable: an extract that spans
+# the change is labelled HUF throughout (checked 11 Dec 2026: values from 1 Oct are ~200, i.e. EUR/MWh,
+# while a one-day request for 16 Nov 2026 says EUR). So the currency is set from the date and the
+# published label is kept in `currency_label_entsoe`.
+EUR_FROM = pd.Timestamp("2026-09-30T22:00:00Z")
+
+
+def set_currency(df: pd.DataFrame, tcol: str, label_col: str = "currency") -> pd.DataFrame:
+    t = pd.to_datetime(df[tcol], utc=True)
+    df = df.copy()
+    df["currency_label_entsoe"] = df[label_col] if label_col in df.columns else None
+    df["currency"] = (t >= EUR_FROM).map({True: "EUR", False: "HUF"})
+    bad = (df["currency_label_entsoe"].notna() & (df["currency_label_entsoe"] != df["currency"])).sum()
+    print(f"  currency set from date; ENTSO-E label differs on {bad} of {len(df)} rows", flush=True)
+    return df
 PRODUCT = {"A52": "FCR", "A51": "aFRR", "A47": "mFRR", "A46": "RR"}
 BUSINESS = {"A95": "FCR", "A96": "aFRR", "A97": "mFRR", "A98": "RR"}
 DIRECTION = {"A01": "up", "A02": "down", "A03": "symmetric"}
@@ -191,6 +207,7 @@ def imbalance(c, start, log) -> pd.DataFrame:
             out["imbalance_volume_direction"] = v.groupby("utc")["flowDirection.direction"].last().map(DIRECTION)
         out["imbalance_volume_unit"] = v.groupby("utc")["quantity_Measure_Unit.name"].last()
     out = out.sort_index()
+    out = set_currency(out.reset_index(), "utc").set_index("utc")
     out.index = utc_str(out.index.to_series())
     return out
 
@@ -206,8 +223,9 @@ def activated(c, start, log) -> pd.DataFrame:
         "standard_product": g.get("standard_MarketProduct.marketProductType", pd.Series(index=g.index, dtype=object)),
         "price": num(g["activation_Price.amount"]),
         "currency": g["currency_Unit.name"],
-        "unit": g["currency_Unit.name"] + "/" + g["price_Measure_Unit.name"].str.replace("MWH", "MWh"),
+        "price_unit": "currency/" + g["price_Measure_Unit.name"].str.replace("MWH", "MWh"),
     })
+    out = set_currency(out, "utc")
     return out.drop_duplicates().sort_values(["utc", "product", "direction"])
 
 
@@ -238,6 +256,7 @@ def reserves(c, process: str, start, log, agreements=("A01", "A03", "A13")) -> p
         "currency": get("currency_Unit.name"),
         "price_unit_published": get("price_Measure_Unit.name"),
     })
+    out = set_currency(out, "utc_start")
     return out.drop_duplicates().sort_values(["utc_start", "market", "direction", "source_type"])
 
 
