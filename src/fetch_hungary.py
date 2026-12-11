@@ -118,11 +118,248 @@ def probe() -> None:
             print(f"PROBE raw A44 contract {ct}: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
 
 
+# ---------------------------------------------------------------- download
+
+def years(start: pd.Timestamp):
+    """(start, end) pairs, one calendar year at a time up to now: a failure loses one year only."""
+    now = pd.Timestamp.now(tz="UTC").floor("h")
+    cur = start
+    while cur < now:
+        nxt = min(now, pd.Timestamp(year=cur.year + 1, month=1, day=1, tz="UTC"))
+        yield cur, nxt
+        cur = nxt
+
+
+def quarters(s: pd.Timestamp, e: pd.Timestamp):
+    cur = s
+    while cur < e:
+        nxt = min(e, (cur + pd.offsets.QuarterBegin(startingMonth=1)).normalize())
+        if nxt <= cur:
+            nxt = e
+        yield cur, nxt
+        cur = nxt
+
+
+LOG: list[dict] = []  # one row per query and period: what worked, for the notes
+
+
+def fetch(label: str, fn, start: pd.Timestamp, dedup: bool = True):
+    """Run fn(s, e) year by year (falling back to quarters if a year fails). Concatenate, UTC index."""
+    parts = []
+    for s, e in years(start):
+        chunks = [(s, e)]
+        for attempt in range(2):
+            ok, err = [], None
+            for a, b in chunks:
+                t0 = time.time()
+                try:
+                    r = fn(a, b)
+                    if r is not None and len(r):
+                        r = r.copy()
+                        r.index = r.index.tz_convert("UTC")
+                        r = r[(r.index >= a) & (r.index < b)]
+                        ok.append(r)
+                    LOG.append({"series": label, "from": a, "to": b, "status": "ok", "points": 0 if r is None else len(r)})
+                    print(f"  {label} {a:%Y-%m-%d}..{b:%Y-%m-%d}: ok {0 if r is None else len(r)} ({time.time() - t0:.0f}s)", flush=True)
+                except Exception as exc:  # noqa: BLE001
+                    name = type(exc).__name__
+                    print(f"  {label} {a:%Y-%m-%d}..{b:%Y-%m-%d}: {name} {str(exc)[:120]} ({time.time() - t0:.0f}s)", flush=True)
+                    if name != "NoMatchingDataError":
+                        err = exc
+                    LOG.append({"series": label, "from": a, "to": b, "status": name, "points": 0})
+            if err is None or attempt == 1:
+                parts += ok
+                break
+            chunks = list(quarters(s, e))  # retry the year quarter by quarter
+            LOG[:] = [x for x in LOG if not (x["series"] == label and x["from"] >= s and x["to"] <= e)]
+    if not parts:
+        return None
+    out = pd.concat(parts)
+    if dedup:
+        out = out[~out.index.duplicated(keep="last")]
+    return out.sort_index()
+
+
+def hourly(obj):
+    """Hourly mean in UTC (15-minute values averaged; an hour with no value stays empty)."""
+    if obj is None:
+        return None
+    return obj.resample("1h").mean()
+
+
+def frame_index(start: pd.Timestamp) -> pd.DatetimeIndex:
+    end = pd.Timestamp.now(tz="UTC").floor("h")
+    return pd.date_range(start, end, freq="1h", inclusive="left", name="utc")
+
+
+def gen_columns(df: pd.DataFrame) -> pd.DataFrame:
+    names = []
+    for col in df.columns:
+        if isinstance(col, tuple):
+            kind, what = col[0], col[1]
+            name = f"gen_{kind}" if what == "Actual Aggregated" else f"cons_{kind}"
+        else:
+            name = f"gen_{col}"
+        names.append(slug(name) + "_mw")
+    out = df.copy()
+    out.columns = names
+    return out
+
+
+def slug(text: str) -> str:
+    import re
+
+    return re.sub(r"[^a-z0-9]+", "_", str(text).lower()).strip("_")
+
+
+def write(df: pd.DataFrame, name: str, index_label="utc") -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    if isinstance(df.index, pd.DatetimeIndex):
+        df = df.copy()
+        df.index = df.index.strftime("%Y-%m-%dT%H:%M:%SZ")
+    df.round(3).to_csv(OUT / name, index_label=index_label)
+    print(f"WROTE {name} {df.shape}", flush=True)
+
+
+def part_system(c) -> None:
+    idx = frame_index(START)
+    cols = {}
+    load = fetch("load", lambda s, e: call(c, "query_load", "HU", start=s, end=e), START)
+    if load is not None:
+        cols["load_mw"] = hourly(load.iloc[:, 0])
+    gen = fetch("generation", lambda s, e: call(c, "query_generation", "HU", start=s, end=e), START)
+    if gen is not None:
+        g = gen_columns(gen)
+        g = g.T.groupby(level=0).sum(min_count=1).T  # a type split over two columns after renaming
+        for k in g.columns:
+            cols[k] = hourly(g[k])
+    price = fetch("price HU", lambda s, e: call(c, "query_day_ahead_prices", "HU", start=s, end=e), START)
+    if price is not None:
+        cols["price_da_eur_mwh"] = hourly(price)
+    for n in NEIGHBOURS:
+        for a, b in (("HU", n), (n, "HU")):
+            s_ = fetch(f"flow {a}>{b}", lambda s, e, a=a, b=b: call(c, "query_crossborder_flows", a, b, start=s, end=e), START)
+            if s_ is not None:
+                cols[f"flow_{a}_{b}_mw"] = hourly(s_)
+    df = pd.DataFrame(cols).reindex(idx)
+    df.index.name = "utc"
+    write(df, "hu_hourly.csv")
+
+
+def part_prices(c) -> None:
+    idx = frame_index(START)
+    cols = {}
+    for z in PRICE_ZONES:
+        p = fetch(f"price {z}", lambda s, e, z=z: call(c, "query_day_ahead_prices", z, start=s, end=e), START)
+        if p is not None:
+            cols[f"{z}_eur_mwh"] = hourly(p)
+    df = pd.DataFrame(cols).reindex(idx)
+    write(df, "da_prices_hu_neighbours_hourly.csv")
+
+
+def part_capacity(c) -> None:
+    rows = []
+    now = pd.Timestamp.now(tz="UTC")
+    for y in range(CAPACITY_START, now.year + 2):  # next year too: published in December
+        s, e = pd.Timestamp(f"{y}-01-01", tz="UTC"), pd.Timestamp(f"{y}-12-31", tz="UTC")
+        try:
+            df = call(c, "query_installed_generation_capacity", "HU", start=s, end=e)
+            for t, v in df.iloc[0].items():
+                rows.append({"year": y, "production_type": t, "mw": v})
+            LOG.append({"series": "installed capacity", "from": s, "to": e, "status": "ok", "points": len(df.columns)})
+            print(f"  capacity {y}: ok {len(df.columns)} types", flush=True)
+        except Exception as exc:  # noqa: BLE001
+            LOG.append({"series": "installed capacity", "from": s, "to": e, "status": type(exc).__name__, "points": 0})
+            print(f"  capacity {y}: {type(exc).__name__}", flush=True)
+    if rows:
+        df = pd.DataFrame(rows).pivot(index="year", columns="production_type", values="mw")
+        df.columns = [slug(x) + "_mw" for x in df.columns]
+        df["total_mw"] = df.sum(axis=1, min_count=1)
+        write(df, "hu_installed_capacity_annual.csv", index_label="year")
+
+
+RESERVES = {"A52": "fcr", "A51": "afrr", "A47": "mfrr"}
+AGREEMENTS = {"A01": "daily", "A03": "monthly", "A13": "hourly"}
+
+
+def part_reserves(c) -> None:
+    idx = frame_index(START)
+    cols = {}
+    for pt, prod in RESERVES.items():
+        for mt, agr in AGREEMENTS.items():
+            for what, method, unit in (("volume", "query_contracted_reserve_amount", "mw"), ("price", "query_contracted_reserve_prices", "eur_mw")):
+                df = fetch(f"reserve {prod} {agr} {what}",
+                           lambda s, e, pt=pt, mt=mt, method=method: call(c, method, "HU", start=s, end=e, process_type=pt, type_marketagreement_type=mt), START)
+                if df is None:
+                    continue
+                if isinstance(df, pd.Series):
+                    df = df.to_frame("Symmetric")
+                for d in df.columns:
+                    cols[f"{prod}_{agr}_{slug(d)}_{what}_{unit}"] = hourly(pd.to_numeric(df[d], errors="coerce"))
+    out = pd.DataFrame(cols).reindex(idx)
+    write(out.dropna(axis=1, how="all"), "hu_reserves_contracted_hourly.csv")
+
+
+def part_balancing(c) -> None:
+    # imbalance prices and volumes, native 15-minute resolution
+    cols = {}
+    ip = fetch("imbalance prices", lambda s, e: call(c, "query_imbalance_prices", "HU", start=s, end=e), START)
+    if ip is not None:
+        for k in ip.columns:
+            cols[f"imbalance_price_{slug(k)}_eur_mwh"] = pd.to_numeric(ip[k], errors="coerce")
+    iv = fetch("imbalance volumes", lambda s, e: call(c, "query_imbalance_volumes", "HU", start=s, end=e), START)
+    if iv is not None:
+        if isinstance(iv, pd.DataFrame):
+            for k in iv.columns:
+                cols[f"imbalance_volume_{slug(k)}_mwh"] = pd.to_numeric(iv[k], errors="coerce")
+        else:
+            cols["imbalance_volume_mwh"] = iv
+    if cols:
+        write(pd.DataFrame(cols).sort_index(), "hu_imbalance_15min.csv")
+    # prices of activated balancing energy [17.1.F]
+    frames = []
+    for pt in ["A16", "A60", "A61", "A68"]:
+        df = fetch(f"activated energy prices {pt}", lambda s, e, pt=pt: call(c, "query_activated_balancing_energy_prices", "HU", start=s, end=e, process_type=pt), START, dedup=False)
+        if df is not None:
+            frames.append(df.assign(process_type=pt))
+    if frames:
+        df = pd.concat(frames).sort_index()
+        df.columns = [slug(x) for x in df.columns]
+        write(df, "hu_activated_balancing_energy_prices.csv")
+
+
+def part_intraday(c) -> None:
+    cols = {}
+    start = pd.Timestamp("2024-01-01", tz="UTC")
+    for seq in (1, 2, 3):
+        s_ = fetch(f"intraday auction IDA{seq}", lambda s, e, seq=seq: call(c, "query_intraday_prices", "HU", start=s, end=e, sequence=seq), start)
+        if s_ is not None:
+            cols[f"ida{seq}_eur_mwh"] = s_ if isinstance(s_, pd.Series) else s_.iloc[:, 0]
+    if cols:
+        df = pd.DataFrame(cols).sort_index()
+        write(df, "hu_intraday_auction_prices_15min.csv")
+        write(hourly(df), "hu_intraday_auction_prices_hourly.csv")
+
+
+PARTS = {"system": part_system, "prices": part_prices, "capacity": part_capacity,
+         "reserves": part_reserves, "balancing": part_balancing, "intraday": part_intraday}
+
+
 def main() -> None:
     if os.environ.get("MODE") == "probe":
         probe()
         return
-    sys.exit("full download not written yet")
+    part = os.environ.get("PART", "")
+    if part not in PARTS:
+        sys.exit(f"PART must be one of {list(PARTS)}")
+    c = client()
+    PARTS[part](c)
+    OUT.mkdir(parents=True, exist_ok=True)
+    log = pd.DataFrame(LOG)
+    if len(log):
+        for k in ("from", "to"):
+            log[k] = pd.to_datetime(log[k]).dt.strftime("%Y-%m-%dT%H:%MZ")
+    log.to_csv(OUT / f"_log_{part}.csv", index=False)
 
 
 if __name__ == "__main__":

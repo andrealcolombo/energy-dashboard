@@ -2,13 +2,18 @@ name: Hungary data set (probe or download)
 
 # Separate data set for an analysis of Hungary (not shown in the dashboard).
 # mode=probe: test every query and print what works (no commit).
-# mode=download: download every part from 2023 (capacity from 2021) and commit data/hungary/.
+# mode=download: download every part from 2023 (capacity from 2021), in parallel jobs,
+# then write data/hungary/coverage.csv and commit data/hungary/ (src/fetch_hungary.py).
+# parts: comma-separated subset of system,prices,capacity,reserves,balancing,intraday (download only).
 on:
   workflow_dispatch:
     inputs:
       mode:
         description: "probe or download"
         default: "probe"
+      parts:
+        description: "parts to download (JSON list)"
+        default: '["system","prices","capacity","reserves","balancing","intraday"]'
 
 permissions:
   contents: write
@@ -29,3 +34,69 @@ jobs:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
           MODE: probe
         run: python -u src/fetch_hungary.py
+
+  fetch:
+    if: inputs.mode == 'download'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          PART: ${{ matrix.part }}
+          DATA_DIR: out
+        run: python -u src/fetch_hungary.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hungary-${{ matrix.part }}
+          path: out/
+          if-no-files-found: ignore
+
+  merge:
+    needs: fetch
+    if: always() && inputs.mode == 'download'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: git pull --ff-only origin main
+      - name: Collect files and the download log
+        run: |
+          mkdir -p data/hungary
+          find parts -name '*.csv' ! -name '_log_*' -exec cp {} data/hungary/ \;
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+          logs = [pd.read_csv(p) for p in Path("parts").glob("*/_log_*.csv") if p.stat().st_size > 1]
+          target = Path("data/hungary/download_log.csv")
+          if target.exists():
+              logs.insert(0, pd.read_csv(target))
+          if logs:
+              out = pd.concat(logs).drop_duplicates(["series", "from", "to"], keep="last").sort_values(["series", "from"])
+              out.to_csv(target, index=False)
+          PY
+          python src/hungary_coverage.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/hungary/
+          git diff --cached --quiet && exit 0
+          git commit -m "Hungary data set: ENTSO-E download ($(date -u +%Y-%m-%d))"
+          git push
