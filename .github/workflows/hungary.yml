@@ -4,7 +4,8 @@ name: Hungary data set (probe or download)
 # mode=probe: test every query and print what works (no commit).
 # mode=download: download every part from 2023 (capacity from 2021), in parallel jobs,
 # then write data/hungary/coverage.csv and commit data/hungary/ (src/fetch_hungary.py).
-# parts: JSON list, subset of system,prices,capacity,reserves,balancing,intraday,eua (download only).
+# parts: JSON list of parts (see PARTS in src/fetch_hungary.py). The slices sys_core, flows_XX and res_XX
+# split system and reserves over parallel jobs; hungary_join.py joins them.
 on:
   workflow_dispatch:
     inputs:
@@ -13,7 +14,7 @@ on:
         default: "probe"
       parts:
         description: "parts to download (JSON list)"
-        default: '["system","prices","capacity","reserves","balancing","intraday","eua"]'
+        default: '["sys_core","flows_AT","flows_SK","flows_RO","flows_HR","flows_RS","flows_UA","flows_SI","res_fcr","res_afrr","res_mfrr","prices","capacity","balancing","intraday","eua"]'
 
 permissions:
   contents: write
@@ -91,6 +92,7 @@ jobs:
               out = pd.concat(logs).drop_duplicates(["series", "from", "to"], keep="last").sort_values(["series", "from"])
               out.to_csv(target, index=False)
           PY
+          python src/hungary_join.py
           python src/hungary_coverage.py
       - name: Commit
         run: |

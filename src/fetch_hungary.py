@@ -221,29 +221,29 @@ def write(df: pd.DataFrame, name: str, index_label="utc") -> None:
     print(f"WROTE {name} {df.shape}", flush=True)
 
 
-def part_system(c) -> None:
+def part_system(c, core: bool = True, neighbours=None, target: str = "hu_hourly.csv") -> None:
     idx = frame_index(START)
     cols = {}
-    load = fetch("load", lambda s, e: call(c, "query_load", "HU", start=s, end=e), START)
+    load = None if not core else fetch("load", lambda s, e: call(c, "query_load", "HU", start=s, end=e), START)
     if load is not None:
         cols["load_mw"] = hourly(load.iloc[:, 0])
-    gen = fetch("generation", lambda s, e: call(c, "query_generation", "HU", start=s, end=e), START)
+    gen = None if not core else fetch("generation", lambda s, e: call(c, "query_generation", "HU", start=s, end=e), START)
     if gen is not None:
         g = gen_columns(gen)
         g = g.T.groupby(level=0).sum(min_count=1).T  # a type split over two columns after renaming
         for k in g.columns:
             cols[k] = hourly(g[k])
-    price = fetch("price HU", lambda s, e: call(c, "query_day_ahead_prices", "HU", start=s, end=e), START)
+    price = None if not core else fetch("price HU", lambda s, e: call(c, "query_day_ahead_prices", "HU", start=s, end=e), START)
     if price is not None:
         cols["price_da_eur_mwh"] = hourly(price)
-    for n in NEIGHBOURS:
+    for n in (NEIGHBOURS if neighbours is None else neighbours):
         for a, b in (("HU", n), (n, "HU")):
             s_ = fetch(f"flow {a}>{b}", lambda s, e, a=a, b=b: call(c, "query_crossborder_flows", a, b, start=s, end=e), START)
             if s_ is not None:
                 cols[f"flow_{a}_{b}_mw"] = hourly(s_)
     df = pd.DataFrame(cols).reindex(idx)
     df.index.name = "utc"
-    write(df, "hu_hourly.csv")
+    write(df, target)
 
 
 def part_prices(c) -> None:
@@ -282,10 +282,12 @@ RESERVES = {"A52": "fcr", "A51": "afrr", "A47": "mfrr"}
 AGREEMENTS = {"A01": "daily", "A03": "monthly", "A13": "hourly"}
 
 
-def part_reserves(c) -> None:
+def part_reserves(c, only=None, target: str = "hu_reserves_contracted_hourly.csv") -> None:
     idx = frame_index(START)
     cols = {}
     for pt, prod in RESERVES.items():
+        if only and prod != only:
+            continue
         for mt, agr in AGREEMENTS.items():
             for what, method, unit in (("volume", "query_contracted_reserve_amount", "mw"), ("price", "query_contracted_reserve_prices", "eur_mw")):
                 df = fetch(f"reserve {prod} {agr} {what}",
@@ -297,7 +299,7 @@ def part_reserves(c) -> None:
                 for d in df.columns:
                     cols[f"{prod}_{agr}_{slug(d)}_{what}_{unit}"] = hourly(pd.to_numeric(df[d], errors="coerce"))
     out = pd.DataFrame(cols).reindex(idx)
-    write(out.dropna(axis=1, how="all"), "hu_reserves_contracted_hourly.csv")
+    write(out.dropna(axis=1, how="all"), target)
 
 
 def part_balancing(c) -> None:
@@ -410,7 +412,15 @@ def part_eua(_c=None) -> None:
     print(f"WROTE eua_auctions_eex.csv {df.shape}", flush=True)
 
 
-PARTS = {"eua": part_eua, "system": part_system, "prices": part_prices, "capacity": part_capacity,
+# Slices that run in parallel jobs; files named _cols_<target>__<slice>.csv are joined by
+# column in the workflow's merge step (src/hungary_join.py).
+SLICES = {"sys_core": lambda c: part_system(c, core=True, neighbours=[], target="_cols_hu_hourly__core.csv")}
+for _n in NEIGHBOURS:
+    SLICES[f"flows_{_n}"] = lambda c, n=_n: part_system(c, core=False, neighbours=[n], target=f"_cols_hu_hourly__{n}.csv")
+for _p in RESERVES.values():
+    SLICES[f"res_{_p}"] = lambda c, p=_p: part_reserves(c, only=p, target=f"_cols_hu_reserves_contracted_hourly__{p}.csv")
+
+PARTS = {**SLICES, "eua": part_eua, "system": part_system, "prices": part_prices, "capacity": part_capacity,
          "reserves": part_reserves, "balancing": part_balancing, "intraday": part_intraday}
 
 
