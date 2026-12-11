@@ -213,11 +213,17 @@ def imbalance(c, start, log) -> pd.DataFrame:
 
 
 def activated(c, start, log) -> pd.DataFrame:
-    rows = request_all(c, {"documentType": "A84", "controlArea_Domain": AREA, "processType": "A16"}, start,
-                       pd.Timestamp.now(tz="UTC").floor("h"), False, log, "activated balancing energy prices A84")
+    # A16 realised; A60 mFRR scheduled activation and A61 mFRR direct activation (MARI, from 1 Oct 2026 in HU);
+    # A67 central selection aFRR, A68 local selection aFRR [codes from the ENTSO-E code list; A67 to be confirmed]
+    rows = []
+    for pt in ("A16", "A60", "A61", "A67", "A68"):
+        rows += [dict(r, process=pt) for r in request_all(
+            c, {"documentType": "A84", "controlArea_Domain": AREA, "processType": pt}, start,
+            pd.Timestamp.now(tz="UTC").floor("h"), False, log, f"activated balancing energy prices A84 {pt}")]
     g = to_grid(rows)
     out = pd.DataFrame({
         "utc": utc_str(g["utc"]),
+        "process_type": g["process"],
         "product": g["businessType"].map(BUSINESS).fillna(g["businessType"]),
         "direction": g["flowDirection.direction"].map(DIRECTION).fillna(g.get("flowDirection.direction")),
         "standard_product": g.get("standard_MarketProduct.marketProductType", pd.Series(index=g.index, dtype=object)),
@@ -226,7 +232,7 @@ def activated(c, start, log) -> pd.DataFrame:
         "price_unit": "currency/" + g["price_Measure_Unit.name"].str.replace("MWH", "MWh"),
     })
     out = set_currency(out, "utc")
-    return out.drop_duplicates().sort_values(["utc", "product", "direction"])
+    return out.drop_duplicates().sort_values(["utc", "product", "direction", "process_type"])
 
 
 def reserves(c, process: str, start, log, agreements=("A01", "A03", "A13")) -> pd.DataFrame:
