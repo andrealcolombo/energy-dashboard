@@ -19,7 +19,8 @@ rows: dict[str, list[Path]] = {}
 for p in DIR.glob("_rows_*.csv"):
     rows.setdefault(p.stem[len("_rows_"):].split("__")[0], []).append(p)
 for target, paths in rows.items():  # long-format slices: stacked, not joined
-    df = pd.concat([pd.read_csv(p) for p in sorted(paths)], ignore_index=True)
+    frames = [pd.read_csv(p) for p in sorted(paths) if p.stat().st_size > 2]  # a slice with no data is an empty file
+    df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     df.to_csv(DIR / f"{target}.csv", index=False)
     print(f"stacked {target}.csv from {[p.name for p in paths]}: {df.shape}")
     for p in paths:
