@@ -278,56 +278,32 @@ def part_capacity(c) -> None:
         write(df, "hu_installed_capacity_annual.csv", index_label="year")
 
 
-RESERVES = {"A52": "fcr", "A51": "afrr", "A47": "mfrr"}
-AGREEMENTS = {"A01": "daily", "A03": "monthly", "A13": "hourly"}
+def part_bal(kind: str):
+    """Balancing data from ENTSO-E's raw XML (src/hu_balancing_raw.py): currency kept on every row."""
+    import hu_balancing_raw as raw
 
-
-def part_reserves(c, only=None, target: str = "hu_reserves_contracted_hourly.csv") -> None:
-    idx = frame_index(START)
-    cols = {}
-    for pt, prod in RESERVES.items():
-        if only and prod != only:
-            continue
-        for mt, agr in AGREEMENTS.items():
-            for what, method, unit in (("volume", "query_contracted_reserve_amount", "mw"), ("price", "query_contracted_reserve_prices", "eur_mw")):
-                df = fetch(f"reserve {prod} {agr} {what}",
-                           lambda s, e, pt=pt, mt=mt, method=method: call(c, method, "HU", start=s, end=e, process_type=pt, type_marketagreement_type=mt), START)
-                if df is None:
-                    continue
-                if isinstance(df, pd.Series):
-                    df = df.to_frame("Symmetric")
-                for d in df.columns:
-                    cols[f"{prod}_{agr}_{slug(d)}_{what}_{unit}"] = hourly(pd.to_numeric(df[d], errors="coerce"))
-    out = pd.DataFrame(cols).reindex(idx)
-    write(out.dropna(axis=1, how="all"), target)
-
-
-def part_balancing(c) -> None:
-    # imbalance prices and volumes, native 15-minute resolution
-    cols = {}
-    ip = fetch("imbalance prices", lambda s, e: call(c, "query_imbalance_prices", "HU", start=s, end=e), START)
-    if ip is not None:
-        for k in ip.columns:
-            cols[f"imbalance_price_{slug(k)}_eur_mwh"] = pd.to_numeric(ip[k], errors="coerce")
-    iv = fetch("imbalance volumes", lambda s, e: call(c, "query_imbalance_volumes", "HU", start=s, end=e), START)
-    if iv is not None:
-        if isinstance(iv, pd.DataFrame):
-            for k in iv.columns:
-                cols[f"imbalance_volume_{slug(k)}_mwh"] = pd.to_numeric(iv[k], errors="coerce")
+    def run(c) -> None:
+        OUT.mkdir(parents=True, exist_ok=True)
+        if kind == "imbalance":
+            df = raw.imbalance(c, START, LOG)
+            raw.sanity(df.reset_index(), ["imbalance_price_long", "imbalance_price_short", "imbalance_volume"])
+            raw.first_switch(df.reset_index(), "utc")
+            df.to_csv(OUT / "hu_imbalance_15min.csv", index_label="utc")
+            print(f"WROTE hu_imbalance_15min.csv {df.shape}", flush=True)
+        elif kind == "activated":
+            df = raw.activated(c, START, LOG)
+            raw.sanity(df, ["price"])
+            raw.first_switch(df, "utc")
+            df.to_csv(OUT / "hu_activated_balancing_energy_prices_15min.csv", index=False)
+            print(f"WROTE hu_activated_balancing_energy_prices_15min.csv {df.shape}", flush=True)
         else:
-            cols["imbalance_volume_mwh"] = iv
-    if cols:
-        write(pd.DataFrame(cols).sort_index(), "hu_imbalance_15min.csv")
-    # prices of activated balancing energy [17.1.F]
-    frames = []
-    for pt in ["A16", "A60", "A61", "A68"]:
-        df = fetch(f"activated energy prices {pt}", lambda s, e, pt=pt: call(c, "query_activated_balancing_energy_prices", "HU", start=s, end=e, process_type=pt), START, dedup=False)
-        if df is not None:
-            frames.append(df.assign(process_type=pt))
-    if frames:
-        df = pd.concat(frames).sort_index()
-        df.columns = [slug(x) for x in df.columns]
-        write(df, "hu_activated_balancing_energy_prices.csv")
+            df = raw.reserves(c, kind, START, LOG)
+            raw.sanity(df, ["volume_mw", "price"])
+            raw.first_switch(df, "utc_start")
+            name = f"_rows_hu_reserves_contracted__{raw.PRODUCT[kind]}.csv"
+            df.to_csv(OUT / name, index=False)
+            print(f"WROTE {name} {df.shape}", flush=True)
+    return run
 
 
 def part_intraday(c) -> None:
@@ -417,11 +393,12 @@ def part_eua(_c=None) -> None:
 SLICES = {"sys_core": lambda c: part_system(c, core=True, neighbours=[], target="_cols_hu_hourly__core.csv")}
 for _n in NEIGHBOURS:
     SLICES[f"flows_{_n}"] = lambda c, n=_n: part_system(c, core=False, neighbours=[n], target=f"_cols_hu_hourly__{n}.csv")
-for _p in RESERVES.values():
-    SLICES[f"res_{_p}"] = lambda c, p=_p: part_reserves(c, only=p, target=f"_cols_hu_reserves_contracted_hourly__{p}.csv")
+
+SLICES.update({"bal_imbalance": part_bal("imbalance"), "bal_activated": part_bal("activated"),
+               "bal_res_fcr": part_bal("A52"), "bal_res_afrr": part_bal("A51"), "bal_res_mfrr": part_bal("A47")})
 
 PARTS = {**SLICES, "eua": part_eua, "system": part_system, "prices": part_prices, "capacity": part_capacity,
-         "reserves": part_reserves, "balancing": part_balancing, "intraday": part_intraday}
+         "intraday": part_intraday}
 
 
 def probe_ida() -> None:

@@ -1,0 +1,252 @@
+"""Hungarian balancing data read straight from ENTSO-E's XML, keeping currency and every series.
+
+Why not entsoe-py: for Hungary it drops the currency (MAVIR publishes HUF until autumn 2026, EUR after),
+merges the generation and load series of contracted reserves, and misses periods published in the
+compressed curve type A03 (a value holds until the next position). Checked on 11 Dec 2026.
+
+Documents (ENTSO-E API document types, Regulation 543/2013 article):
+  A85 imbalance prices [17.1.G], A86 imbalance volumes [17.1.H],
+  A84 prices of activated balancing energy [17.1.F],
+  A81 contracted reserves, volumes [17.1.B] (from autumn 2026 with the procurement price),
+  A89 contracted reserves, prices [17.1.C].
+"""
+
+from __future__ import annotations
+
+import io
+import time
+import zipfile
+import xml.etree.ElementTree as ET
+
+import pandas as pd
+
+AREA = "10YHU-MAVIR----U"
+PRODUCT = {"A52": "FCR", "A51": "aFRR", "A47": "mFRR", "A46": "RR"}
+BUSINESS = {"A95": "FCR", "A96": "aFRR", "A97": "mFRR", "A98": "RR"}
+DIRECTION = {"A01": "up", "A02": "down", "A03": "symmetric"}
+AGREEMENT = {"A01": "daily", "A02": "weekly", "A03": "monthly", "A04": "yearly", "A06": "long term", "A13": "hourly"}
+PSR = {"A03": "generation", "A04": "load", "A05": "generation and load"}
+CATEGORY = {"A04": "long", "A05": "short", "A06": "-"}
+STEP = {"PT15M": "15min", "PT30M": "30min", "PT60M": "1h", "P1D": "1D", "P7D": "7D", "P1M": "MS", "P1Y": "YS"}
+
+
+def _local(tag: str) -> str:
+    return tag.split("}", 1)[-1]
+
+
+def _child(el, name):
+    for c in el:
+        if _local(c.tag) == name:
+            return c
+    return None
+
+
+def _text(el, name):
+    c = _child(el, name)
+    return None if c is None else (c.text or "").strip()
+
+
+def documents(content: bytes) -> list[bytes]:
+    if content[:2] == b"PK":
+        with zipfile.ZipFile(io.BytesIO(content)) as z:
+            return [z.read(n) for n in z.namelist() if n.lower().endswith(".xml")]
+    return [content]
+
+
+def intervals(xml: bytes) -> list[dict]:
+    """One row per point, with its validity interval [start, end) in UTC and the series attributes."""
+    root = ET.fromstring(xml)
+    rows = []
+    for ts in root:
+        if _local(ts.tag) != "TimeSeries":
+            continue
+        attrs = {_local(c.tag): (c.text or "").strip() for c in ts if _local(c.tag) not in ("Period",) and len(c) == 0}
+        curve = attrs.get("curveType", "A01")
+        for per in ts:
+            if _local(per.tag) != "Period":
+                continue
+            ti = _child(per, "timeInterval")
+            p_start = pd.Timestamp(_text(ti, "start"))
+            p_end = pd.Timestamp(_text(ti, "end"))
+            res = _text(per, "resolution")
+            step = pd.tseries.frequencies.to_offset(STEP[res])
+            pts = []
+            for pt in per:
+                if _local(pt.tag) != "Point":
+                    continue
+                vals = {}
+                for c in pt:
+                    n = _local(c.tag)
+                    if n == "Financial_Price":
+                        vals[f"financial_price_{_text(c, 'priceDescriptor.type')}"] = _text(c, "amount")
+                    elif len(c) == 0:
+                        vals[n] = (c.text or "").strip()
+                pts.append((int(vals.pop("position")), vals))
+            pts.sort(key=lambda x: x[0])
+            for i, (pos, vals) in enumerate(pts):
+                start = p_start + (pos - 1) * step
+                if curve == "A03":
+                    end = p_start + (pts[i + 1][0] - 1) * step if i + 1 < len(pts) else p_end
+                else:
+                    end = start + step
+                rows.append({**attrs, **vals, "start": start, "end": min(end, p_end), "resolution": res})
+    return rows
+
+
+def request_all(c, params: dict, start: pd.Timestamp, end: pd.Timestamp, paged: bool, log: list, label: str) -> list[dict]:
+    """All points for [start, end): yearly requests (with offset paging when asked), falling back to months."""
+    out = []
+
+    def one(a, b):
+        """Points for [a, b). With paging, ask again with offset +100 while an answer holds 100 or more
+        documents or time series (the API's page size); duplicates are dropped later."""
+        rows = []
+        for off in (range(0, 5000, 100) if paged else [None]):
+            p = dict(params)
+            if off is not None:
+                p["offset"] = off
+            try:
+                r = c._base_request(params=p, start=a, end=b)
+            except Exception as exc:  # noqa: BLE001
+                if type(exc).__name__ == "NoMatchingDataError":
+                    break
+                raise
+            docs = documents(r.content)
+            n_series = sum(d.count(b"<TimeSeries>") for d in docs)
+            for d in docs:
+                rows += intervals(d)
+            if off is None or max(len(docs), n_series) < 100:
+                break
+        return rows
+
+    cur = start
+    while cur < end:
+        nxt = min(end, pd.Timestamp(year=cur.year + 1, month=1, day=1, tz="UTC"))
+        t0 = time.time()
+        try:
+            rows = one(cur, nxt)
+            out += rows
+            log.append({"series": label, "from": cur, "to": nxt, "status": "ok" if rows else "NoMatchingDataError", "points": len(rows)})
+            print(f"  {label} {cur:%Y-%m-%d}..{nxt:%Y-%m-%d}: {len(rows)} points ({time.time() - t0:.0f}s)", flush=True)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  {label} {cur:%Y}: {type(exc).__name__} {str(exc)[:150]}; retrying month by month", flush=True)
+            m = cur
+            while m < nxt:
+                m2 = min(nxt, m + pd.offsets.MonthBegin(1))
+                try:
+                    rows = one(m, m2)
+                    out += rows
+                    log.append({"series": label, "from": m, "to": m2, "status": "ok" if rows else "NoMatchingDataError", "points": len(rows)})
+                except Exception as exc2:  # noqa: BLE001
+                    log.append({"series": label, "from": m, "to": m2, "status": type(exc2).__name__, "points": 0})
+                    print(f"  {label} {m:%Y-%m}: {type(exc2).__name__} {str(exc2)[:150]}", flush=True)
+                m = m2
+        cur = nxt
+    return out
+
+
+def to_grid(rows: list[dict], freq: str = "15min") -> pd.DataFrame:
+    """Expand intervals to a regular grid (one row per step and series)."""
+    recs = []
+    for r in rows:
+        for t in pd.date_range(r["start"], r["end"], freq=freq, inclusive="left"):
+            recs.append({**r, "utc": t})
+    df = pd.DataFrame(recs)
+    return df.drop(columns=["start", "end"]) if len(df) else df
+
+
+def utc_str(s: pd.Series) -> pd.Series:
+    return pd.to_datetime(s, utc=True).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def num(s):
+    return pd.to_numeric(s, errors="coerce")
+
+
+# ---------------------------------------------------------------- outputs
+
+def imbalance(c, start, log) -> pd.DataFrame:
+    prices = request_all(c, {"documentType": "A85", "controlArea_Domain": AREA}, start, pd.Timestamp.now(tz="UTC").floor("h"), False, log, "imbalance prices A85")
+    vols = request_all(c, {"documentType": "A86", "controlArea_Domain": AREA}, start, pd.Timestamp.now(tz="UTC").floor("h"), False, log, "imbalance volumes A86")
+    p = to_grid(prices)
+    p["side"] = p.get("imbalance_Price.category", pd.Series(dtype=str)).map(CATEGORY).fillna("-")
+    p["price"] = num(p["imbalance_Price.amount"])
+    wide = p.pivot_table(index="utc", columns="side", values="price", aggfunc="last")
+    wide.columns = [f"imbalance_price_{x}" for x in wide.columns]
+    cur = p.groupby("utc")["currency_Unit.name"].agg(lambda x: "/".join(sorted(set(x.dropna()))))
+    fin = [k for k in p.columns if k.startswith("financial_price_")]
+    out = wide.join(cur.rename("currency"))
+    for k in fin:
+        out[k] = num(p.groupby("utc")[k].last())
+    if vols:
+        v = to_grid(vols)
+        v["q"] = num(v["quantity"])
+        out["imbalance_volume"] = v.groupby("utc")["q"].sum(min_count=1)
+        if "flowDirection.direction" in v.columns:  # as published: A01 up, A02 down
+            out["imbalance_volume_direction"] = v.groupby("utc")["flowDirection.direction"].last().map(DIRECTION)
+        out["imbalance_volume_unit"] = v.groupby("utc")["quantity_Measure_Unit.name"].last()
+    out = out.sort_index()
+    out.index = utc_str(out.index.to_series())
+    return out
+
+
+def activated(c, start, log) -> pd.DataFrame:
+    rows = request_all(c, {"documentType": "A84", "controlArea_Domain": AREA, "processType": "A16"}, start,
+                       pd.Timestamp.now(tz="UTC").floor("h"), False, log, "activated balancing energy prices A84")
+    g = to_grid(rows)
+    out = pd.DataFrame({
+        "utc": utc_str(g["utc"]),
+        "product": g["businessType"].map(BUSINESS).fillna(g["businessType"]),
+        "direction": g["flowDirection.direction"].map(DIRECTION).fillna(g.get("flowDirection.direction")),
+        "standard_product": g.get("standard_MarketProduct.marketProductType", pd.Series(index=g.index, dtype=object)),
+        "price": num(g["activation_Price.amount"]),
+        "currency": g["currency_Unit.name"],
+        "unit": g["currency_Unit.name"] + "/" + g["price_Measure_Unit.name"].str.replace("MWH", "MWh"),
+    })
+    return out.drop_duplicates().sort_values(["utc", "product", "direction"])
+
+
+def reserves(c, process: str, start, log) -> pd.DataFrame:
+    rows = []
+    end = pd.Timestamp.now(tz="UTC").floor("h")
+    for agr in ("A01", "A03", "A13", "A02", "A04"):
+        base = {"controlArea_Domain": AREA, "processType": process, "Type_MarketAgreement.Type": agr}
+        rows += [dict(r, doc="A81") for r in request_all(c, {**base, "documentType": "A81", "businessType": "B95"}, start, end, True, log,
+                                                        f"contracted {PRODUCT[process]} {AGREEMENT[agr]} volumes A81")]
+        rows += [dict(r, doc="A89") for r in request_all(c, {**base, "documentType": "A89"}, start, end, True, log,
+                                                        f"contracted {PRODUCT[process]} {AGREEMENT[agr]} prices A89")]
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(rows)
+    get = lambda k: df[k] if k in df.columns else pd.Series(index=df.index, dtype=object)  # noqa: E731
+    out = pd.DataFrame({
+        "utc_start": utc_str(df["start"]), "utc_end": utc_str(df["end"]),
+        "product": PRODUCT[process],
+        "market": get("type_MarketAgreement.type").map(AGREEMENT).fillna(get("type_MarketAgreement.type")),
+        "direction": get("flowDirection.direction").map(DIRECTION).fillna(get("flowDirection.direction")),
+        "source_type": get("mktPSRType.psrType").map(PSR).fillna(get("mktPSRType.psrType")),
+        "standard_product": get("standard_MarketProduct.marketProductType"),
+        "document": df["doc"],
+        "volume_mw": num(get("quantity")),
+        "price": num(get("procurement_Price.amount")),
+        "currency": get("currency_Unit.name"),
+        "price_unit_published": get("price_Measure_Unit.name"),
+    })
+    return out.drop_duplicates().sort_values(["utc_start", "market", "direction", "source_type", "document"])
+
+
+def sanity(df: pd.DataFrame, cols) -> None:
+    for k in cols:
+        if k in df.columns:
+            print(f"  {k}: {df[k].describe().round(2).to_dict()}", flush=True)
+    if "currency" in df.columns:
+        print("  currency by year:", df.groupby(pd.to_datetime(df.iloc[:, 0], utc=True).dt.year)["currency"].value_counts().to_dict(), flush=True)
+
+
+def first_switch(df: pd.DataFrame, tcol: str) -> None:
+    if "currency" not in df.columns:
+        return
+    d = df[[tcol, "currency"]].dropna().sort_values(tcol)
+    ch = d[d["currency"] != d["currency"].shift()]
+    print("  currency changes:", ch.head(10).to_dict("records"), flush=True)
+

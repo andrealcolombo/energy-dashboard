@@ -15,6 +15,15 @@ groups: dict[str, list[Path]] = {}
 for p in DIR.glob("_cols_*.csv"):
     target, part = p.stem[len("_cols_"):].split("__")
     groups.setdefault(target, []).append(p)
+rows: dict[str, list[Path]] = {}
+for p in DIR.glob("_rows_*.csv"):
+    rows.setdefault(p.stem[len("_rows_"):].split("__")[0], []).append(p)
+for target, paths in rows.items():  # long-format slices: stacked, not joined
+    df = pd.concat([pd.read_csv(p) for p in sorted(paths)], ignore_index=True)
+    df.to_csv(DIR / f"{target}.csv", index=False)
+    print(f"stacked {target}.csv from {[p.name for p in paths]}: {df.shape}")
+    for p in paths:
+        p.unlink()
 for target, paths in groups.items():
     order = ORDER.get(target, [])
     paths.sort(key=lambda p: order.index(p.stem.split("__")[1]) if p.stem.split("__")[1] in order else 99)
