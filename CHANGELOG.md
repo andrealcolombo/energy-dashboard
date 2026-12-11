@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-11 | Andrea | Claude | Hungary data set for a separate analysis (data/hungary/), not shown in the dashboard |
 | 2026-12-03 | Andrea | Claude | Prices: daily and monthly charts merged (Day/Month buttons); hourly profile moved to "More detail" |
 | 2026-12-03 | Andrea | Claude | Price range chart: average prices joined by a line |
 | 2026-12-03 | Andrea | Claude | Prices: new chart of the price range within the day (by day, month or season); negative-hours and daily-swing charts removed |
@@ -68,6 +69,19 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 "Requested by: Claude" means a fix Claude found and made while working on another request.
 
 ## Details
+
+### 2026-12-11
+
+- **Hungary data set** (asked by Andrea, for an analysis of Hungary; not used by the dashboard or the public site).
+  New folder `data/hungary/` with hourly load, generation by type, day-ahead price and cross-border flows of Hungary;
+  hourly day-ahead prices of HU and its neighbours; installed capacity; contracted reserves, activated balancing
+  energy prices and imbalance prices; EU ETS primary auction prices (EEX). All timestamps in UTC, from 2023.
+  `data/hungary/README.md` gives source, coverage and gaps of each file. Download: `src/fetch_hungary.py`,
+  `src/hu_balancing_raw.py`, manual workflow `hungary.yml`.
+- Balancing data are read from ENTSO-E's raw XML because entsoe-py drops the currency (HUF until 30 Sep 2026, EUR
+  from 1 Oct 2026, when Hungary joined PICASSO and MARI) and misreads parts of the series.
+- EEX auction data: EEX's terms forbid republication without consent; Andrea decided to include them, citing EEX.
+  Intraday prices (HUPX) and daily TTF prices are not included: no public source allows republication.
 
 ### 2026-12-03
 

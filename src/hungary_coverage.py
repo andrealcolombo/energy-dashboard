@@ -31,8 +31,8 @@ def main() -> None:
             continue
         freq = next((f for k, f in FREQ.items() if p.name.endswith(k)), None)
         df = pd.read_csv(p)
-        if freq is None or "utc" not in df.columns:
-            continue
+        if freq is None or "utc" not in df.columns or "product" in df.columns:
+            continue  # long-format files (one row per product and direction) are described in README.md
         df["utc"] = pd.to_datetime(df["utc"], utc=True)
         df = df.groupby("utc").first()  # one row per step
         full = pd.date_range(df.index.min(), df.index.max(), freq=freq)

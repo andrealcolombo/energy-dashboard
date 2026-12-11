@@ -1,10 +1,5 @@
 series,from,to,status,points
 EUA auctions (EEX),2023-01-09T00:00Z,2026-12-11T00:00Z,ok,871
-activated balancing energy prices A84,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,42075
-activated balancing energy prices A84,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,44084
-activated balancing energy prices A84,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,36590
-activated balancing energy prices A84,2026-01-01T00:00Z,2026-12-11T21:00Z,ok,36831
-activated balancing energy prices A84,2026-01-01T00:00Z,2026-12-11T22:00Z,ok,36836
 activated balancing energy prices A84 A16,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,42075
 activated balancing energy prices A84 A16,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,44084
 activated balancing energy prices A84 A16,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,36590
@@ -36,22 +31,6 @@ activated balancing energy prices A84 A68,2023-01-01T00:00Z,2024-01-01T00:00Z,No
 activated balancing energy prices A84 A68,2024-01-01T00:00Z,2025-01-01T00:00Z,NoMatchingDataError,0
 activated balancing energy prices A84 A68,2025-01-01T00:00Z,2026-01-01T00:00Z,NoMatchingDataError,0
 activated balancing energy prices A84 A68,2026-01-01T00:00Z,2026-12-11T22:00Z,ok,41
-activated energy prices A16,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,6144
-activated energy prices A16,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35136
-activated energy prices A16,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35040
-activated energy prices A16,2026-01-01T00:00Z,2026-12-11T18:00Z,ok,26164
-activated energy prices A60,2023-01-01T00:00Z,2024-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A60,2024-01-01T00:00Z,2025-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A60,2025-01-01T00:00Z,2026-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A60,2026-01-01T00:00Z,2026-12-11T18:00Z,ok,2
-activated energy prices A61,2023-01-01T00:00Z,2024-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A61,2024-01-01T00:00Z,2025-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A61,2025-01-01T00:00Z,2026-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A61,2026-01-01T00:00Z,2026-12-11T18:00Z,ok,5
-activated energy prices A68,2023-01-01T00:00Z,2024-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A68,2024-01-01T00:00Z,2025-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A68,2025-01-01T00:00Z,2026-01-01T00:00Z,NoMatchingDataError,0
-activated energy prices A68,2026-01-01T00:00Z,2026-12-11T18:00Z,ok,6
 contracted FCR daily A81,2023-01-01T00:00Z,2024-01-01T00:00Z,NoMatchingDataError,0
 contracted FCR daily A81,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,185
 contracted FCR daily A81,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,366
@@ -148,19 +127,11 @@ generation,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,35040
 generation,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35136
 generation,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35040
 generation,2026-01-01T00:00Z,2026-12-11T20:00Z,ok,33104
-imbalance prices,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,35040
-imbalance prices,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35136
-imbalance prices,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35040
-imbalance prices,2026-01-01T00:00Z,2026-12-11T18:00Z,ok,33095
 imbalance prices A85,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,62650
 imbalance prices A85,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,67984
 imbalance prices A85,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,68486
 imbalance prices A85,2026-01-01T00:00Z,2026-12-11T21:00Z,ok,65266
 imbalance prices A85,2026-01-01T00:00Z,2026-12-11T22:00Z,ok,65272
-imbalance volumes,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,35040
-imbalance volumes,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35136
-imbalance volumes,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35040
-imbalance volumes,2026-01-01T00:00Z,2026-12-11T18:00Z,ok,33096
 imbalance volumes A86,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,35028
 imbalance volumes A86,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35125
 imbalance volumes A86,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35035

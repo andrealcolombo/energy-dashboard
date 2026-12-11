@@ -20,7 +20,8 @@ and the CSV files in `data/dashboard/`.
   Nothing else from the newsletter (other indicators, commentary) may be committed.
 - Never print or commit the ENTSO-E API key. It is the GitHub secret `ENTSOE_API_KEY`.
 - Public sources only in this repository: ENTSO-E Transparency Platform, EC Weekly Oil Bulletin, Eurostat,
-  IMF commodity prices via FRED (TTF).
+  IMF commodity prices via FRED (TTF). Exception decided by Andrea on 11 Dec 2026: EEX EU ETS primary auction
+  results in `data/hungary/eua_auctions_eex.csv` (EEX terms restrict republication; cite EEX).
 - The public website (`site/`, GitHub Pages) must never show the DG ENER tab, other newsletter figures, the news
   feed or the change log. `site/build_site.py` removes them and stops if any is left.
 
@@ -35,6 +36,9 @@ and the CSV files in `data/dashboard/`.
 - `src/build_geo.py` — country borders for the flows map (Natural Earth), run by hand.
 - `src/fetch_ttf.py` — TTF monthly average (IMF via FRED), daily run.
 - `src/build_excel.py` — one Excel file with all public datasets.
+- `data/hungary/` — separate data set for an analysis of Hungary (not used by the app or the site): `src/fetch_hungary.py`,
+  `src/hu_balancing_raw.py` (balancing data from ENTSO-E's raw XML, currency kept), workflow `hungary.yml` (manual).
+  Notes on sources and gaps in `data/hungary/README.md`.
 - `site/` — public website built from `app/` (`build_site.py`, `runtime.js`, `extra.js`);
   `.github/workflows/pages.yml` deploys it to GitHub Pages after each data update.
 - `app/index.html` — the dashboard page (Claude "Data" dashboard type: d3 + `dash` runtime). One country selector (`EDS.c`) drives every tab;
