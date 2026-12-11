@@ -341,7 +341,65 @@ def part_intraday(c) -> None:
         write(hourly(df), "hu_intraday_auction_prices_hourly.csv")
 
 
-PARTS = {"system": part_system, "prices": part_prices, "capacity": part_capacity,
+EEX_ZIP = ("https://www.eex.com/fileadmin/EEX/Downloads/Markets/Environmentals/EUA_Emission_Spot_Primary_Market_Auction_Report/"
+           "Archive_Reports/emission-spot-primary-market-auction-report-2012-2025-data.zip")
+EEX_YEAR = "https://public.eex-group.com/eex/eua-auction-report/emission-spot-primary-market-auction-report-{y}-data.xlsx"
+
+
+def eex_sheets(content: bytes, label: str) -> list[pd.DataFrame]:
+    """Auction tables from one EEX xlsx: the header is the first row that has a 'Date' cell."""
+    import io
+
+    out = []
+    for name, raw in pd.read_excel(io.BytesIO(content), sheet_name=None, header=None).items():
+        hdr = next((i for i in range(min(len(raw), 30)) if raw.iloc[i].astype(str).str.strip().str.lower().eq("date").any()), None)
+        print(f"  EEX {label} sheet {name!r}: {raw.shape}, header row {hdr}", flush=True)
+        if hdr is None:
+            continue
+        df = raw.iloc[hdr + 1:].copy()
+        df.columns = [str(x).strip() for x in raw.iloc[hdr]]
+        print(f"    columns: {list(df.columns)}", flush=True)
+        df = df.loc[:, [c for c in df.columns if c and c != "nan"]]
+        df["date"] = pd.to_datetime(df["Date"], errors="coerce", dayfirst=True)
+        df = df.dropna(subset=["date"])
+        df["sheet"] = name
+        out.append(df)
+    return out
+
+
+def part_eua(_c=None) -> None:
+    """EUA primary auction results (EEX), every auction from 2023."""
+    import io
+    import zipfile
+
+    import requests
+
+    frames = []
+    r = requests.get(EEX_ZIP, timeout=120)
+    r.raise_for_status()
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        for n in z.namelist():
+            print("  EEX zip member:", n, flush=True)
+            if n.lower().endswith((".xlsx", ".xls")) and any(str(y) in n for y in range(2023, 2026)):
+                frames += eex_sheets(z.read(n), n)
+    for y in range(2026, pd.Timestamp.now().year + 1):
+        r = requests.get(EEX_YEAR.format(y=y), timeout=120)
+        print(f"  EEX {y}: HTTP {r.status_code}", flush=True)
+        if r.ok:
+            frames += eex_sheets(r.content, str(y))
+    if not frames:
+        sys.exit("no EEX auction table found")
+    df = pd.concat(frames, ignore_index=True)
+    df = df[df["date"] >= "2023-01-01"].sort_values("date")
+    df.insert(0, "date_utc", df.pop("date").dt.strftime("%Y-%m-%d"))
+    df = df.drop(columns=["Date"]).drop_duplicates()
+    LOG.append({"series": "EUA auctions (EEX)", "from": pd.Timestamp(df["date_utc"].min()), "to": pd.Timestamp(df["date_utc"].max()), "status": "ok", "points": len(df)})
+    OUT.mkdir(parents=True, exist_ok=True)
+    df.to_csv(OUT / "eua_auctions_eex.csv", index=False)
+    print(f"WROTE eua_auctions_eex.csv {df.shape}", flush=True)
+
+
+PARTS = {"eua": part_eua, "system": part_system, "prices": part_prices, "capacity": part_capacity,
          "reserves": part_reserves, "balancing": part_balancing, "intraday": part_intraday}
 
 
@@ -352,7 +410,7 @@ def main() -> None:
     part = os.environ.get("PART", "")
     if part not in PARTS:
         sys.exit(f"PART must be one of {list(PARTS)}")
-    c = client()
+    c = None if part == "eua" else client()
     PARTS[part](c)
     OUT.mkdir(parents=True, exist_ok=True)
     log = pd.DataFrame(LOG)
