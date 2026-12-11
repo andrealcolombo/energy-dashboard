@@ -489,7 +489,44 @@ def probe_units() -> None:
                 print(f"UNITS {lab} {name}: {type(exc).__name__} {str(exc)[:200]}", flush=True)
 
 
+def probe_xml() -> None:
+    """Print the start of the raw XML (header and first TimeSeries) for the HU balancing documents."""
+    import io
+    import re
+    import zipfile
+
+    c = client()
+    area = "10YHU-MAVIR----U"
+    docs = {
+        "A85 imbalance prices": {"documentType": "A85", "controlArea_Domain": area},
+        "A84 activated prices": {"documentType": "A84", "controlArea_Domain": area},
+        "A81 contracted aFRR daily": {"documentType": "A81", "businessType": "B95", "processType": "A51",
+                                      "Type_MarketAgreement.Type": "A01", "controlArea_Domain": area},
+        "A81 contracted FCR daily": {"documentType": "A81", "businessType": "B95", "processType": "A52",
+                                     "Type_MarketAgreement.Type": "A01", "controlArea_Domain": area},
+    }
+    for lab, (a, b) in {"2023-06": ("2023-06-05", "2023-06-06"), "2026-11": ("2026-11-16", "2026-11-17")}.items():
+        s, e = pd.Timestamp(a, tz="UTC"), pd.Timestamp(b, tz="UTC")
+        for name, params in docs.items():
+            try:
+                r = c._base_request(params=params, start=s, end=e)
+                content = r.content
+                if content[:2] == b"PK":
+                    with zipfile.ZipFile(io.BytesIO(content)) as z:
+                        content = z.read(z.namelist()[0])
+                t = content.decode("utf-8", "replace")
+                t = re.sub(r"\s+", " ", t)
+                i = t.find("<TimeSeries>")
+                print(f"XML {lab} {name}: header {t[:700]}", flush=True)
+                print(f"XML {lab} {name}: series {t[i:i + 2500]}", flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print(f"XML {lab} {name}: {type(exc).__name__} {str(exc)[:200]}", flush=True)
+
+
 def main() -> None:
+    if os.environ.get("MODE") == "probe_xml":
+        probe_xml()
+        return
     if os.environ.get("MODE") == "probe_units":
         probe_units()
         return
