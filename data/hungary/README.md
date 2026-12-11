@@ -55,12 +55,16 @@ timestamp; `coverage.csv` lists them in full.
   the other borders: none.
 - **Sparse by nature:** `cons_fossil_oil_mw`, `cons_hydro_water_reservoir_mw` (last value Jul 2025) and
   `cons_fossil_gas_mw` (a single value) are reported only occasionally. Their empty hours are not data losses.
-- **Check:** load equals generation plus net imports within about 20 MW on average in every year.
+- **Check:** load minus (generation + net imports) averages within ±21 MW in every year; the mean absolute
+  difference is 28–30 MW in 2023–2025 and 64 MW in 2026 (monthly means +34 to +49 MW in Apr–Oct 2026, −44 and
+  −61 MW in Nov–Dec 2026). Small next to a load of 4–6 GW, but the 2026 data are less consistent.
+- **End:** this file runs to 2026-12-11 19:00 UTC, the price file to 17:00 UTC (the last two hours here have no price).
 
 ### `da_prices_hu_neighbours_hourly.csv`: day-ahead prices, hourly, from 1 Jan 2023
 - **Source:** ENTSO-E [12.1.D], EUR/MWh, zones HU, AT, SK, RO, HR, RS, SI. Hourly mean of 15-minute prices from 1 Oct 2025.
 - **Gaps:** HU, SK, RO, HR miss 21 Nov 2026 (24 hours); AT, SI and RS are complete.
-- Serbia is not part of the single day-ahead coupling: its price is formed separately and never equals the HU price.
+- Serbia is not part of the single day-ahead coupling: its price is formed separately and equals the HU price in
+  only 0.1–0.2% of hours.
 
 ### `hu_installed_capacity_annual.csv`: installed capacity per production type, 2021–2027
 - **Source:** ENTSO-E [14.1.A], MW at the start of each year, as published by MAVIR. 2027 is the value already
@@ -78,6 +82,7 @@ timestamp; `coverage.csv` lists them in full.
   6 quarter-hours: Hungary applies a single imbalance price. `financial_price_A01` / `_A02` (from 2025) are price
   components published by MAVIR; their meaning is to be checked in the ENTSO-E guide before use.
 - `imbalance_volume` in MWh, with `imbalance_volume_direction` (up / down) as published.
+- Extremes: the highest EUR imbalance price is 14,954 €/MWh (Oct–Dec 2026); check it against MAVIR before use.
 - **Gaps:** none.
 
 ### `hu_activated_balancing_energy_prices_15min.csv`: prices of activated balancing energy, 15 minutes, from 1 Jan 2023
@@ -100,8 +105,12 @@ timestamp; `coverage.csv` lists them in full.
 - **Layout:** one row per period in which a value holds (`utc_start`, `utc_end`), by `product` (FCR, aFRR, mFRR),
   `market` (daily, monthly, hourly = type of contract), `direction` (up, down, symmetric for FCR) and `source_type`
   (generation, load, generation and load: the kind of unit offering). `volume_mw` in MW; `price` per MW in `currency`.
-- **Currency:** HUF until 30 Sep 2026, EUR after; here ENTSO-E's labels agree with the date. Rows with a volume but
-  no price carry no label in the source.
+- **Currency:** HUF until 30 Sep 2026, EUR after; here ENTSO-E's labels agree with the date. `currency` is filled
+  from the date on every row; `currency_label_entsoe` is empty where the source gives a volume without a price.
+- **Volume and price on separate rows:** for aFRR and mFRR ENTSO-E often publishes the volume and the price of the
+  same period as separate series, so one row has the volume and another the price (29,213 such pairs). Combine them
+  on `utc_start`, `utc_end`, `product`, `market`, `direction`, `source_type` before summing or joining. Some prices are
+  exactly 0. EUR rows run to 31 Dec 2026: monthly contracts already concluded for December.
 - **Price unit:** the documents carry no price unit. Regulation 543/2013 says "per MW and per procurement period";
   the levels (FCR about 7 EUR/MW in Oct–Dec 2026, aFRR under 1 EUR/MW) suggest per MW per hour. To be checked on the
   ENTSO-E platform before use.
