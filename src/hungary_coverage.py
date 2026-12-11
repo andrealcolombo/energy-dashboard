@@ -53,9 +53,9 @@ def main() -> None:
                 listed += f"; +{len(g) - 15} shorter"
             rows.append({"file": p.name, "column": col, "first": fmt(valid.min()), "last": fmt(valid.max()),
                          "expected": len(span), "missing": int(miss.sum()), "missing_periods": listed})
-    out = pd.DataFrame(rows)
+    out = pd.DataFrame(rows, columns=["file", "column", "first", "last", "expected", "missing", "missing_periods"])
     out.to_csv(DIR / "coverage.csv", index=False)
-    print(out[["file", "column", "first", "last", "expected", "missing"]].to_string())
+    print(out.drop(columns="missing_periods").to_string())
 
 
 if __name__ == "__main__":

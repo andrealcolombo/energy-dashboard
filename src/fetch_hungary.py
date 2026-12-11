@@ -392,9 +392,17 @@ def part_eua(_c=None) -> None:
         sys.exit("no EEX auction table found")
     df = pd.concat(frames, ignore_index=True)
     df = df[df["date"] >= "2023-01-01"].sort_values("date")
-    df.insert(0, "date_utc", df.pop("date").dt.strftime("%Y-%m-%d"))
-    df = df.drop(columns=["Date"]).drop_duplicates()
-    LOG.append({"series": "EUA auctions (EEX)", "from": pd.Timestamp(df["date_utc"].min()), "to": pd.Timestamp(df["date_utc"].max()), "status": "ok", "points": len(df)})
+    keep = {"Time": "time_cet", "Auction Name": "auction", "Contract": "contract", "Status": "status",
+            "Auction Price €/tCO2": "price_eur_t", "Minimum Bid €/tCO2": "min_bid_eur_t", "Maximum Bid €/tCO2": "max_bid_eur_t",
+            "Mean €/tCO2": "mean_bid_eur_t", "Median €/tCO2": "median_bid_eur_t", "Auction Volume tCO2": "volume_t",
+            "Total Amount of Bids": "bids_t", "Cover Ratio": "cover_ratio", "Total Number of Bidders": "bidders",
+            "Number of Successful Bidders": "successful_bidders", "Total Revenue €": "revenue_eur"}
+    out = df[["date"] + [k for k in keep if k in df.columns]].rename(columns=keep)
+    # the column naming the auctioning state or platform is "Country" until 2025, "Zone" from 2026
+    out.insert(3, "country_or_zone", df.get("Country", pd.Series(index=df.index, dtype=object)).fillna(df.get("Zone", pd.Series(index=df.index, dtype=object))))
+    out.insert(0, "date", out.pop("date").dt.strftime("%Y-%m-%d"))
+    df = out.drop_duplicates()
+    LOG.append({"series": "EUA auctions (EEX)", "from": pd.Timestamp(df["date"].min()), "to": pd.Timestamp(df["date"].max()), "status": "ok", "points": len(df)})
     OUT.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT / "eua_auctions_eex.csv", index=False)
     print(f"WROTE eua_auctions_eex.csv {df.shape}", flush=True)
