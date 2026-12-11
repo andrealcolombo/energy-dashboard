@@ -1,0 +1,31 @@
+name: Hungary data set (probe or download)
+
+# Separate data set for an analysis of Hungary (not shown in the dashboard).
+# mode=probe: test every query and print what works (no commit).
+# mode=download: download every part from 2023 (capacity from 2021) and commit data/hungary/.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe or download"
+        default: "probe"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    if: inputs.mode == 'probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          MODE: probe
+        run: python -u src/fetch_hungary.py
