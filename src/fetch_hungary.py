@@ -502,7 +502,28 @@ def probe_xml() -> None:
                 print(f"XML {lab} {name}: {type(exc).__name__} {str(exc)[:200]}", flush=True)
 
 
+def probe_currency() -> None:
+    """Currency label of HU imbalance prices (A85) by month, for a long and for short requests."""
+    import hu_balancing_raw as raw
+
+    c = client()
+    windows = [("2026-01-01", "2026-12-11"), ("2026-09-01", "2026-12-11"), ("2026-09-25", "2026-10-05"), ("2026-11-16", "2026-11-17")]
+    for a, b in windows:
+        r = c._base_request(params={"documentType": "A85", "controlArea_Domain": raw.AREA},
+                            start=pd.Timestamp(a, tz="UTC"), end=pd.Timestamp(b, tz="UTC"))
+        docs = raw.documents(r.content)
+        rows = [x for d in docs for x in raw.intervals(d)]
+        df = pd.DataFrame(rows)
+        df["m"] = df["start"].dt.strftime("%Y-%m-%d") if b < "2026-10-06" else df["start"].dt.strftime("%Y-%m")
+        df["v"] = pd.to_numeric(df["imbalance_Price.amount"], errors="coerce")
+        print(f"CUR {a}..{b}: {len(docs)} docs, zip={r.content[:2] == b'PK'}", flush=True)
+        print(df.groupby(["m", "currency_Unit.name"])["v"].median().to_string(), flush=True)
+
+
 def main() -> None:
+    if os.environ.get("MODE") == "probe_currency":
+        probe_currency()
+        return
     if os.environ.get("MODE") == "probe_xml":
         probe_xml()
         return
