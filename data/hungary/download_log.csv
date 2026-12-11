@@ -4,6 +4,7 @@ activated balancing energy prices A84,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,420
 activated balancing energy prices A84,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,44084
 activated balancing energy prices A84,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,36590
 activated balancing energy prices A84,2026-01-01T00:00Z,2026-12-11T21:00Z,ok,36831
+activated balancing energy prices A84,2026-01-01T00:00Z,2026-12-11T22:00Z,ok,36836
 activated energy prices A16,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,6144
 activated energy prices A16,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35136
 activated energy prices A16,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35040
@@ -88,6 +89,7 @@ imbalance prices A85,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,62650
 imbalance prices A85,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,67984
 imbalance prices A85,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,68486
 imbalance prices A85,2026-01-01T00:00Z,2026-12-11T21:00Z,ok,65266
+imbalance prices A85,2026-01-01T00:00Z,2026-12-11T22:00Z,ok,65272
 imbalance volumes,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,35040
 imbalance volumes,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35136
 imbalance volumes,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35040
@@ -96,6 +98,7 @@ imbalance volumes A86,2023-01-01T00:00Z,2024-01-01T00:00Z,ok,35028
 imbalance volumes A86,2024-01-01T00:00Z,2025-01-01T00:00Z,ok,35125
 imbalance volumes A86,2025-01-01T00:00Z,2026-01-01T00:00Z,ok,35035
 imbalance volumes A86,2026-01-01T00:00Z,2026-12-11T21:00Z,ok,33107
+imbalance volumes A86,2026-01-01T00:00Z,2026-12-11T22:00Z,ok,33111
 installed capacity,2021-01-01T00:00Z,2021-12-31T00:00Z,ok,13
 installed capacity,2022-01-01T00:00Z,2022-12-31T00:00Z,ok,13
 installed capacity,2023-01-01T00:00Z,2023-12-31T00:00Z,ok,14
