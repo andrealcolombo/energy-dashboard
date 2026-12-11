@@ -49,7 +49,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt python-calamine xlrd
       - env:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
           PART: ${{ matrix.part }}

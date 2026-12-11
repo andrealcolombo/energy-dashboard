@@ -380,7 +380,8 @@ def part_eua(_c=None) -> None:
     with zipfile.ZipFile(io.BytesIO(r.content)) as z:
         for n in z.namelist():
             print("  EEX zip member:", n, flush=True)
-            if n.lower().endswith((".xlsx", ".xls")) and any(str(y) in n for y in range(2023, 2026)):
+            base = n.rsplit("/", 1)[-1]
+            if base.lower().endswith((".xlsx", ".xls")) and any(f"-{y}-" in base for y in range(2023, 2026)):
                 frames += eex_sheets(z.read(n), n)
     for y in range(2026, pd.Timestamp.now().year + 1):
         r = requests.get(EEX_YEAR.format(y=y), timeout=120)
