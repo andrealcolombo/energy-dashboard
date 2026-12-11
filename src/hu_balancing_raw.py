@@ -7,8 +7,7 @@ compressed curve type A03 (a value holds until the next position). Checked on 11
 Documents (ENTSO-E API document types, Regulation 543/2013 article):
   A85 imbalance prices [17.1.G], A86 imbalance volumes [17.1.H],
   A84 prices of activated balancing energy [17.1.F],
-  A81 contracted reserves, volumes [17.1.B] (from autumn 2026 with the procurement price),
-  A89 contracted reserves, prices [17.1.C].
+  A81 contracted reserves: volumes [17.1.B] and procurement prices [17.1.C] in the same document.
 """
 
 from __future__ import annotations
@@ -98,10 +97,10 @@ def request_all(c, params: dict, start: pd.Timestamp, end: pd.Timestamp, paged: 
     out = []
 
     def one(a, b):
-        """Points for [a, b). With paging, ask again with offset +100 while an answer holds 100 or more
-        documents or time series (the API's page size); duplicates are dropped later."""
-        rows = []
-        for off in (range(0, 5000, 100) if paged else [None]):
+        """Points for [a, b). With paging, ask again with offset +100 while the answer is a full page
+        (100 or more documents or time series) and brings points not seen before."""
+        rows, seen = [], set()
+        for off in (range(0, 2000, 100) if paged else [None]):
             p = dict(params)
             if off is not None:
                 p["offset"] = off
@@ -113,9 +112,15 @@ def request_all(c, params: dict, start: pd.Timestamp, end: pd.Timestamp, paged: 
                 raise
             docs = documents(r.content)
             n_series = sum(d.count(b"<TimeSeries>") for d in docs)
+            new = []
             for d in docs:
-                rows += intervals(d)
-            if off is None or max(len(docs), n_series) < 100:
+                for x in intervals(d):
+                    key = tuple(sorted((k, str(v)) for k, v in x.items()))
+                    if key not in seen:
+                        seen.add(key)
+                        new.append(x)
+            rows += new
+            if off is None or max(len(docs), n_series) < 100 or not new:
                 break
         return rows
 
@@ -206,15 +211,17 @@ def activated(c, start, log) -> pd.DataFrame:
     return out.drop_duplicates().sort_values(["utc", "product", "direction"])
 
 
-def reserves(c, process: str, start, log) -> pd.DataFrame:
+def reserves(c, process: str, start, log, agreements=("A01", "A03", "A13")) -> pd.DataFrame:
+    """Contracted reserves [17.1.B and C]: one A81 document holds volumes and, where published,
+    the procurement price (as entsoe-py also reads it). Weekly (A02) and yearly (A04) contracts:
+    no HU data in the probe of 11 Dec 2026."""
     rows = []
     end = pd.Timestamp.now(tz="UTC").floor("h")
-    for agr in ("A01", "A03", "A13", "A02", "A04"):
-        base = {"controlArea_Domain": AREA, "processType": process, "Type_MarketAgreement.Type": agr}
-        rows += [dict(r, doc="A81") for r in request_all(c, {**base, "documentType": "A81", "businessType": "B95"}, start, end, True, log,
-                                                        f"contracted {PRODUCT[process]} {AGREEMENT[agr]} volumes A81")]
-        rows += [dict(r, doc="A89") for r in request_all(c, {**base, "documentType": "A89"}, start, end, True, log,
-                                                        f"contracted {PRODUCT[process]} {AGREEMENT[agr]} prices A89")]
+    for agr in agreements:
+        params = {"documentType": "A81", "businessType": "B95", "controlArea_Domain": AREA,
+                  "processType": process, "type_MarketAgreement.Type": agr}
+        rows += [dict(r, doc="A81") for r in request_all(c, params, start, end, True, log,
+                                                        f"contracted {PRODUCT[process]} {AGREEMENT[agr]} A81")]
     if not rows:
         return pd.DataFrame()
     df = pd.DataFrame(rows)
@@ -226,13 +233,12 @@ def reserves(c, process: str, start, log) -> pd.DataFrame:
         "direction": get("flowDirection.direction").map(DIRECTION).fillna(get("flowDirection.direction")),
         "source_type": get("mktPSRType.psrType").map(PSR).fillna(get("mktPSRType.psrType")),
         "standard_product": get("standard_MarketProduct.marketProductType"),
-        "document": df["doc"],
         "volume_mw": num(get("quantity")),
         "price": num(get("procurement_Price.amount")),
         "currency": get("currency_Unit.name"),
         "price_unit_published": get("price_Measure_Unit.name"),
     })
-    return out.drop_duplicates().sort_values(["utc_start", "market", "direction", "source_type", "document"])
+    return out.drop_duplicates().sort_values(["utc_start", "market", "direction", "source_type"])
 
 
 def sanity(df: pd.DataFrame, cols) -> None:

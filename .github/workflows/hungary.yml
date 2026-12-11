@@ -14,7 +14,7 @@ on:
         default: "probe"
       parts:
         description: "parts to download (JSON list)"
-        default: '["sys_core","flows_AT","flows_SK","flows_RO","flows_HR","flows_RS","flows_UA","flows_SI","bal_imbalance","bal_activated","bal_res_fcr","bal_res_afrr","bal_res_mfrr","prices","capacity","intraday","eua"]'
+        default: '["sys_core","flows_AT","flows_SK","flows_RO","flows_HR","flows_RS","flows_UA","flows_SI","bal_imbalance","bal_activated","bal_res_fcr_daily","bal_res_fcr_monthly","bal_res_fcr_hourly","bal_res_afrr_daily","bal_res_afrr_monthly","bal_res_afrr_hourly","bal_res_mfrr_daily","bal_res_mfrr_monthly","bal_res_mfrr_hourly","prices","capacity","intraday","eua"]'
 
 permissions:
   contents: write

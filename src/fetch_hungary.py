@@ -297,10 +297,11 @@ def part_bal(kind: str):
             df.to_csv(OUT / "hu_activated_balancing_energy_prices_15min.csv", index=False)
             print(f"WROTE hu_activated_balancing_energy_prices_15min.csv {df.shape}", flush=True)
         else:
-            df = raw.reserves(c, kind, START, LOG)
+            process, agr = kind.split(":")
+            df = raw.reserves(c, process, START, LOG, agreements=(agr,))
             raw.sanity(df, ["volume_mw", "price"])
             raw.first_switch(df, "utc_start")
-            name = f"_rows_hu_reserves_contracted__{raw.PRODUCT[kind]}.csv"
+            name = f"_rows_hu_reserves_contracted__{raw.PRODUCT[process]}_{raw.AGREEMENT[agr]}.csv"
             df.to_csv(OUT / name, index=False)
             print(f"WROTE {name} {df.shape}", flush=True)
     return run
@@ -395,7 +396,8 @@ for _n in NEIGHBOURS:
     SLICES[f"flows_{_n}"] = lambda c, n=_n: part_system(c, core=False, neighbours=[n], target=f"_cols_hu_hourly__{n}.csv")
 
 SLICES.update({"bal_imbalance": part_bal("imbalance"), "bal_activated": part_bal("activated"),
-               "bal_res_fcr": part_bal("A52"), "bal_res_afrr": part_bal("A51"), "bal_res_mfrr": part_bal("A47")})
+               **{f"bal_res_{p}_{a}": part_bal(f"{pc}:{ac}") for pc, p in (("A52", "fcr"), ("A51", "afrr"), ("A47", "mfrr"))
+                  for ac, a in (("A01", "daily"), ("A03", "monthly"), ("A13", "hourly"))}})
 
 PARTS = {**SLICES, "eua": part_eua, "system": part_system, "prices": part_prices, "capacity": part_capacity,
          "intraday": part_intraday}
