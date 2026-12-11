@@ -446,7 +446,53 @@ def probe_ida() -> None:
                     print(f"IDA {s:%Y-%m-%d} {z} seq={seq}: {type(exc).__name__} {str(exc)[:160]}", flush=True)
 
 
+def probe_units() -> None:
+    """Currency and units in ENTSO-E's raw answers for the HU balancing data, and what the
+    activated-energy price documents hold in periods where the parsed series is empty."""
+    import io
+    import re
+    import zipfile
+
+    from entsoe import EntsoeRawClient
+
+    raw = EntsoeRawClient(api_key=os.environ["ENTSOE_API_KEY"], timeout=180)
+
+    def show(label, content):
+        if isinstance(content, bytes) and content[:2] == b"PK":
+            with zipfile.ZipFile(io.BytesIO(content)) as z:
+                content = "".join(z.read(n).decode("utf-8", "replace") for n in z.namelist())
+        t = content if isinstance(content, str) else content.decode("utf-8", "replace")
+        tags = {k: sorted(set(re.findall(rf"<{k}>([^<]*)</{k}>", t)))[:8] for k in
+                ["currency_Unit.name", "price_Measure_Unit.name", "quantity_Measure_Unit.name", "businessType",
+                 "flowDirection.direction", "standard_MarketProduct.marketProductType", "original_MarketProduct.marketProductType",
+                 "resolution", "type_MarketAgreement.type", "mktPSRType.psrType"]}
+        print(f"UNITS {label}: {len(t)} chars, TimeSeries={t.count('<TimeSeries>')}, Points={t.count('<Point>')}, {tags}", flush=True)
+        if "<TimeSeries>" not in t:
+            print(f"UNITS {label} text: {t[:400]!r}", flush=True)
+
+    days = {"2023-06": ("2023-06-05", "2023-06-06"), "2025-06": ("2025-06-02", "2025-06-03"),
+            "2026-11": ("2026-11-16", "2026-11-17")}
+    for lab, (a, b) in days.items():
+        s, e = pd.Timestamp(a, tz="UTC"), pd.Timestamp(b, tz="UTC")
+        tests = {
+            "imbalance prices": lambda: raw.query_imbalance_prices("HU", start=s, end=e),
+            "activated prices A16": lambda: raw.query_activated_balancing_energy_prices("HU", start=s, end=e, process_type="A16"),
+            "activated prices (no process)": lambda: raw._base_request(params={"documentType": "A84", "controlArea_Domain": "10YHU-MAVIR----U"}, start=s, end=e).text,
+            "contracted prices aFRR daily": lambda: raw.query_contracted_reserve_prices("HU", start=s, end=e, process_type="A51", type_marketagreement_type="A01"),
+            "contracted amount aFRR daily": lambda: raw.query_contracted_reserve_amount("HU", start=s, end=e, process_type="A51", type_marketagreement_type="A01"),
+            "day-ahead price": lambda: raw.query_day_ahead_prices("HU", start=s, end=e),
+        }
+        for name, fn in tests.items():
+            try:
+                show(f"{lab} {name}", fn())
+            except Exception as exc:  # noqa: BLE001
+                print(f"UNITS {lab} {name}: {type(exc).__name__} {str(exc)[:200]}", flush=True)
+
+
 def main() -> None:
+    if os.environ.get("MODE") == "probe_units":
+        probe_units()
+        return
     if os.environ.get("MODE") == "probe":
         probe()
         return
