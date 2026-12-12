@@ -21,6 +21,15 @@ for p in DIR.glob("_rows_*.csv"):
 for target, paths in rows.items():  # long-format slices: stacked, not joined
     frames = [pd.read_csv(p) for p in sorted(paths) if p.stat().st_size > 2]  # a slice with no data is an empty file
     df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    old = DIR / f"{target}.csv"
+    if old.exists() and len(df) and {"product", "market"} <= set(df.columns):
+        # keep rows of product/market slices that this run did not download (e.g. a cancelled job)
+        done = {(p.stem.split("__")[1]) for p in paths}
+        prev = pd.read_csv(old)
+        prev_key = prev["product"] + "_" + prev["market"]
+        kept = prev[~prev_key.isin(done)]
+        df = pd.concat([kept, df], ignore_index=True)
+        print(f"kept {len(kept)} earlier rows of {sorted(set(prev_key[~prev_key.isin(done)]))}")
     df.to_csv(DIR / f"{target}.csv", index=False)
     print(f"stacked {target}.csv from {[p.name for p in paths]}: {df.shape}")
     for p in paths:
