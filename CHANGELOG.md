@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-12 | Andrea | Claude | Hungary data: missing aFRR/mFRR daily contracts of Sep–Dec 2025 restored |
 | 2026-12-11 | Andrea | Claude | Hungary data set for a separate analysis (data/hungary/), not shown in the dashboard |
 | 2026-12-03 | Andrea | Claude | Prices: daily and monthly charts merged (Day/Month buttons); hourly profile moved to "More detail" |
 | 2026-12-03 | Andrea | Claude | Price range chart: average prices joined by a line |
@@ -69,6 +70,13 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 "Requested by: Claude" means a fix Claude found and made while working on another request.
 
 ## Details
+
+### 2026-12-12
+
+- **Hungary contracted reserves completed** (found when Andrea compared aFRR capacity in H2 2025 and H2 2026). The first
+  download had lost the aFRR and mFRR daily contracts from mid-September to December 2025 because a yearly request was
+  cut short. Contracted reserves are now requested month by month, and a job refused by ENTSO-E no longer overwrites
+  existing rows.
 
 ### 2026-12-11
 

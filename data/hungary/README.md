@@ -119,6 +119,11 @@ timestamp; `coverage.csv` lists them in full.
   monthly only in 2023. FCR monthly from 1 Jan 2023 and daily from 1 Jul 2024; FCR from generation units only from
   1 Oct 2026. Weekly and yearly contracts: none.
 - **Not cross-checked:** whether the sum over source types equals MAVIR's total procured volume.
+- **Fixed on 12 Dec 2026:** the first download had lost the aFRR and mFRR daily contracts from mid-Sep to Dec 2025
+  (a yearly request cut short). They are now downloaded month by month and complete for every month.
+- **Prices missing for part of the volumes:** aFRR monthly contracts in Jul–Aug 2025 have a price for only about
+  45–65% of the contracted quarter-hours (volume published without price). Averages and costs for those months use
+  the priced part only.
 
 ### `eua_auctions_eex.csv`: EU ETS allowance primary auctions, from 9 Jan 2023
 - **Source:** EEX, primary auction reports (2012–2025 archive zip and the 2026 file), all auctions held on EEX:
