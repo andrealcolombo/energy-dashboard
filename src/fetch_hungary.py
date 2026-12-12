@@ -302,6 +302,9 @@ def part_bal(kind: str):
             raw.sanity(df, ["volume_mw", "price"])
             raw.first_switch(df, "utc_start")
             name = f"_rows_hu_reserves_contracted__{raw.PRODUCT[process]}_{raw.AGREEMENT[agr]}.csv"
+            failed = [x for x in LOG if x["status"] not in ("ok", "NoMatchingDataError")]
+            if failed:  # e.g. ENTSO-E answered 403 (too many requests): keep the rows already in the repository
+                sys.exit(f"{len(failed)} requests failed for {name}; not written")
             df.to_csv(OUT / name, index=False)
             print(f"WROTE {name} {df.shape}", flush=True)
     return run
