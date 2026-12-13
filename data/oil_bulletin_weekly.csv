@@ -303,6 +303,7 @@ date,country,product,eur_per_litre
 2026-11-16,AT,diesel,2.035
 2026-11-23,AT,diesel,1.986
 2026-11-30,AT,diesel,1.901
+2026-12-07,AT,diesel,1.991
 2021-01-11,AT,heating_oil,0.612
 2021-01-18,AT,heating_oil,0.622
 2021-01-25,AT,heating_oil,0.627
@@ -607,6 +608,7 @@ date,country,product,eur_per_litre
 2026-11-16,AT,heating_oil,1.739
 2026-11-23,AT,heating_oil,1.681
 2026-11-30,AT,heating_oil,1.645
+2026-12-07,AT,heating_oil,1.611
 2021-01-11,AT,petrol_95,1.093
 2021-01-18,AT,petrol_95,1.119
 2021-01-25,AT,petrol_95,1.128
@@ -911,6 +913,7 @@ date,country,product,eur_per_litre
 2026-11-16,AT,petrol_95,1.607
 2026-11-23,AT,petrol_95,1.57
 2026-11-30,AT,petrol_95,1.531
+2026-12-07,AT,petrol_95,1.649
 2021-01-11,BE,diesel,1.309
 2021-01-18,BE,diesel,1.324
 2021-01-25,BE,diesel,1.351
@@ -1216,6 +1219,7 @@ date,country,product,eur_per_litre
 2026-11-16,BE,diesel,2.279
 2026-11-23,BE,diesel,2.207
 2026-11-30,BE,diesel,2.148
+2026-12-07,BE,diesel,2.121
 2021-01-11,BE,heating_oil,0.498
 2021-01-18,BE,heating_oil,0.517
 2021-01-25,BE,heating_oil,0.514
@@ -1521,6 +1525,7 @@ date,country,product,eur_per_litre
 2026-11-16,BE,heating_oil,1.38
 2026-11-23,BE,heating_oil,1.321
 2026-11-30,BE,heating_oil,1.321
+2026-12-07,BE,heating_oil,1.258
 2021-01-11,BE,petrol_95,1.266
 2021-01-18,BE,petrol_95,1.295
 2021-01-25,BE,petrol_95,1.314
@@ -1826,6 +1831,7 @@ date,country,product,eur_per_litre
 2026-11-16,BE,petrol_95,1.784
 2026-11-23,BE,petrol_95,1.723
 2026-11-30,BE,petrol_95,1.681
+2026-12-07,BE,petrol_95,1.699
 2021-01-11,BG,diesel,0.904
 2021-01-18,BG,diesel,0.918
 2021-01-25,BG,diesel,0.918
@@ -2130,6 +2136,7 @@ date,country,product,eur_per_litre
 2026-11-16,BG,diesel,1.856
 2026-11-23,BG,diesel,1.82
 2026-11-30,BG,diesel,1.816
+2026-12-07,BG,diesel,1.758
 2021-01-11,BG,heating_oil,0.831
 2021-01-18,BG,heating_oil,0.841
 2021-01-25,BG,heating_oil,0.841
@@ -2551,6 +2558,7 @@ date,country,product,eur_per_litre
 2026-11-16,BG,petrol_95,1.522
 2026-11-23,BG,petrol_95,1.484
 2026-11-30,BG,petrol_95,1.59
+2026-12-07,BG,petrol_95,1.427
 2021-01-11,CY,diesel,1.113
 2021-01-18,CY,diesel,1.12
 2021-01-25,CY,diesel,1.122
@@ -2856,6 +2864,7 @@ date,country,product,eur_per_litre
 2026-11-16,CY,diesel,1.986
 2026-11-23,CY,diesel,1.963
 2026-11-30,CY,diesel,1.94
+2026-12-07,CY,diesel,1.91
 2021-01-11,CY,heating_oil,0.661
 2021-01-18,CY,heating_oil,0.665
 2021-01-25,CY,heating_oil,0.665
@@ -3161,6 +3170,7 @@ date,country,product,eur_per_litre
 2026-11-16,CY,heating_oil,1.553
 2026-11-23,CY,heating_oil,1.428
 2026-11-30,CY,heating_oil,1.416
+2026-12-07,CY,heating_oil,1.412
 2021-01-11,CY,petrol_95,1.074
 2021-01-18,CY,petrol_95,1.076
 2021-01-25,CY,petrol_95,1.081
@@ -3466,6 +3476,7 @@ date,country,product,eur_per_litre
 2026-11-16,CY,petrol_95,1.625
 2026-11-23,CY,petrol_95,1.594
 2026-11-30,CY,petrol_95,1.552
+2026-12-07,CY,petrol_95,1.504
 2021-01-11,CZ,diesel,1.044
 2021-01-18,CZ,diesel,1.049
 2021-01-25,CZ,diesel,1.055
@@ -3771,6 +3782,7 @@ date,country,product,eur_per_litre
 2026-11-16,CZ,diesel,1.818
 2026-11-23,CZ,diesel,1.775
 2026-11-30,CZ,diesel,1.71
+2026-12-07,CZ,diesel,1.713
 2021-01-11,CZ,heating_oil,0.542
 2021-01-18,CZ,heating_oil,0.56
 2021-01-25,CZ,heating_oil,0.56
@@ -4076,6 +4088,7 @@ date,country,product,eur_per_litre
 2026-11-16,CZ,heating_oil,1.437
 2026-11-23,CZ,heating_oil,1.366
 2026-11-30,CZ,heating_oil,1.329
+2026-12-07,CZ,heating_oil,1.295
 2021-01-11,CZ,petrol_95,1.064
 2021-01-18,CZ,petrol_95,1.073
 2021-01-25,CZ,petrol_95,1.085
@@ -4381,6 +4394,7 @@ date,country,product,eur_per_litre
 2026-11-16,CZ,petrol_95,1.614
 2026-11-23,CZ,petrol_95,1.568
 2026-11-30,CZ,petrol_95,1.523
+2026-12-07,CZ,petrol_95,1.542
 2021-01-11,DE,diesel,1.226
 2021-01-18,DE,diesel,1.236
 2021-01-25,DE,diesel,1.231
@@ -4686,6 +4700,7 @@ date,country,product,eur_per_litre
 2026-11-16,DE,diesel,2.215
 2026-11-23,DE,diesel,2.125
 2026-11-30,DE,diesel,2.105
+2026-12-07,DE,diesel,2.101
 2021-01-11,DE,heating_oil,0.62
 2021-01-18,DE,heating_oil,0.634
 2021-01-25,DE,heating_oil,0.625
@@ -4991,6 +5006,7 @@ date,country,product,eur_per_litre
 2026-11-16,DE,heating_oil,1.657
 2026-11-23,DE,heating_oil,1.55
 2026-11-30,DE,heating_oil,1.582
+2026-12-07,DE,heating_oil,1.593
 2021-01-11,DE,petrol_95,1.392
 2021-01-18,DE,petrol_95,1.406
 2021-01-25,DE,petrol_95,1.408
@@ -5296,6 +5312,7 @@ date,country,product,eur_per_litre
 2026-11-16,DE,petrol_95,2.03
 2026-11-23,DE,petrol_95,1.964
 2026-11-30,DE,petrol_95,1.927
+2026-12-07,DE,petrol_95,1.933
 2021-01-11,DK,diesel,1.249
 2021-01-18,DK,diesel,1.276
 2021-01-25,DK,diesel,1.275
@@ -5601,6 +5618,7 @@ date,country,product,eur_per_litre
 2026-11-16,DK,diesel,2.368
 2026-11-23,DK,diesel,2.341
 2026-11-30,DK,diesel,2.301
+2026-12-07,DK,diesel,1.967
 2021-01-11,DK,heating_oil,1.273
 2021-01-18,DK,heating_oil,1.299
 2021-01-25,DK,heating_oil,1.299
@@ -5906,6 +5924,7 @@ date,country,product,eur_per_litre
 2026-11-16,DK,heating_oil,2.329
 2026-11-23,DK,heating_oil,2.302
 2026-11-30,DK,heating_oil,2.222
+2026-12-07,DK,heating_oil,2.196
 2021-01-11,DK,petrol_95,1.499
 2021-01-18,DK,petrol_95,1.512
 2021-01-25,DK,petrol_95,1.512
@@ -6211,6 +6230,7 @@ date,country,product,eur_per_litre
 2026-11-16,DK,petrol_95,2.364
 2026-11-23,DK,petrol_95,2.364
 2026-11-30,DK,petrol_95,2.324
+2026-12-07,DK,petrol_95,2.057
 2021-01-11,EA,diesel,1.225
 2021-01-18,EA,diesel,1.241
 2021-01-25,EA,diesel,1.246
@@ -6515,7 +6535,8 @@ date,country,product,eur_per_litre
 2026-11-09,EA,diesel,2.143
 2026-11-16,EA,diesel,2.104
 2026-11-23,EA,diesel,2.055
-2026-11-30,EA,diesel,2.012
+2026-11-30,EA,diesel,2.011
+2026-12-07,EA,diesel,1.998
 2021-01-11,EA,heating_oil,0.671
 2021-01-18,EA,heating_oil,0.686
 2021-01-25,EA,heating_oil,0.683
@@ -6820,7 +6841,8 @@ date,country,product,eur_per_litre
 2026-11-09,EA,heating_oil,1.657
 2026-11-16,EA,heating_oil,1.619
 2026-11-23,EA,heating_oil,1.535
-2026-11-30,EA,heating_oil,1.53
+2026-11-30,EA,heating_oil,1.528
+2026-12-07,EA,heating_oil,1.518
 2021-01-11,EA,petrol_95,1.374
 2021-01-18,EA,petrol_95,1.392
 2021-01-25,EA,petrol_95,1.399
@@ -7125,7 +7147,8 @@ date,country,product,eur_per_litre
 2026-11-09,EA,petrol_95,1.949
 2026-11-16,EA,petrol_95,1.907
 2026-11-23,EA,petrol_95,1.854
-2026-11-30,EA,petrol_95,1.825
+2026-11-30,EA,petrol_95,1.821
+2026-12-07,EA,petrol_95,1.822
 2021-01-11,EE,diesel,1.087
 2021-01-18,EE,diesel,1.114
 2021-01-25,EE,diesel,1.137
@@ -7431,6 +7454,7 @@ date,country,product,eur_per_litre
 2026-11-16,EE,diesel,2.045
 2026-11-23,EE,diesel,2.001
 2026-11-30,EE,diesel,1.946
+2026-12-07,EE,diesel,1.955
 2021-01-11,EE,heating_oil,0.765
 2021-01-18,EE,heating_oil,0.825
 2021-01-25,EE,heating_oil,0.823
@@ -7736,6 +7760,7 @@ date,country,product,eur_per_litre
 2026-11-16,EE,heating_oil,1.66
 2026-11-23,EE,heating_oil,1.633
 2026-11-30,EE,heating_oil,1.594
+2026-12-07,EE,heating_oil,1.511
 2021-01-11,EE,petrol_95,1.244
 2021-01-18,EE,petrol_95,1.274
 2021-01-25,EE,petrol_95,1.277
@@ -8041,6 +8066,7 @@ date,country,product,eur_per_litre
 2026-11-16,EE,petrol_95,1.751
 2026-11-23,EE,petrol_95,1.709
 2026-11-30,EE,petrol_95,1.645
+2026-12-07,EE,petrol_95,1.682
 2021-01-11,ES,diesel,1.085
 2021-01-18,ES,diesel,1.099
 2021-01-25,ES,diesel,1.107
@@ -8346,6 +8372,7 @@ date,country,product,eur_per_litre
 2026-11-16,ES,diesel,1.837
 2026-11-23,ES,diesel,1.792
 2026-11-30,ES,diesel,1.731
+2026-12-07,ES,diesel,1.695
 2021-01-11,ES,heating_oil,0.593
 2021-01-18,ES,heating_oil,0.607
 2021-01-25,ES,heating_oil,0.622
@@ -8651,6 +8678,7 @@ date,country,product,eur_per_litre
 2026-11-16,ES,heating_oil,1.41
 2026-11-23,ES,heating_oil,1.357
 2026-11-30,ES,heating_oil,1.313
+2026-12-07,ES,heating_oil,1.272
 2021-01-11,ES,petrol_95,1.2
 2021-01-18,ES,petrol_95,1.216
 2021-01-25,ES,petrol_95,1.225
@@ -8956,6 +8984,7 @@ date,country,product,eur_per_litre
 2026-11-16,ES,petrol_95,1.624
 2026-11-23,ES,petrol_95,1.56
 2026-11-30,ES,petrol_95,1.497
+2026-12-07,ES,petrol_95,1.463
 2021-01-11,EU,diesel,1.197
 2021-01-18,EU,diesel,1.212
 2021-01-25,EU,diesel,1.217
@@ -9261,6 +9290,7 @@ date,country,product,eur_per_litre
 2026-11-16,EU,diesel,2.05
 2026-11-23,EU,diesel,2.0
 2026-11-30,EU,diesel,1.955
+2026-12-07,EU,diesel,1.948
 2021-01-11,EU,heating_oil,0.683
 2021-01-18,EU,heating_oil,0.698
 2021-01-25,EU,heating_oil,0.695
@@ -9565,7 +9595,8 @@ date,country,product,eur_per_litre
 2026-11-09,EU,heating_oil,1.671
 2026-11-16,EU,heating_oil,1.631
 2026-11-23,EU,heating_oil,1.548
-2026-11-30,EU,heating_oil,1.54
+2026-11-30,EU,heating_oil,1.539
+2026-12-07,EU,heating_oil,1.529
 2021-01-11,EU,petrol_95,1.317
 2021-01-18,EU,petrol_95,1.335
 2021-01-25,EU,petrol_95,1.341
@@ -9871,6 +9902,7 @@ date,country,product,eur_per_litre
 2026-11-16,EU,petrol_95,1.829
 2026-11-23,EU,petrol_95,1.778
 2026-11-30,EU,petrol_95,1.745
+2026-12-07,EU,petrol_95,1.754
 2021-01-11,FI,diesel,1.349
 2021-01-18,FI,diesel,1.4
 2021-01-25,FI,diesel,1.413
@@ -10176,6 +10208,7 @@ date,country,product,eur_per_litre
 2026-11-16,FI,diesel,2.564
 2026-11-23,FI,diesel,2.393
 2026-11-30,FI,diesel,2.351
+2026-12-07,FI,diesel,2.472
 2021-01-11,FI,heating_oil,0.883
 2021-01-18,FI,heating_oil,0.906
 2021-01-25,FI,heating_oil,0.901
@@ -10481,6 +10514,7 @@ date,country,product,eur_per_litre
 2026-11-16,FI,heating_oil,1.956
 2026-11-23,FI,heating_oil,1.868
 2026-11-30,FI,heating_oil,1.817
+2026-12-07,FI,heating_oil,1.802
 2021-01-11,FI,petrol_95,1.456
 2021-01-18,FI,petrol_95,1.507
 2021-01-25,FI,petrol_95,1.521
@@ -10786,6 +10820,7 @@ date,country,product,eur_per_litre
 2026-11-16,FI,petrol_95,2.201
 2026-11-23,FI,petrol_95,2.006
 2026-11-30,FI,petrol_95,1.967
+2026-12-07,FI,petrol_95,2.061
 2021-01-11,FR,diesel,1.286
 2021-01-18,FR,diesel,1.308
 2021-01-25,FR,diesel,1.315
@@ -11091,6 +11126,7 @@ date,country,product,eur_per_litre
 2026-11-16,FR,diesel,2.123
 2026-11-23,FR,diesel,2.098
 2026-11-30,FR,diesel,2.019
+2026-12-07,FR,diesel,2.01
 2021-01-11,FR,heating_oil,0.775
 2021-01-18,FR,heating_oil,0.791
 2021-01-25,FR,heating_oil,0.792
@@ -11396,6 +11432,7 @@ date,country,product,eur_per_litre
 2026-11-16,FR,heating_oil,1.703
 2026-11-23,FR,heating_oil,1.624
 2026-11-30,FR,heating_oil,1.562
+2026-12-07,FR,heating_oil,1.539
 2021-01-11,FR,petrol_95,1.39
 2021-01-18,FR,petrol_95,1.418
 2021-01-25,FR,petrol_95,1.425
@@ -11701,6 +11738,7 @@ date,country,product,eur_per_litre
 2026-11-16,FR,petrol_95,2.048
 2026-11-23,FR,petrol_95,2.002
 2026-11-30,FR,petrol_95,1.959
+2026-12-07,FR,petrol_95,1.96
 2021-01-11,GR,diesel,1.198
 2021-01-18,GR,diesel,1.218
 2021-01-25,GR,diesel,1.227
@@ -12006,6 +12044,7 @@ date,country,product,eur_per_litre
 2026-11-16,GR,diesel,2.038
 2026-11-23,GR,diesel,1.995
 2026-11-30,GR,diesel,1.927
+2026-12-07,GR,diesel,1.909
 2021-01-11,GR,heating_oil,0.859
 2021-01-18,GR,heating_oil,0.877
 2021-01-25,GR,heating_oil,0.883
@@ -12217,6 +12256,7 @@ date,country,product,eur_per_litre
 2026-11-16,GR,heating_oil,1.455
 2026-11-23,GR,heating_oil,1.416
 2026-11-30,GR,heating_oil,1.355
+2026-12-07,GR,heating_oil,1.341
 2021-01-11,GR,petrol_95,1.446
 2021-01-18,GR,petrol_95,1.469
 2021-01-25,GR,petrol_95,1.479
@@ -12522,6 +12562,7 @@ date,country,product,eur_per_litre
 2026-11-16,GR,petrol_95,1.969
 2026-11-23,GR,petrol_95,1.923
 2026-11-30,GR,petrol_95,1.885
+2026-12-07,GR,petrol_95,1.881
 2021-01-11,HR,diesel,1.19
 2021-01-18,HR,diesel,1.205
 2021-01-25,HR,diesel,1.222
@@ -12827,6 +12868,7 @@ date,country,product,eur_per_litre
 2026-11-16,HR,diesel,1.974
 2026-11-23,HR,diesel,1.945
 2026-11-30,HR,diesel,1.915
+2026-12-07,HR,diesel,1.839
 2021-01-11,HR,heating_oil,0.521
 2021-01-18,HR,heating_oil,0.53
 2021-01-25,HR,heating_oil,0.551
@@ -13132,6 +13174,7 @@ date,country,product,eur_per_litre
 2026-11-16,HR,heating_oil,1.56
 2026-11-23,HR,heating_oil,1.5
 2026-11-30,HR,heating_oil,1.45
+2026-12-07,HR,heating_oil,1.39
 2021-01-11,HR,petrol_95,1.22
 2021-01-18,HR,petrol_95,1.241
 2021-01-25,HR,petrol_95,1.267
@@ -13437,6 +13480,7 @@ date,country,product,eur_per_litre
 2026-11-16,HR,petrol_95,1.667
 2026-11-23,HR,petrol_95,1.615
 2026-11-30,HR,petrol_95,1.585
+2026-12-07,HR,petrol_95,1.574
 2021-01-11,HU,diesel,1.1
 2021-01-18,HU,diesel,1.118
 2021-01-25,HU,diesel,1.133
@@ -13742,6 +13786,7 @@ date,country,product,eur_per_litre
 2026-11-16,HU,diesel,1.922
 2026-11-23,HU,diesel,1.86
 2026-11-30,HU,diesel,1.85
+2026-12-07,HU,diesel,1.847
 2021-01-11,HU,heating_oil,1.1
 2021-01-18,HU,heating_oil,1.118
 2021-01-25,HU,heating_oil,1.133
@@ -14047,6 +14092,7 @@ date,country,product,eur_per_litre
 2026-11-16,HU,heating_oil,1.922
 2026-11-23,HU,heating_oil,1.86
 2026-11-30,HU,heating_oil,1.85
+2026-12-07,HU,heating_oil,1.847
 2021-01-11,HU,petrol_95,1.042
 2021-01-18,HU,petrol_95,1.08
 2021-01-25,HU,petrol_95,1.098
@@ -14352,6 +14398,7 @@ date,country,product,eur_per_litre
 2026-11-16,HU,petrol_95,1.63
 2026-11-23,HU,petrol_95,1.555
 2026-11-30,HU,petrol_95,1.544
+2026-12-07,HU,petrol_95,1.567
 2021-01-11,IE,diesel,1.208
 2021-01-18,IE,diesel,1.218
 2021-01-25,IE,diesel,1.223
@@ -14657,6 +14704,7 @@ date,country,product,eur_per_litre
 2026-11-16,IE,diesel,2.114
 2026-11-23,IE,diesel,2.114
 2026-11-30,IE,diesel,2.014
+2026-12-07,IE,diesel,1.961
 2021-01-11,IE,heating_oil,0.564
 2021-01-18,IE,heating_oil,0.577
 2021-01-25,IE,heating_oil,0.581
@@ -14962,6 +15010,7 @@ date,country,product,eur_per_litre
 2026-11-16,IE,heating_oil,1.404
 2026-11-23,IE,heating_oil,1.404
 2026-11-30,IE,heating_oil,1.348
+2026-12-07,IE,heating_oil,1.334
 2021-01-11,IE,petrol_95,1.301
 2021-01-18,IE,petrol_95,1.316
 2021-01-25,IE,petrol_95,1.319
@@ -15267,6 +15316,7 @@ date,country,product,eur_per_litre
 2026-11-16,IE,petrol_95,1.947
 2026-11-23,IE,petrol_95,1.947
 2026-11-30,IE,petrol_95,1.827
+2026-12-07,IE,petrol_95,1.772
 2021-01-11,IT,diesel,1.325
 2021-01-18,IT,diesel,1.339
 2021-01-25,IT,diesel,1.346
@@ -15572,6 +15622,7 @@ date,country,product,eur_per_litre
 2026-11-16,IT,diesel,2.21
 2026-11-23,IT,diesel,2.195
 2026-11-30,IT,diesel,2.19
+2026-12-07,IT,diesel,2.171
 2021-01-11,IT,heating_oil,1.153
 2021-01-18,IT,heating_oil,1.166
 2021-01-25,IT,heating_oil,1.166
@@ -15877,6 +15928,7 @@ date,country,product,eur_per_litre
 2026-11-16,IT,heating_oil,1.984
 2026-11-23,IT,heating_oil,1.923
 2026-11-30,IT,heating_oil,1.867
+2026-12-07,IT,heating_oil,1.853
 2021-01-11,IT,petrol_95,1.45
 2021-01-18,IT,petrol_95,1.466
 2021-01-25,IT,petrol_95,1.476
@@ -16182,6 +16234,7 @@ date,country,product,eur_per_litre
 2026-11-16,IT,petrol_95,1.97
 2026-11-23,IT,petrol_95,1.942
 2026-11-30,IT,petrol_95,1.928
+2026-12-07,IT,petrol_95,1.895
 2021-01-11,LT,diesel,1.024
 2021-01-18,LT,diesel,1.042
 2021-01-25,LT,diesel,1.046
@@ -16487,6 +16540,7 @@ date,country,product,eur_per_litre
 2026-11-16,LT,diesel,2.166
 2026-11-23,LT,diesel,2.154
 2026-11-30,LT,diesel,2.131
+2026-12-07,LT,diesel,2.098
 2021-01-11,LT,heating_oil,0.472
 2021-01-18,LT,heating_oil,0.489
 2021-01-25,LT,heating_oil,0.487
@@ -16792,6 +16846,7 @@ date,country,product,eur_per_litre
 2026-11-16,LT,heating_oil,1.513
 2026-11-23,LT,heating_oil,1.483
 2026-11-30,LT,heating_oil,1.44
+2026-12-07,LT,heating_oil,1.418
 2021-01-11,LT,petrol_95,1.101
 2021-01-18,LT,petrol_95,1.115
 2021-01-25,LT,petrol_95,1.117
@@ -17097,6 +17152,7 @@ date,country,product,eur_per_litre
 2026-11-16,LT,petrol_95,1.764
 2026-11-23,LT,petrol_95,1.717
 2026-11-30,LT,petrol_95,1.684
+2026-12-07,LT,petrol_95,1.651
 2021-01-11,LU,diesel,1.047
 2021-01-18,LU,diesel,1.069
 2021-01-25,LU,diesel,1.069
@@ -17402,6 +17458,7 @@ date,country,product,eur_per_litre
 2026-11-16,LU,diesel,1.987
 2026-11-23,LU,diesel,1.904
 2026-11-30,LU,diesel,1.871
+2026-12-07,LU,diesel,1.831
 2021-01-11,LU,heating_oil,0.525
 2021-01-18,LU,heating_oil,0.542
 2021-01-25,LU,heating_oil,0.542
@@ -17707,6 +17764,7 @@ date,country,product,eur_per_litre
 2026-11-16,LU,heating_oil,1.47
 2026-11-23,LU,heating_oil,1.387
 2026-11-30,LU,heating_oil,1.352
+2026-12-07,LU,heating_oil,1.315
 2021-01-11,LU,petrol_95,1.129
 2021-01-18,LU,petrol_95,1.176
 2021-01-25,LU,petrol_95,1.176
@@ -18012,6 +18070,7 @@ date,country,product,eur_per_litre
 2026-11-16,LU,petrol_95,1.595
 2026-11-23,LU,petrol_95,1.559
 2026-11-30,LU,petrol_95,1.559
+2026-12-07,LU,petrol_95,1.604
 2021-01-11,LV,diesel,1.053
 2021-01-18,LV,diesel,1.073
 2021-01-25,LV,diesel,1.09
@@ -18317,6 +18376,7 @@ date,country,product,eur_per_litre
 2026-11-16,LV,diesel,2.012
 2026-11-23,LV,diesel,1.967
 2026-11-30,LV,diesel,1.893
+2026-12-07,LV,diesel,1.896
 2021-01-11,LV,heating_oil,0.621
 2021-01-18,LV,heating_oil,0.641
 2021-01-25,LV,heating_oil,0.658
@@ -18622,6 +18682,7 @@ date,country,product,eur_per_litre
 2026-11-16,LV,heating_oil,1.776
 2026-11-23,LV,heating_oil,1.731
 2026-11-30,LV,heating_oil,1.657
+2026-12-07,LV,heating_oil,1.66
 2021-01-11,LV,petrol_95,1.168
 2021-01-18,LV,petrol_95,1.184
 2021-01-25,LV,petrol_95,1.198
@@ -18927,6 +18988,7 @@ date,country,product,eur_per_litre
 2026-11-16,LV,petrol_95,1.75
 2026-11-23,LV,petrol_95,1.719
 2026-11-30,LV,petrol_95,1.673
+2026-12-07,LV,petrol_95,1.685
 2021-01-11,MT,diesel,1.21
 2021-01-18,MT,diesel,1.21
 2021-01-25,MT,diesel,1.21
@@ -19232,6 +19294,7 @@ date,country,product,eur_per_litre
 2026-11-16,MT,diesel,1.21
 2026-11-23,MT,diesel,1.21
 2026-11-30,MT,diesel,1.21
+2026-12-07,MT,diesel,1.21
 2021-01-11,MT,heating_oil,1.0
 2021-01-18,MT,heating_oil,1.0
 2021-01-25,MT,heating_oil,1.0
@@ -19537,6 +19600,7 @@ date,country,product,eur_per_litre
 2026-11-16,MT,heating_oil,1.0
 2026-11-23,MT,heating_oil,1.0
 2026-11-30,MT,heating_oil,1.0
+2026-12-07,MT,heating_oil,1.0
 2021-01-11,MT,petrol_95,1.34
 2021-01-18,MT,petrol_95,1.34
 2021-01-25,MT,petrol_95,1.34
@@ -19842,6 +19906,7 @@ date,country,product,eur_per_litre
 2026-11-16,MT,petrol_95,1.34
 2026-11-23,MT,petrol_95,1.34
 2026-11-30,MT,petrol_95,1.34
+2026-12-07,MT,petrol_95,1.34
 2021-01-11,NL,diesel,1.286
 2021-01-18,NL,diesel,1.307
 2021-01-25,NL,diesel,1.302
@@ -20147,6 +20212,7 @@ date,country,product,eur_per_litre
 2026-11-16,NL,diesel,2.294
 2026-11-23,NL,diesel,2.22
 2026-11-30,NL,diesel,2.196
+2026-12-07,NL,diesel,2.15
 2021-01-11,NL,heating_oil,1.073
 2021-01-18,NL,heating_oil,1.08
 2021-01-25,NL,heating_oil,1.085
@@ -20561,6 +20627,7 @@ date,country,product,eur_per_litre
 2026-11-16,NL,petrol_95,2.151
 2026-11-23,NL,petrol_95,2.104
 2026-11-30,NL,petrol_95,2.104
+2026-12-07,NL,petrol_95,2.138
 2021-01-11,PL,diesel,1.019
 2021-01-18,PL,diesel,1.029
 2021-01-25,PL,diesel,1.032
@@ -20866,6 +20933,7 @@ date,country,product,eur_per_litre
 2026-11-16,PL,diesel,1.676
 2026-11-23,PL,diesel,1.626
 2026-11-30,PL,diesel,1.566
+2026-12-07,PL,diesel,1.594
 2021-01-11,PL,heating_oil,0.663
 2021-01-18,PL,heating_oil,0.674
 2021-01-25,PL,heating_oil,0.674
@@ -21171,6 +21239,7 @@ date,country,product,eur_per_litre
 2026-11-16,PL,heating_oil,1.58
 2026-11-23,PL,heating_oil,1.478
 2026-11-30,PL,heating_oil,1.426
+2026-12-07,PL,heating_oil,1.433
 2021-01-11,PL,petrol_95,1.024
 2021-01-18,PL,petrol_95,1.036
 2021-01-25,PL,petrol_95,1.038
@@ -21476,6 +21545,7 @@ date,country,product,eur_per_litre
 2026-11-16,PL,petrol_95,1.352
 2026-11-23,PL,petrol_95,1.308
 2026-11-30,PL,petrol_95,1.276
+2026-12-07,PL,petrol_95,1.328
 2021-01-11,PT,diesel,1.278
 2021-01-18,PT,diesel,1.298
 2021-01-25,PT,diesel,1.303
@@ -21781,6 +21851,7 @@ date,country,product,eur_per_litre
 2026-11-16,PT,diesel,2.078
 2026-11-23,PT,diesel,2.04
 2026-11-30,PT,diesel,1.986
+2026-12-07,PT,diesel,1.98
 2021-01-11,PT,heating_oil,1.066
 2021-01-18,PT,heating_oil,1.075
 2021-01-25,PT,heating_oil,1.081
@@ -22086,6 +22157,7 @@ date,country,product,eur_per_litre
 2026-11-16,PT,heating_oil,2.128
 2026-11-23,PT,heating_oil,2.071
 2026-11-30,PT,heating_oil,1.995
+2026-12-07,PT,heating_oil,1.987
 2021-01-11,PT,petrol_95,1.436
 2021-01-18,PT,petrol_95,1.455
 2021-01-25,PT,petrol_95,1.46
@@ -22391,6 +22463,7 @@ date,country,product,eur_per_litre
 2026-11-16,PT,petrol_95,1.887
 2026-11-23,PT,petrol_95,1.856
 2026-11-30,PT,petrol_95,1.823
+2026-12-07,PT,petrol_95,1.843
 2021-01-11,RO,diesel,1.007
 2021-01-18,RO,diesel,1.013
 2021-01-25,RO,diesel,1.024
@@ -22696,6 +22769,7 @@ date,country,product,eur_per_litre
 2026-11-16,RO,diesel,2.004
 2026-11-23,RO,diesel,1.964
 2026-11-30,RO,diesel,1.927
+2026-12-07,RO,diesel,1.912
 2021-01-11,RO,heating_oil,0.808
 2021-01-18,RO,heating_oil,0.811
 2021-01-25,RO,heating_oil,0.838
@@ -23001,6 +23075,7 @@ date,country,product,eur_per_litre
 2026-11-16,RO,heating_oil,1.514
 2026-11-23,RO,heating_oil,1.44
 2026-11-30,RO,heating_oil,1.445
+2026-12-07,RO,heating_oil,1.386
 2021-01-11,RO,petrol_95,0.998
 2021-01-18,RO,petrol_95,1.009
 2021-01-25,RO,petrol_95,1.023
@@ -23306,6 +23381,7 @@ date,country,product,eur_per_litre
 2026-11-16,RO,petrol_95,1.766
 2026-11-23,RO,petrol_95,1.694
 2026-11-30,RO,petrol_95,1.674
+2026-12-07,RO,petrol_95,1.672
 2021-01-11,SE,diesel,1.479
 2021-01-18,SE,diesel,1.486
 2021-01-25,SE,diesel,1.493
@@ -23611,6 +23687,7 @@ date,country,product,eur_per_litre
 2026-11-16,SE,diesel,1.91
 2026-11-23,SE,diesel,1.814
 2026-11-30,SE,diesel,1.785
+2026-12-07,SE,diesel,2.043
 2021-01-11,SE,heating_oil,1.075
 2021-01-18,SE,heating_oil,1.026
 2021-01-25,SE,heating_oil,1.034
@@ -23916,6 +23993,7 @@ date,country,product,eur_per_litre
 2026-11-16,SE,heating_oil,1.746
 2026-11-23,SE,heating_oil,1.674
 2026-11-30,SE,heating_oil,1.616
+2026-12-07,SE,heating_oil,1.624
 2021-01-11,SE,petrol_95,1.433
 2021-01-18,SE,petrol_95,1.44
 2021-01-25,SE,petrol_95,1.448
@@ -24221,6 +24299,7 @@ date,country,product,eur_per_litre
 2026-11-16,SE,petrol_95,1.408
 2026-11-23,SE,petrol_95,1.359
 2026-11-30,SE,petrol_95,1.324
+2026-12-07,SE,petrol_95,1.624
 2021-01-11,SI,diesel,1.092
 2021-01-18,SI,diesel,1.095
 2021-01-25,SI,diesel,1.112
@@ -24526,6 +24605,7 @@ date,country,product,eur_per_litre
 2026-11-16,SI,diesel,1.904
 2026-11-23,SI,diesel,1.833
 2026-11-30,SI,diesel,1.777
+2026-12-07,SI,diesel,1.709
 2021-01-11,SI,heating_oil,0.876
 2021-01-18,SI,heating_oil,0.884
 2021-01-25,SI,heating_oil,0.895
@@ -24831,6 +24911,7 @@ date,country,product,eur_per_litre
 2026-11-16,SI,heating_oil,1.55
 2026-11-23,SI,heating_oil,1.486
 2026-11-30,SI,heating_oil,1.427
+2026-12-07,SI,heating_oil,1.358
 2021-01-11,SI,petrol_95,1.022
 2021-01-18,SI,petrol_95,1.032
 2021-01-25,SI,petrol_95,1.057
@@ -25136,6 +25217,7 @@ date,country,product,eur_per_litre
 2026-11-16,SI,petrol_95,1.568
 2026-11-23,SI,petrol_95,1.482
 2026-11-30,SI,petrol_95,1.435
+2026-12-07,SI,petrol_95,1.409
 2021-01-11,SK,diesel,1.066
 2021-01-18,SK,diesel,1.076
 2021-01-25,SK,diesel,1.095
@@ -25441,6 +25523,7 @@ date,country,product,eur_per_litre
 2026-11-16,SK,diesel,1.893
 2026-11-23,SK,diesel,1.854
 2026-11-30,SK,diesel,1.803
+2026-12-07,SK,diesel,1.802
 2021-01-11,SK,petrol_95,1.199
 2021-01-18,SK,petrol_95,1.218
 2021-01-25,SK,petrol_95,1.238
@@ -25746,3 +25829,4 @@ date,country,product,eur_per_litre
 2026-11-16,SK,petrol_95,1.624
 2026-11-23,SK,petrol_95,1.571
 2026-11-30,SK,petrol_95,1.535
+2026-12-07,SK,petrol_95,1.533
