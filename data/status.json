@@ -1,8 +1,8 @@
 {
-  "last_run_utc": "2026-12-20T18:07:28Z",
+  "last_run_utc": "2026-12-20T18:37:30Z",
   "rows": {
     "prices_daily": 74130,
-    "generation_monthly": 20238,
+    "generation_monthly": 20239,
     "load_monthly": 1849
   },
   "latest": {
@@ -10,9 +10,11 @@
     "generation_monthly": "2026-12",
     "load_monthly": "2026-12"
   },
-  "failures": [],
+  "failures": [
+    "generation MT: NoMatchingDataError: "
+  ],
   "parts": [
-    "prices"
+    "generation"
   ],
   "failures_by_part": {
     "prices": [],
