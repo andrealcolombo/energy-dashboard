@@ -922,19 +922,19 @@ AT,2026-11,Other renewable,0.0
 AT,2026-11,Solar,150.31
 AT,2026-11,Waste,72.0
 AT,2026-11,Wind Onshore,925.0
-AT,2026-12,Biomass,137.73
-AT,2026-12,Fossil Gas,1123.5
+AT,2026-12,Biomass,139.55
+AT,2026-12,Fossil Gas,1135.43
 AT,2026-12,Fossil Hard coal,0.0
 AT,2026-12,Fossil Oil,0.0
 AT,2026-12,Geothermal,0.03
-AT,2026-12,Hydro Pumped Storage,323.02
-AT,2026-12,Hydro Run-of-river and pondage,952.01
-AT,2026-12,Hydro Water Reservoir,143.05
-AT,2026-12,Other,10.43
+AT,2026-12,Hydro Pumped Storage,323.08
+AT,2026-12,Hydro Run-of-river and pondage,968.68
+AT,2026-12,Hydro Water Reservoir,143.37
+AT,2026-12,Other,10.57
 AT,2026-12,Other renewable,0.0
 AT,2026-12,Solar,72.38
-AT,2026-12,Waste,47.42
-AT,2026-12,Wind Onshore,678.51
+AT,2026-12,Waste,48.03
+AT,2026-12,Wind Onshore,696.03
 BE,2021-01,Biomass,349.57
 BE,2021-01,Fossil Gas,2650.79
 BE,2021-01,Fossil Oil,25.34
@@ -1739,18 +1739,18 @@ BE,2026-11,Solar,405.97
 BE,2026-11,Waste,171.5
 BE,2026-11,Wind Offshore,604.49
 BE,2026-11,Wind Onshore,496.64
-BE,2026-12,Biomass,101.85
-BE,2026-12,Energy storage,56.79
-BE,2026-12,Fossil Gas,1924.61
+BE,2026-12,Biomass,102.29
+BE,2026-12,Energy storage,57.57
+BE,2026-12,Fossil Gas,1945.66
 BE,2026-12,Fossil Oil,34.65
-BE,2026-12,Hydro Pumped Storage,40.06
-BE,2026-12,Hydro Run-of-river and pondage,9.38
-BE,2026-12,Nuclear,985.03
-BE,2026-12,Other,137.72
+BE,2026-12,Hydro Pumped Storage,41.66
+BE,2026-12,Hydro Run-of-river and pondage,9.52
+BE,2026-12,Nuclear,997.5
+BE,2026-12,Other,139.88
 BE,2026-12,Solar,120.55
-BE,2026-12,Waste,115.45
-BE,2026-12,Wind Offshore,490.81
-BE,2026-12,Wind Onshore,481.52
+BE,2026-12,Waste,116.56
+BE,2026-12,Wind Offshore,491.09
+BE,2026-12,Wind Onshore,481.66
 BG,2021-01,Biomass,22.66
 BG,2021-01,Fossil Brown coal/Lignite,1355.78
 BG,2021-01,Fossil Gas,292.9
@@ -2573,18 +2573,18 @@ BG,2026-11,Nuclear,996.7
 BG,2026-11,Solar,452.99
 BG,2026-11,Waste,2.66
 BG,2026-11,Wind Onshore,199.56
-BG,2026-12,Biomass,6.47
-BG,2026-12,Energy storage,201.49
-BG,2026-12,Fossil Brown coal/Lignite,889.75
-BG,2026-12,Fossil Gas,157.03
-BG,2026-12,Fossil Hard coal,31.27
+BG,2026-12,Biomass,6.5
+BG,2026-12,Energy storage,207.41
+BG,2026-12,Fossil Brown coal/Lignite,909.25
+BG,2026-12,Fossil Gas,160.04
+BG,2026-12,Fossil Hard coal,32.08
 BG,2026-12,Hydro Pumped Storage,8.5
-BG,2026-12,Hydro Run-of-river and pondage,52.71
-BG,2026-12,Hydro Water Reservoir,134.14
-BG,2026-12,Nuclear,905.73
-BG,2026-12,Solar,281.14
-BG,2026-12,Waste,1.64
-BG,2026-12,Wind Onshore,131.1
+BG,2026-12,Hydro Run-of-river and pondage,53.68
+BG,2026-12,Hydro Water Reservoir,136.91
+BG,2026-12,Nuclear,929.06
+BG,2026-12,Solar,289.73
+BG,2026-12,Waste,1.66
+BG,2026-12,Wind Onshore,133.1
 CY,2021-01,Fossil Oil,352.75
 CY,2021-01,Wind Onshore,24.81
 CY,2021-02,Fossil Oil,300.33
@@ -2716,9 +2716,9 @@ CY,2026-11,Fossil Oil,257.43
 CY,2026-11,Solar,1.98
 CY,2026-11,Wind Onshore,5.66
 CY,2026-12,Fossil Gas,0.0
-CY,2026-12,Fossil Oil,228.28
-CY,2026-12,Solar,38.97
-CY,2026-12,Wind Onshore,10.95
+CY,2026-12,Fossil Oil,231.58
+CY,2026-12,Solar,39.01
+CY,2026-12,Wind Onshore,10.96
 CZ,2021-01,Biomass,228.3
 CZ,2021-01,Fossil Brown coal/Lignite,3111.23
 CZ,2021-01,Fossil Coal-derived gas,162.26
@@ -3784,21 +3784,21 @@ CZ,2026-11,Other renewable,199.84
 CZ,2026-11,Solar,160.66
 CZ,2026-11,Waste,24.18
 CZ,2026-11,Wind Onshore,76.77
-CZ,2026-12,Biomass,150.23
-CZ,2026-12,Fossil Brown coal/Lignite,1967.81
+CZ,2026-12,Biomass,152.01
+CZ,2026-12,Fossil Brown coal/Lignite,1984.9
 CZ,2026-12,Fossil Coal-derived gas,0.0
-CZ,2026-12,Fossil Gas,518.34
-CZ,2026-12,Fossil Hard coal,57.27
-CZ,2026-12,Fossil Oil,2.13
-CZ,2026-12,Hydro Pumped Storage,57.64
-CZ,2026-12,Hydro Run-of-river and pondage,36.63
-CZ,2026-12,Hydro Water Reservoir,18.04
-CZ,2026-12,Nuclear,1442.03
-CZ,2026-12,Other,32.6
-CZ,2026-12,Other renewable,130.01
+CZ,2026-12,Fossil Gas,524.08
+CZ,2026-12,Fossil Hard coal,58.07
+CZ,2026-12,Fossil Oil,2.16
+CZ,2026-12,Hydro Pumped Storage,57.81
+CZ,2026-12,Hydro Run-of-river and pondage,37.46
+CZ,2026-12,Hydro Water Reservoir,18.1
+CZ,2026-12,Nuclear,1464.86
+CZ,2026-12,Other,33.02
+CZ,2026-12,Other renewable,131.62
 CZ,2026-12,Solar,41.86
-CZ,2026-12,Waste,15.91
-CZ,2026-12,Wind Onshore,50.31
+CZ,2026-12,Waste,16.08
+CZ,2026-12,Wind Onshore,50.96
 DE,2021-01,Biomass,3390.65
 DE,2021-01,Fossil Brown coal/Lignite,10260.44
 DE,2021-01,Fossil Gas,7292.29
@@ -4939,22 +4939,22 @@ DE,2026-11,Solar,2386.11
 DE,2026-11,Waste,610.28
 DE,2026-11,Wind Offshore,3003.32
 DE,2026-11,Wind Onshore,10300.55
-DE,2026-12,Biomass,2121.78
-DE,2026-12,Fossil Brown coal/Lignite,4624.09
-DE,2026-12,Fossil Coal-derived gas,162.53
-DE,2026-12,Fossil Gas,6367.64
-DE,2026-12,Fossil Hard coal,2572.81
-DE,2026-12,Fossil Oil,205.76
-DE,2026-12,Geothermal,9.02
-DE,2026-12,Hydro Pumped Storage,460.73
-DE,2026-12,Hydro Run-of-river and pondage,557.76
-DE,2026-12,Hydro Water Reservoir,54.27
-DE,2026-12,Other,105.65
-DE,2026-12,Other renewable,36.73
+DE,2026-12,Biomass,2148.98
+DE,2026-12,Fossil Brown coal/Lignite,4679.91
+DE,2026-12,Fossil Coal-derived gas,165.06
+DE,2026-12,Fossil Gas,6460.82
+DE,2026-12,Fossil Hard coal,2609.39
+DE,2026-12,Fossil Oil,208.34
+DE,2026-12,Geothermal,9.14
+DE,2026-12,Hydro Pumped Storage,461.86
+DE,2026-12,Hydro Run-of-river and pondage,565.28
+DE,2026-12,Hydro Water Reservoir,54.37
+DE,2026-12,Other,107.04
+DE,2026-12,Other renewable,37.2
 DE,2026-12,Solar,723.82
-DE,2026-12,Waste,414.67
-DE,2026-12,Wind Offshore,1951.93
-DE,2026-12,Wind Onshore,7828.72
+DE,2026-12,Waste,420.41
+DE,2026-12,Wind Offshore,1953.47
+DE,2026-12,Wind Onshore,7857.52
 DK,2021-01,Biomass,573.26
 DK,2021-01,Fossil Gas,376.11
 DK,2021-01,Fossil Hard coal,758.66
@@ -6330,18 +6330,18 @@ EE,2026-11,Other renewable,0.07
 EE,2026-11,Solar,26.53
 EE,2026-11,Waste,11.52
 EE,2026-11,Wind Onshore,167.18
-EE,2026-12,Biomass,39.56
-EE,2026-12,Energy storage,10.29
-EE,2026-12,Fossil Coal-derived gas,30.16
-EE,2026-12,Fossil Gas,2.86
-EE,2026-12,Fossil Oil shale,201.22
+EE,2026-12,Biomass,40.1
+EE,2026-12,Energy storage,10.41
+EE,2026-12,Fossil Coal-derived gas,30.57
+EE,2026-12,Fossil Gas,2.9
+EE,2026-12,Fossil Oil shale,203.97
 EE,2026-12,Fossil Peat,0.0
 EE,2026-12,Hydro Run-of-river and pondage,0.38
 EE,2026-12,Other,0.0
 EE,2026-12,Other renewable,0.03
-EE,2026-12,Solar,15.43
-EE,2026-12,Waste,7.98
-EE,2026-12,Wind Onshore,101.43
+EE,2026-12,Solar,15.46
+EE,2026-12,Waste,8.08
+EE,2026-12,Wind Onshore,101.72
 ES,2021-01,Biomass,346.17
 ES,2021-01,Fossil Brown coal/Lignite,0.0
 ES,2021-01,Fossil Coal-derived gas,0.0
@@ -7754,27 +7754,27 @@ ES,2026-11,Solar,3128.55
 ES,2026-11,Waste,175.42
 ES,2026-11,Wind Offshore,0.0
 ES,2026-11,Wind Onshore,6575.16
-ES,2026-12,Biomass,215.89
-ES,2026-12,Energy storage,4.33
+ES,2026-12,Biomass,218.82
+ES,2026-12,Energy storage,4.39
 ES,2026-12,Fossil Brown coal/Lignite,0.0
 ES,2026-12,Fossil Coal-derived gas,0.0
-ES,2026-12,Fossil Gas,5440.88
+ES,2026-12,Fossil Gas,5468.34
 ES,2026-12,Fossil Hard coal,78.56
-ES,2026-12,Fossil Oil,12.45
+ES,2026-12,Fossil Oil,12.56
 ES,2026-12,Fossil Oil shale,0.0
 ES,2026-12,Fossil Peat,0.0
 ES,2026-12,Geothermal,0.0
-ES,2026-12,Hydro Pumped Storage,510.16
-ES,2026-12,Hydro Run-of-river and pondage,234.91
-ES,2026-12,Hydro Water Reservoir,1026.97
+ES,2026-12,Hydro Pumped Storage,521.57
+ES,2026-12,Hydro Run-of-river and pondage,240.79
+ES,2026-12,Hydro Water Reservoir,1036.19
 ES,2026-12,Marine,0.0
-ES,2026-12,Nuclear,2900.71
-ES,2026-12,Other,6.71
-ES,2026-12,Other renewable,25.64
-ES,2026-12,Solar,2224.67
-ES,2026-12,Waste,125.12
+ES,2026-12,Nuclear,2940.45
+ES,2026-12,Other,6.82
+ES,2026-12,Other renewable,25.98
+ES,2026-12,Solar,2225.17
+ES,2026-12,Waste,126.85
 ES,2026-12,Wind Offshore,0.0
-ES,2026-12,Wind Onshore,3172.5
+ES,2026-12,Wind Onshore,3288.13
 FI,2021-01,Biomass,631.31
 FI,2021-01,Fossil Gas,630.31
 FI,2021-01,Fossil Hard coal,557.73
@@ -8666,19 +8666,19 @@ FI,2026-11,Other renewable,32.68
 FI,2026-11,Solar,17.24
 FI,2026-11,Waste,31.66
 FI,2026-11,Wind Onshore,3030.67
-FI,2026-12,Biomass,567.41
-FI,2026-12,Energy storage,40.13
-FI,2026-12,Fossil Gas,43.55
-FI,2026-12,Fossil Hard coal,18.28
+FI,2026-12,Biomass,575.05
+FI,2026-12,Energy storage,40.66
+FI,2026-12,Fossil Gas,43.61
+FI,2026-12,Fossil Hard coal,18.57
 FI,2026-12,Fossil Oil,0.79
-FI,2026-12,Fossil Peat,112.56
-FI,2026-12,Hydro Run-of-river and pondage,846.51
-FI,2026-12,Nuclear,1713.38
-FI,2026-12,Other,97.1
-FI,2026-12,Other renewable,30.55
-FI,2026-12,Solar,3.22
-FI,2026-12,Waste,17.6
-FI,2026-12,Wind Onshore,1732.64
+FI,2026-12,Fossil Peat,114.31
+FI,2026-12,Hydro Run-of-river and pondage,858.54
+FI,2026-12,Nuclear,1738.36
+FI,2026-12,Other,98.2
+FI,2026-12,Other renewable,31.01
+FI,2026-12,Solar,3.24
+FI,2026-12,Waste,18.01
+FI,2026-12,Wind Onshore,1737.23
 FR,2021-01,Biomass,275.53
 FR,2021-01,Fossil Gas,4734.04
 FR,2021-01,Fossil Hard coal,841.55
@@ -9507,19 +9507,19 @@ FR,2026-11,Solar,1559.67
 FR,2026-11,Waste,295.01
 FR,2026-11,Wind Offshore,768.16
 FR,2026-11,Wind Onshore,4486.86
-FR,2026-12,Biomass,132.24
-FR,2026-12,Energy storage,19.79
-FR,2026-12,Fossil Gas,2484.73
-FR,2026-12,Fossil Hard coal,78.51
-FR,2026-12,Fossil Oil,68.65
-FR,2026-12,Hydro Pumped Storage,379.5
-FR,2026-12,Hydro Run-of-river and pondage,1925.08
-FR,2026-12,Hydro Water Reservoir,814.27
-FR,2026-12,Nuclear,22720.2
+FR,2026-12,Biomass,133.94
+FR,2026-12,Energy storage,20.13
+FR,2026-12,Fossil Gas,2493.4
+FR,2026-12,Fossil Hard coal,80.27
+FR,2026-12,Fossil Oil,68.92
+FR,2026-12,Hydro Pumped Storage,384.08
+FR,2026-12,Hydro Run-of-river and pondage,1955.41
+FR,2026-12,Hydro Water Reservoir,821.39
+FR,2026-12,Nuclear,23015.88
 FR,2026-12,Solar,726.89
-FR,2026-12,Waste,198.6
-FR,2026-12,Wind Offshore,491.16
-FR,2026-12,Wind Onshore,2728.25
+FR,2026-12,Waste,201.18
+FR,2026-12,Wind Offshore,504.72
+FR,2026-12,Wind Onshore,2777.83
 GR,2021-01,Fossil Brown coal/Lignite,587.3
 GR,2021-01,Fossil Gas,1722.94
 GR,2021-01,Fossil Oil,0.0
@@ -10058,14 +10058,14 @@ GR,2026-11,Hydro Pumped Storage,44.59
 GR,2026-11,Hydro Water Reservoir,199.65
 GR,2026-11,Solar,648.52
 GR,2026-11,Wind Onshore,1463.44
-GR,2026-12,Energy storage,42.8
-GR,2026-12,Fossil Brown coal/Lignite,186.27
-GR,2026-12,Fossil Gas,1468.8
+GR,2026-12,Energy storage,42.9
+GR,2026-12,Fossil Brown coal/Lignite,188.36
+GR,2026-12,Fossil Gas,1480.96
 GR,2026-12,Fossil Oil,0.0
-GR,2026-12,Hydro Pumped Storage,29.01
-GR,2026-12,Hydro Water Reservoir,194.2
-GR,2026-12,Solar,606.09
-GR,2026-12,Wind Onshore,941.51
+GR,2026-12,Hydro Pumped Storage,29.16
+GR,2026-12,Hydro Water Reservoir,195.57
+GR,2026-12,Solar,601.66
+GR,2026-12,Wind Onshore,961.95
 HR,2021-01,Biomass,48.62
 HR,2021-01,Fossil Gas,295.66
 HR,2021-01,Fossil Hard coal,119.54
@@ -10929,19 +10929,19 @@ HR,2026-11,Other renewable,22.79
 HR,2026-11,Solar,33.7
 HR,2026-11,Waste,4.56
 HR,2026-11,Wind Onshore,391.34
-HR,2026-12,Biomass,32.87
-HR,2026-12,Energy storage,2.97
-HR,2026-12,Fossil Gas,277.0
-HR,2026-12,Fossil Hard coal,70.0
+HR,2026-12,Biomass,33.31
+HR,2026-12,Energy storage,3.0
+HR,2026-12,Fossil Gas,279.84
+HR,2026-12,Fossil Hard coal,70.27
 HR,2026-12,Fossil Oil,1.48
 HR,2026-12,Geothermal,0.0
-HR,2026-12,Hydro Pumped Storage,32.59
-HR,2026-12,Hydro Run-of-river and pondage,59.14
-HR,2026-12,Hydro Water Reservoir,228.7
-HR,2026-12,Other renewable,15.12
+HR,2026-12,Hydro Pumped Storage,33.84
+HR,2026-12,Hydro Run-of-river and pondage,61.11
+HR,2026-12,Hydro Water Reservoir,232.82
+HR,2026-12,Other renewable,15.32
 HR,2026-12,Solar,24.9
-HR,2026-12,Waste,3.36
-HR,2026-12,Wind Onshore,204.43
+HR,2026-12,Waste,3.41
+HR,2026-12,Wind Onshore,210.56
 HU,2021-01,Biomass,88.87
 HU,2021-01,Fossil Brown coal/Lignite,232.74
 HU,2021-01,Fossil Gas,927.24
@@ -11936,20 +11936,20 @@ HU,2026-11,Other renewable,16.66
 HU,2026-11,Solar,270.73
 HU,2026-11,Waste,10.57
 HU,2026-11,Wind Onshore,43.82
-HU,2026-12,Biomass,79.15
-HU,2026-12,Fossil Brown coal/Lignite,105.01
-HU,2026-12,Fossil Gas,947.06
+HU,2026-12,Biomass,80.16
+HU,2026-12,Fossil Brown coal/Lignite,105.9
+HU,2026-12,Fossil Gas,955.78
 HU,2026-12,Fossil Hard coal,0.0
 HU,2026-12,Fossil Oil,7.36
 HU,2026-12,Geothermal,0.2
-HU,2026-12,Hydro Run-of-river and pondage,5.48
-HU,2026-12,Hydro Water Reservoir,5.42
-HU,2026-12,Nuclear,658.41
-HU,2026-12,Other,26.26
-HU,2026-12,Other renewable,9.9
-HU,2026-12,Solar,108.26
-HU,2026-12,Waste,6.91
-HU,2026-12,Wind Onshore,35.11
+HU,2026-12,Hydro Run-of-river and pondage,5.55
+HU,2026-12,Hydro Water Reservoir,5.48
+HU,2026-12,Nuclear,667.54
+HU,2026-12,Other,26.55
+HU,2026-12,Other renewable,10.02
+HU,2026-12,Solar,108.6
+HU,2026-12,Waste,7.0
+HU,2026-12,Wind Onshore,36.11
 IE,2021-01,Fossil Gas,692.19
 IE,2021-01,Fossil Hard coal,273.58
 IE,2021-01,Fossil Oil,291.47
@@ -12543,15 +12543,15 @@ IE,2026-11,Hydro Run-of-river and pondage,47.35
 IE,2026-11,Other,8.62
 IE,2026-11,Solar,0.0
 IE,2026-11,Wind Onshore,953.3
-IE,2026-12,Fossil Gas,559.53
+IE,2026-12,Fossil Gas,570.24
 IE,2026-12,Fossil Hard coal,5.31
-IE,2026-12,Fossil Oil,119.5
-IE,2026-12,Fossil Peat,25.78
-IE,2026-12,Hydro Pumped Storage,13.58
-IE,2026-12,Hydro Run-of-river and pondage,37.34
-IE,2026-12,Other,6.18
+IE,2026-12,Fossil Oil,119.66
+IE,2026-12,Fossil Peat,26.35
+IE,2026-12,Hydro Pumped Storage,14.34
+IE,2026-12,Hydro Run-of-river and pondage,37.84
+IE,2026-12,Other,6.33
 IE,2026-12,Solar,0.0
-IE,2026-12,Wind Onshore,703.46
+IE,2026-12,Wind Onshore,709.21
 IT,2021-01,Biomass,532.8
 IT,2021-01,Fossil Coal-derived gas,347.08
 IT,2021-01,Fossil Gas,10623.62
@@ -13549,19 +13549,19 @@ IT,2026-11,Other,1400.71
 IT,2026-11,Solar,1450.0
 IT,2026-11,Wind Offshore,5.18
 IT,2026-11,Wind Onshore,2954.39
-IT,2026-12,Biomass,324.79
-IT,2026-12,Energy storage,104.46
-IT,2026-12,Fossil Coal-derived gas,22.83
-IT,2026-12,Fossil Gas,10143.43
+IT,2026-12,Biomass,329.12
+IT,2026-12,Energy storage,106.53
+IT,2026-12,Fossil Coal-derived gas,26.29
+IT,2026-12,Fossil Gas,10225.72
 IT,2026-12,Fossil Oil,0.08
-IT,2026-12,Geothermal,282.55
-IT,2026-12,Hydro Pumped Storage,98.33
-IT,2026-12,Hydro Run-of-river and pondage,794.88
-IT,2026-12,Hydro Water Reservoir,166.34
-IT,2026-12,Other,1111.58
-IT,2026-12,Solar,1081.78
-IT,2026-12,Wind Offshore,1.94
-IT,2026-12,Wind Onshore,1576.66
+IT,2026-12,Geothermal,286.37
+IT,2026-12,Hydro Pumped Storage,98.61
+IT,2026-12,Hydro Run-of-river and pondage,811.08
+IT,2026-12,Hydro Water Reservoir,167.88
+IT,2026-12,Other,1124.05
+IT,2026-12,Solar,1081.17
+IT,2026-12,Wind Offshore,2.11
+IT,2026-12,Wind Onshore,1614.42
 LT,2021-01,Biomass,41.02
 LT,2021-01,Fossil Gas,109.56
 LT,2021-01,Hydro Pumped Storage,64.62
@@ -14151,15 +14151,15 @@ LT,2026-11,Other,73.85
 LT,2026-11,Solar,55.14
 LT,2026-11,Waste,81.13
 LT,2026-11,Wind Onshore,539.77
-LT,2026-12,Biomass,9.72
-LT,2026-12,Energy storage,29.78
-LT,2026-12,Fossil Gas,32.26
-LT,2026-12,Hydro Pumped Storage,26.3
-LT,2026-12,Hydro Run-of-river and pondage,16.01
-LT,2026-12,Other,28.42
+LT,2026-12,Biomass,9.85
+LT,2026-12,Energy storage,29.87
+LT,2026-12,Fossil Gas,32.53
+LT,2026-12,Hydro Pumped Storage,26.5
+LT,2026-12,Hydro Run-of-river and pondage,16.27
+LT,2026-12,Other,28.77
 LT,2026-12,Solar,8.03
-LT,2026-12,Waste,52.37
-LT,2026-12,Wind Onshore,353.84
+LT,2026-12,Waste,53.09
+LT,2026-12,Wind Onshore,360.28
 LU,2021-01,Biomass,23.28
 LU,2021-01,Fossil Gas,26.19
 LU,2021-01,Hydro Run-of-river and pondage,9.68
@@ -14657,13 +14657,13 @@ LU,2026-11,Hydro Water Reservoir,0.35
 LU,2026-11,Solar,10.62
 LU,2026-11,Waste,7.97
 LU,2026-11,Wind Onshore,57.42
-LU,2026-12,Biomass,11.4
-LU,2026-12,Fossil Gas,3.05
-LU,2026-12,Hydro Run-of-river and pondage,2.75
-LU,2026-12,Hydro Water Reservoir,0.48
+LU,2026-12,Biomass,11.67
+LU,2026-12,Fossil Gas,3.11
+LU,2026-12,Hydro Run-of-river and pondage,2.81
+LU,2026-12,Hydro Water Reservoir,0.49
 LU,2026-12,Solar,2.79
-LU,2026-12,Waste,5.27
-LU,2026-12,Wind Onshore,33.49
+LU,2026-12,Waste,5.34
+LU,2026-12,Wind Onshore,33.54
 LV,2021-01,Biomass,54.36
 LV,2021-01,Fossil Gas,301.59
 LV,2021-01,Hydro Run-of-river and pondage,187.93
@@ -15072,13 +15072,13 @@ LV,2026-11,Hydro Run-of-river and pondage,194.06
 LV,2026-11,Other,0.03
 LV,2026-11,Solar,52.83
 LV,2026-11,Wind Onshore,117.19
-LV,2026-12,Biomass,9.19
-LV,2026-12,Energy storage,1.39
-LV,2026-12,Fossil Gas,272.3
-LV,2026-12,Hydro Run-of-river and pondage,131.56
-LV,2026-12,Other,11.09
-LV,2026-12,Solar,11.45
-LV,2026-12,Wind Onshore,63.09
+LV,2026-12,Biomass,9.32
+LV,2026-12,Energy storage,1.43
+LV,2026-12,Fossil Gas,274.75
+LV,2026-12,Hydro Run-of-river and pondage,133.79
+LV,2026-12,Other,11.25
+LV,2026-12,Solar,11.47
+LV,2026-12,Wind Onshore,63.72
 NL,2021-01,Biomass,12.35
 NL,2021-01,Fossil Gas,4128.94
 NL,2021-01,Fossil Hard coal,2036.89
@@ -15779,26 +15779,26 @@ NL,2026-10,Solar,26.1
 NL,2026-10,Waste,243.99
 NL,2026-10,Wind Offshore,1652.55
 NL,2026-10,Wind Onshore,714.58
-NL,2026-11,Biomass,222.11
-NL,2026-11,Fossil Gas,4304.23
-NL,2026-11,Fossil Hard coal,2188.58
+NL,2026-11,Biomass,222.24
+NL,2026-11,Fossil Gas,4304.12
+NL,2026-11,Fossil Hard coal,2188.56
 NL,2026-11,Hydro Run-of-river and pondage,0.0
-NL,2026-11,Nuclear,347.84
-NL,2026-11,Other,1729.94
+NL,2026-11,Nuclear,347.85
+NL,2026-11,Other,1744.64
 NL,2026-11,Solar,12.37
-NL,2026-11,Waste,180.31
-NL,2026-11,Wind Offshore,1426.72
-NL,2026-11,Wind Onshore,468.12
-NL,2026-12,Biomass,172.26
-NL,2026-12,Fossil Gas,2832.2
-NL,2026-12,Fossil Hard coal,1338.09
+NL,2026-11,Waste,181.98
+NL,2026-11,Wind Offshore,1426.83
+NL,2026-11,Wind Onshore,470.41
+NL,2026-12,Biomass,174.48
+NL,2026-12,Fossil Gas,2878.42
+NL,2026-12,Fossil Hard coal,1353.87
 NL,2026-12,Hydro Run-of-river and pondage,0.0
-NL,2026-12,Nuclear,218.65
-NL,2026-12,Other,149.67
+NL,2026-12,Nuclear,221.8
+NL,2026-12,Other,149.9
 NL,2026-12,Solar,2.5
-NL,2026-12,Waste,27.4
-NL,2026-12,Wind Offshore,1078.19
-NL,2026-12,Wind Onshore,246.68
+NL,2026-12,Waste,27.88
+NL,2026-12,Wind Offshore,1078.46
+NL,2026-12,Wind Onshore,246.73
 PL,2021-01,Biomass,164.06
 PL,2021-01,Fossil Brown coal/Lignite,3468.89
 PL,2021-01,Fossil Coal-derived gas,38.99
@@ -16717,21 +16717,21 @@ PL,2026-11,Other renewable,82.71
 PL,2026-11,Solar,770.91
 PL,2026-11,Wind Offshore,192.67
 PL,2026-11,Wind Onshore,2317.34
-PL,2026-12,Biomass,177.17
+PL,2026-12,Biomass,179.73
 PL,2026-12,Energy storage,13.95
-PL,2026-12,Fossil Brown coal/Lignite,2081.69
-PL,2026-12,Fossil Coal-derived gas,99.11
-PL,2026-12,Fossil Gas,1440.9
-PL,2026-12,Fossil Hard coal,4199.67
-PL,2026-12,Fossil Oil,87.05
-PL,2026-12,Hydro Pumped Storage,73.96
-PL,2026-12,Hydro Run-of-river and pondage,35.19
-PL,2026-12,Hydro Water Reservoir,22.19
-PL,2026-12,Other,168.4
-PL,2026-12,Other renewable,60.57
+PL,2026-12,Fossil Brown coal/Lignite,2106.18
+PL,2026-12,Fossil Coal-derived gas,100.46
+PL,2026-12,Fossil Gas,1454.95
+PL,2026-12,Fossil Hard coal,4241.37
+PL,2026-12,Fossil Oil,88.2
+PL,2026-12,Hydro Pumped Storage,74.66
+PL,2026-12,Hydro Run-of-river and pondage,35.8
+PL,2026-12,Hydro Water Reservoir,22.51
+PL,2026-12,Other,170.41
+PL,2026-12,Other renewable,61.4
 PL,2026-12,Solar,272.93
-PL,2026-12,Wind Offshore,174.74
-PL,2026-12,Wind Onshore,1468.55
+PL,2026-12,Wind Offshore,176.02
+PL,2026-12,Wind Onshore,1495.34
 PT,2021-01,Biomass,289.62
 PT,2021-01,Fossil Gas,1212.54
 PT,2021-01,Fossil Hard coal,187.98
@@ -17442,16 +17442,16 @@ PT,2026-11,Other,11.37
 PT,2026-11,Solar,308.49
 PT,2026-11,Wind Offshore,8.71
 PT,2026-11,Wind Onshore,1559.66
-PT,2026-12,Biomass,155.79
-PT,2026-12,Fossil Gas,616.13
+PT,2026-12,Biomass,157.73
+PT,2026-12,Fossil Gas,619.59
 PT,2026-12,Fossil Hard coal,0.0
-PT,2026-12,Hydro Pumped Storage,298.96
-PT,2026-12,Hydro Run-of-river and pondage,427.2
-PT,2026-12,Hydro Water Reservoir,244.04
-PT,2026-12,Other,7.88
+PT,2026-12,Hydro Pumped Storage,310.21
+PT,2026-12,Hydro Run-of-river and pondage,433.99
+PT,2026-12,Hydro Water Reservoir,245.16
+PT,2026-12,Other,7.96
 PT,2026-12,Solar,268.05
 PT,2026-12,Wind Offshore,2.11
-PT,2026-12,Wind Onshore,657.6
+PT,2026-12,Wind Onshore,674.84
 RO,2021-01,Biomass,53.06
 RO,2021-01,Fossil Brown coal/Lignite,820.4
 RO,2021-01,Fossil Gas,1140.09
@@ -18113,16 +18113,16 @@ RO,2026-11,Hydro Water Reservoir,303.6
 RO,2026-11,Nuclear,549.05
 RO,2026-11,Solar,209.68
 RO,2026-11,Wind Onshore,1084.88
-RO,2026-12,Biomass,31.3
-RO,2026-12,Energy storage,44.4
-RO,2026-12,Fossil Brown coal/Lignite,262.12
-RO,2026-12,Fossil Gas,854.38
+RO,2026-12,Biomass,31.71
+RO,2026-12,Energy storage,44.74
+RO,2026-12,Fossil Brown coal/Lignite,265.48
+RO,2026-12,Fossil Gas,865.88
 RO,2026-12,Fossil Hard coal,12.79
-RO,2026-12,Hydro Run-of-river and pondage,356.74
-RO,2026-12,Hydro Water Reservoir,245.99
-RO,2026-12,Nuclear,580.34
+RO,2026-12,Hydro Run-of-river and pondage,362.34
+RO,2026-12,Hydro Water Reservoir,247.68
+RO,2026-12,Nuclear,588.32
 RO,2026-12,Solar,121.44
-RO,2026-12,Wind Onshore,593.57
+RO,2026-12,Wind Onshore,599.87
 SE,2021-01,Hydro Water Reservoir,8169.55
 SE,2021-01,Nuclear,5038.37
 SE,2021-01,Other,1110.4
@@ -18530,12 +18530,12 @@ SE,2026-11,Nuclear,2722.82
 SE,2026-11,Other,1099.92
 SE,2026-11,Solar,34.67
 SE,2026-11,Wind Onshore,4760.22
-SE,2026-12,Fossil Gas,0.69
-SE,2026-12,Hydro Water Reservoir,3865.35
-SE,2026-12,Nuclear,2247.12
-SE,2026-12,Other,779.33
-SE,2026-12,Solar,8.1
-SE,2026-12,Wind Onshore,3304.5
+SE,2026-12,Fossil Gas,0.7
+SE,2026-12,Hydro Water Reservoir,3941.29
+SE,2026-12,Nuclear,2288.57
+SE,2026-12,Other,788.18
+SE,2026-12,Solar,8.12
+SE,2026-12,Wind Onshore,3317.37
 SI,2021-01,Biomass,9.09
 SI,2021-01,Fossil Brown coal/Lignite,377.24
 SI,2021-01,Fossil Gas,57.15
@@ -19290,16 +19290,16 @@ SI,2026-11,Other renewable,8.49
 SI,2026-11,Solar,45.54
 SI,2026-11,Waste,0.07
 SI,2026-11,Wind Onshore,1.18
-SI,2026-12,Biomass,7.61
-SI,2026-12,Fossil Brown coal/Lignite,232.8
-SI,2026-12,Fossil Gas,104.31
+SI,2026-12,Biomass,7.71
+SI,2026-12,Fossil Brown coal/Lignite,234.02
+SI,2026-12,Fossil Gas,105.29
 SI,2026-12,Fossil Oil,0.35
 SI,2026-12,Hydro Pumped Storage,11.8
-SI,2026-12,Hydro Run-of-river and pondage,150.81
-SI,2026-12,Nuclear,334.06
+SI,2026-12,Hydro Run-of-river and pondage,156.57
+SI,2026-12,Nuclear,338.62
 SI,2026-12,Other,0.02
-SI,2026-12,Other renewable,5.52
-SI,2026-12,Solar,29.75
+SI,2026-12,Other renewable,5.54
+SI,2026-12,Solar,29.76
 SI,2026-12,Waste,0.13
 SI,2026-12,Wind Onshore,0.58
 SK,2021-01,Biomass,82.14
@@ -20225,16 +20225,16 @@ SK,2026-11,Other,98.84
 SK,2026-11,Other renewable,32.81
 SK,2026-11,Solar,24.63
 SK,2026-11,Wind Onshore,0.5
-SK,2026-12,Biomass,47.11
-SK,2026-12,Fossil Brown coal/Lignite,7.17
-SK,2026-12,Fossil Gas,247.62
+SK,2026-12,Biomass,47.86
+SK,2026-12,Fossil Brown coal/Lignite,7.24
+SK,2026-12,Fossil Gas,251.56
 SK,2026-12,Fossil Hard coal,0.0
-SK,2026-12,Fossil Oil,25.55
-SK,2026-12,Hydro Pumped Storage,29.63
-SK,2026-12,Hydro Run-of-river and pondage,134.08
-SK,2026-12,Hydro Water Reservoir,11.72
-SK,2026-12,Nuclear,1207.06
-SK,2026-12,Other,71.7
-SK,2026-12,Other renewable,20.95
-SK,2026-12,Solar,7.99
-SK,2026-12,Wind Onshore,0.4
+SK,2026-12,Fossil Oil,25.92
+SK,2026-12,Hydro Pumped Storage,29.85
+SK,2026-12,Hydro Run-of-river and pondage,137.83
+SK,2026-12,Hydro Water Reservoir,11.95
+SK,2026-12,Nuclear,1224.12
+SK,2026-12,Other,72.65
+SK,2026-12,Other renewable,21.27
+SK,2026-12,Solar,8.0
+SK,2026-12,Wind Onshore,0.41
