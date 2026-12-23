@@ -1,5 +1,4 @@
 date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
-2025-06-23,EU27,EU27,EU,65.21,12.69,130.85,
 2025-06-24,EU27,EU27,EU,70.3,14.68,135.74,
 2025-06-25,EU27,EU27,EU,84.47,18.86,191.14,
 2025-06-26,EU27,EU27,EU,95.67,50.45,164.32,
@@ -546,7 +545,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,EU27,EU27,EU,179.06,129.09,217.17,
 2026-12-22,EU27,EU27,EU,167.91,118.04,215.11,
 2026-12-23,EU27,EU27,EU,151.44,74.55,196.56,
-2025-06-23,AT,AT,country,57.07,-24.24,120.02,5.0
+2026-12-24,EU27,EU27,EU,111.74,39.17,175.51,
 2025-06-24,AT,AT,country,60.05,-13.48,120.01,4.0
 2025-06-25,AT,AT,country,85.79,11.14,230.52,0.0
 2025-06-26,AT,AT,country,101.2,63.32,146.0,0.0
@@ -1095,7 +1094,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,AT,AT,country,198.65,152.96,234.18,0.0
 2026-12-22,AT,AT,country,181.67,143.95,220.0,0.0
 2026-12-23,AT,AT,country,176.16,113.31,213.51,0.0
-2025-06-23,BE,BE,country,38.46,-26.84,109.67,7.0
+2026-12-24,AT,AT,country,152.81,109.78,197.96,0.0
 2025-06-24,BE,BE,country,56.99,-5.75,135.68,6.0
 2025-06-25,BE,BE,country,86.41,5.57,215.0,0.0
 2025-06-26,BE,BE,country,89.55,46.09,119.95,0.0
@@ -1644,7 +1643,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,BE,BE,country,190.93,146.58,228.18,0.0
 2026-12-22,BE,BE,country,177.58,137.19,220.0,0.0
 2026-12-23,BE,BE,country,147.91,41.58,190.38,0.0
-2025-06-23,BG,BG,country,97.18,20.0,206.07,0.0
+2026-12-24,BE,BE,country,89.37,9.29,150.76,0.0
 2025-06-24,BG,BG,country,94.08,16.97,191.15,0.0
 2025-06-25,BG,BG,country,104.74,12.98,248.76,0.0
 2025-06-26,BG,BG,country,113.19,37.7,237.36,0.0
@@ -2193,7 +2192,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,BG,BG,country,198.12,152.96,228.29,0.0
 2026-12-22,BG,BG,country,184.5,145.58,220.0,0.0
 2026-12-23,BG,BG,country,215.0,131.86,291.08,0.0
-2025-06-23,CZ,CZ,country,109.1,38.02,250.0,0.0
+2026-12-24,BG,BG,country,174.15,116.2,240.05,0.0
 2025-06-24,CZ,CZ,country,102.21,46.91,165.03,0.0
 2025-06-25,CZ,CZ,country,92.79,15.77,240.25,0.0
 2025-06-26,CZ,CZ,country,105.82,68.33,169.86,0.0
@@ -2742,7 +2741,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,CZ,CZ,country,198.34,152.96,234.37,0.0
 2026-12-22,CZ,CZ,country,181.42,143.67,220.0,0.0
 2026-12-23,CZ,CZ,country,158.3,63.85,194.74,0.0
-2025-06-23,DE,DE,country,38.74,-32.75,97.78,9.0
+2026-12-24,CZ,CZ,country,108.01,53.99,149.35,0.0
 2025-06-24,DE,DE,country,47.22,-22.75,123.9,8.0
 2025-06-25,DE,DE,country,80.15,-0.51,247.02,3.0
 2025-06-26,DE,DE,country,91.36,48.99,120.91,0.0
@@ -3289,7 +3288,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,DE,DE,country,197.83,152.96,233.2,0.0
 2026-12-22,DE,DE,country,181.09,143.32,220.0,0.0
 2026-12-23,DE,DE,country,146.82,39.74,194.0,0.0
-2025-06-23,DK,DK,country,24.94,-2.88,62.69,5.0
+2026-12-24,DE,DE,country,82.01,1.3,150.0,0.0
 2025-06-24,DK,DK,country,22.32,-2.61,91.51,6.5
 2025-06-25,DK,DK,country,68.8,0.0,247.02,0.0
 2025-06-26,DK,DK,country,91.36,48.99,139.55,0.0
@@ -3838,7 +3837,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,DK,DK,country,197.5,152.97,233.04,0.0
 2026-12-22,DK,DK,country,180.86,143.2,220.0,0.0
 2026-12-23,DK,DK,country,146.72,38.01,193.77,0.0
-2025-06-23,EE,EE,country,2.25,-0.02,5.26,2.0
+2026-12-24,DK,DK,country,85.12,6.92,149.49,0.0
 2025-06-24,EE,EE,country,3.22,0.0,10.0,0.0
 2025-06-25,EE,EE,country,2.77,-0.53,8.21,5.0
 2025-06-26,EE,EE,country,51.11,1.29,152.1,0.0
@@ -4387,7 +4386,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,EE,EE,country,95.97,72.85,111.6,0.0
 2026-12-22,EE,EE,country,165.16,83.55,229.89,0.0
 2026-12-23,EE,EE,country,141.98,80.0,179.51,0.0
-2025-06-23,ES,ES,country,110.56,57.42,195.77,0.0
+2026-12-24,EE,EE,country,109.94,49.75,153.06,0.0
 2025-06-24,ES,ES,country,97.18,7.5,154.52,0.0
 2025-06-25,ES,ES,country,81.06,2.44,154.52,0.0
 2025-06-26,ES,ES,country,93.03,36.2,159.62,0.0
@@ -4936,7 +4935,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,ES,ES,country,145.78,106.93,170.69,0.0
 2026-12-22,ES,ES,country,116.95,57.57,190.66,0.0
 2026-12-23,ES,ES,country,140.97,108.06,175.78,0.0
-2025-06-23,FI,FI,country,2.25,-0.02,5.26,2.0
+2026-12-24,ES,ES,country,147.91,98.74,244.25,0.0
 2025-06-24,FI,FI,country,3.22,0.0,8.95,0.0
 2025-06-25,FI,FI,country,2.58,-0.53,7.99,5.0
 2025-06-26,FI,FI,country,44.51,1.29,132.27,0.0
@@ -5485,7 +5484,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,FI,FI,country,95.89,72.82,111.57,0.0
 2026-12-22,FI,FI,country,114.82,48.7,164.08,0.0
 2026-12-23,FI,FI,country,39.8,19.5,55.82,0.0
-2025-06-23,FR,FR,country,26.8,-17.32,106.5,6.0
+2026-12-24,FI,FI,country,69.28,38.5,109.38,0.0
 2025-06-24,FR,FR,country,56.26,-0.03,131.91,4.0
 2025-06-25,FR,FR,country,77.64,5.79,143.33,0.0
 2025-06-26,FR,FR,country,81.83,36.2,119.95,0.0
@@ -6033,7 +6032,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,FR,FR,country,179.19,106.93,225.0,0.0
 2026-12-22,FR,FR,country,171.0,105.32,220.0,0.0
 2026-12-23,FR,FR,country,147.05,45.54,186.53,0.0
-2025-06-23,GR,GR,country,92.54,20.0,167.24,0.0
+2026-12-24,FR,FR,country,89.6,14.72,151.27,0.0
 2025-06-24,GR,GR,country,101.75,21.46,191.15,0.0
 2025-06-25,GR,GR,country,106.63,20.0,248.76,0.0
 2025-06-26,GR,GR,country,113.19,37.7,237.36,0.0
@@ -6580,7 +6579,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,GR,GR,country,196.94,152.96,228.29,0.0
 2026-12-22,GR,GR,country,185.1,113.96,229.0,0.0
 2026-12-23,GR,GR,country,216.57,154.08,291.08,0.0
-2025-06-23,HR,HR,country,103.05,25.07,191.04,0.0
+2026-12-24,GR,GR,country,192.67,155.0,248.59,0.0
 2025-06-24,HR,HR,country,96.39,16.42,177.46,0.0
 2025-06-25,HR,HR,country,104.46,12.72,245.71,0.0
 2025-06-26,HR,HR,country,117.78,67.08,214.6,0.0
@@ -7127,7 +7126,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,HR,HR,country,198.66,152.96,233.47,0.0
 2026-12-22,HR,HR,country,181.69,143.98,220.0,0.0
 2026-12-23,HR,HR,country,181.89,107.83,207.29,0.0
-2025-06-23,HU,HU,country,94.88,18.34,210.15,0.0
+2026-12-24,HR,HR,country,141.44,92.19,172.17,0.0
 2025-06-24,HU,HU,country,92.12,18.41,177.2,0.0
 2025-06-25,HU,HU,country,104.18,13.9,248.76,0.0
 2025-06-26,HU,HU,country,118.4,68.2,232.03,0.0
@@ -7674,7 +7673,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,HU,HU,country,198.51,152.96,234.05,0.0
 2026-12-22,HU,HU,country,181.55,143.82,220.0,0.0
 2026-12-23,HU,HU,country,178.41,119.51,228.11,0.0
-2025-06-23,IE,IE,country,43.8,5.0,130.0,0.0
+2026-12-24,HU,HU,country,133.08,84.01,175.38,0.0
 2025-06-24,IE,IE,country,86.5,38.0,224.0,0.0
 2025-06-25,IE,IE,country,125.26,84.83,191.13,0.0
 2025-06-26,IE,IE,country,90.22,41.61,124.0,0.0
@@ -8222,7 +8221,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IE,IE,country,191.22,160.14,221.2,0.0
 2026-12-22,IE,IE,country,190.17,148.08,240.06,0.0
 2026-12-23,IE,IE,country,148.48,59.96,180.59,0.0
-2025-06-23,IT,IT,country,137.56,111.56,168.42,0.0
+2026-12-24,IE,IE,country,93.82,18.47,153.18,0.0
 2025-06-24,IT,IT,country,132.97,119.77,166.91,0.0
 2025-06-25,IT,IT,country,132.4,111.15,202.91,0.0
 2025-06-26,IT,IT,country,131.31,113.05,225.17,0.0
@@ -8771,7 +8770,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT,IT,country,196.97,147.54,248.57,0.0
 2026-12-22,IT,IT,country,187.52,147.45,234.19,0.0
 2026-12-23,IT,IT,country,192.46,158.25,254.12,0.0
-2025-06-23,LT,LT,country,12.58,0.0,50.93,0.0
+2026-12-24,IT,IT,country,167.33,83.09,237.31,0.0
 2025-06-24,LT,LT,country,2.82,-1.64,10.0,3.0
 2025-06-25,LT,LT,country,23.27,0.01,80.94,0.0
 2025-06-26,LT,LT,country,65.74,26.04,152.1,0.0
@@ -9320,7 +9319,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,LT,LT,country,191.92,98.8,228.17,0.0
 2026-12-22,LT,LT,country,185.06,143.61,250.4,0.0
 2026-12-23,LT,LT,country,162.99,80.0,210.57,0.0
-2025-06-23,LV,LV,country,12.58,0.0,50.93,0.0
+2026-12-24,LT,LT,country,109.94,49.75,153.06,0.0
 2025-06-24,LV,LV,country,2.82,-1.64,10.0,3.0
 2025-06-25,LV,LV,country,23.27,0.01,80.94,0.0
 2025-06-26,LV,LV,country,65.74,26.04,152.1,0.0
@@ -9869,7 +9868,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,LV,LV,country,153.33,91.94,226.37,0.0
 2026-12-22,LV,LV,country,185.06,143.61,250.4,0.0
 2026-12-23,LV,LV,country,151.26,80.0,194.61,0.0
-2025-06-23,NL,NL,country,41.76,-32.69,127.0,7.0
+2026-12-24,LV,LV,country,109.94,49.75,153.06,0.0
 2025-06-24,NL,NL,country,57.63,-2.68,124.85,6.0
 2025-06-25,NL,NL,country,97.46,4.27,247.02,0.0
 2025-06-26,NL,NL,country,90.71,46.73,120.19,0.0
@@ -10416,7 +10415,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,NL,NL,country,193.93,152.65,230.54,0.0
 2026-12-22,NL,NL,country,178.87,140.71,220.0,0.0
 2026-12-23,NL,NL,country,148.3,39.81,192.06,0.0
-2025-06-23,PL,PL,country,70.67,0.32,124.48,0.0
+2026-12-24,NL,NL,country,93.77,8.26,150.48,0.0
 2025-06-24,PL,PL,country,61.15,-0.82,165.77,1.0
 2025-06-25,PL,PL,country,78.32,1.17,243.5,0.0
 2025-06-26,PL,PL,country,125.0,35.33,352.96,0.0
@@ -10965,7 +10964,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,PL,PL,country,177.98,106.38,235.6,0.0
 2026-12-22,PL,PL,country,179.69,116.05,220.0,0.0
 2026-12-23,PL,PL,country,162.06,90.0,217.4,0.0
-2025-06-23,PT,PT,country,110.56,57.42,195.77,0.0
+2026-12-24,PL,PL,country,101.14,-34.75,143.32,0.25
 2025-06-24,PT,PT,country,97.18,7.5,154.52,0.0
 2025-06-25,PT,PT,country,81.06,2.44,154.52,0.0
 2025-06-26,PT,PT,country,93.03,36.2,159.62,0.0
@@ -11514,7 +11513,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,PT,PT,country,145.78,106.93,170.69,0.0
 2026-12-22,PT,PT,country,116.95,57.57,190.66,0.0
 2026-12-23,PT,PT,country,140.97,108.06,175.78,0.0
-2025-06-23,RO,RO,country,97.18,20.0,206.07,0.0
+2026-12-24,PT,PT,country,147.91,98.74,244.25,0.0
 2025-06-24,RO,RO,country,94.08,16.97,191.15,0.0
 2025-06-25,RO,RO,country,105.29,12.98,248.76,0.0
 2025-06-26,RO,RO,country,119.02,65.8,237.36,0.0
@@ -12061,7 +12060,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,RO,RO,country,198.33,152.96,233.09,0.0
 2026-12-22,RO,RO,country,181.58,143.85,220.0,0.0
 2026-12-23,RO,RO,country,226.39,135.1,329.57,0.0
-2025-06-23,SE,SE,country,6.09,-0.8,22.24,2.25
+2026-12-24,RO,RO,country,185.93,100.78,291.78,0.0
 2025-06-24,SE,SE,country,2.96,-1.77,12.2,5.5
 2025-06-25,SE,SE,country,10.04,-2.58,32.57,5.75
 2025-06-26,SE,SE,country,32.11,15.01,60.11,0.0
@@ -12610,7 +12609,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,SE,SE,country,131.78,100.15,159.9,0.0
 2026-12-22,SE,SE,country,136.13,88.16,186.68,0.0
 2026-12-23,SE,SE,country,82.32,29.09,108.78,0.0
-2025-06-23,SI,SI,country,107.71,28.51,191.04,0.0
+2026-12-24,SE,SE,country,70.2,13.44,120.96,0.0
 2025-06-24,SI,SI,country,99.28,15.69,189.98,0.0
 2025-06-25,SI,SI,country,104.51,12.74,230.52,0.0
 2025-06-26,SI,SI,country,118.37,67.05,210.21,0.0
@@ -13159,7 +13158,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,SI,SI,country,198.74,152.96,233.59,0.0
 2026-12-22,SI,SI,country,181.73,144.02,220.0,0.0
 2026-12-23,SI,SI,country,175.45,101.55,198.85,0.0
-2025-06-23,SK,SK,country,81.24,16.13,210.15,0.0
+2026-12-24,SI,SI,country,136.92,93.84,166.99,0.0
 2025-06-24,SK,SK,country,88.92,18.18,186.58,0.0
 2025-06-25,SK,SK,country,104.98,13.66,240.25,0.0
 2025-06-26,SK,SK,country,120.32,70.59,252.35,0.0
@@ -13706,7 +13705,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,SK,SK,country,198.44,152.96,235.66,0.0
 2026-12-22,SK,SK,country,181.49,143.75,220.0,0.0
 2026-12-23,SK,SK,country,157.61,46.5,194.91,0.0
-2025-06-23,DK_1,DK,zone,25.32,-4.99,62.69,9.0
+2026-12-24,SK,SK,country,113.95,62.87,171.13,0.0
 2025-06-24,DK_1,DK,zone,24.27,-2.68,92.67,8.0
 2025-06-25,DK_1,DK,zone,66.23,0.0,247.02,0.0
 2025-06-26,DK_1,DK,zone,91.36,48.99,120.91,0.0
@@ -14255,7 +14254,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,DK_1,DK,zone,197.29,152.96,232.81,0.0
 2026-12-22,DK_1,DK,zone,180.67,143.12,220.0,0.0
 2026-12-23,DK_1,DK,zone,146.08,38.35,193.59,0.0
-2025-06-23,DK_2,DK,zone,24.55,-0.76,62.69,1.0
+2026-12-24,DK_1,DK,zone,84.76,6.85,149.81,0.0
 2025-06-24,DK_2,DK,zone,20.37,-2.54,90.35,5.0
 2025-06-25,DK_2,DK,zone,71.37,0.0,247.03,0.0
 2025-06-26,DK_2,DK,zone,91.36,48.99,158.18,0.0
@@ -14804,7 +14803,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,DK_2,DK,zone,197.7,152.98,233.28,0.0
 2026-12-22,DK_2,DK,zone,181.04,143.29,220.01,0.0
 2026-12-23,DK_2,DK,zone,147.35,37.67,193.95,0.0
-2025-06-23,IT_CALA,IT,zone,138.16,114.55,168.35,0.0
+2026-12-24,DK_2,DK,zone,85.49,6.99,149.16,0.0
 2025-06-24,IT_CALA,IT,zone,133.03,119.77,167.89,0.0
 2025-06-25,IT_CALA,IT,zone,133.42,111.15,209.4,0.0
 2025-06-26,IT_CALA,IT,zone,133.19,113.87,237.36,0.0
@@ -15353,7 +15352,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT_CALA,IT,zone,196.9,152.96,228.89,0.0
 2026-12-22,IT_CALA,IT,zone,186.35,147.45,225.5,0.0
 2026-12-23,IT_CALA,IT,zone,191.1,158.25,237.31,0.0
-2025-06-23,IT_CNOR,IT,zone,136.03,104.09,168.35,0.0
+2026-12-24,IT_CALA,IT,zone,144.8,0.0,237.31,0.0
 2025-06-24,IT_CNOR,IT,zone,133.03,119.77,167.89,0.0
 2025-06-25,IT_CNOR,IT,zone,132.67,111.15,209.4,0.0
 2025-06-26,IT_CNOR,IT,zone,130.7,111.0,237.36,0.0
@@ -15902,7 +15901,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT_CNOR,IT,zone,197.26,152.96,228.89,0.0
 2026-12-22,IT_CNOR,IT,zone,187.97,147.45,225.5,0.0
 2026-12-23,IT_CNOR,IT,zone,191.1,158.25,237.31,0.0
-2025-06-23,IT_CSUD,IT,zone,138.16,114.55,168.35,0.0
+2026-12-24,IT_CNOR,IT,zone,184.35,145.41,237.31,0.0
 2025-06-24,IT_CSUD,IT,zone,133.03,119.77,167.89,0.0
 2025-06-25,IT_CSUD,IT,zone,133.42,111.15,209.4,0.0
 2025-06-26,IT_CSUD,IT,zone,133.19,113.87,237.36,0.0
@@ -16451,7 +16450,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT_CSUD,IT,zone,196.9,152.96,228.89,0.0
 2026-12-22,IT_CSUD,IT,zone,187.97,147.45,225.5,0.0
 2026-12-23,IT_CSUD,IT,zone,191.1,158.25,237.31,0.0
-2025-06-23,IT_NORD,IT,zone,135.56,104.09,168.35,0.0
+2026-12-24,IT_CSUD,IT,zone,184.35,145.41,237.31,0.0
 2025-06-24,IT_NORD,IT,zone,132.6,119.77,161.0,0.0
 2025-06-25,IT_NORD,IT,zone,127.04,111.15,163.99,0.0
 2025-06-26,IT_NORD,IT,zone,122.49,111.0,152.0,0.0
@@ -17000,7 +16999,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT_NORD,IT,zone,197.26,152.96,228.89,0.0
 2026-12-22,IT_NORD,IT,zone,187.97,147.45,225.5,0.0
 2026-12-23,IT_NORD,IT,zone,191.1,158.25,237.31,0.0
-2025-06-23,IT_SARD,IT,zone,138.16,114.55,168.35,0.0
+2026-12-24,IT_NORD,IT,zone,184.35,145.41,237.31,0.0
 2025-06-24,IT_SARD,IT,zone,133.03,119.77,167.89,0.0
 2025-06-25,IT_SARD,IT,zone,133.42,111.15,209.4,0.0
 2025-06-26,IT_SARD,IT,zone,133.19,113.87,237.36,0.0
@@ -17549,7 +17548,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT_SARD,IT,zone,187.9,115.0,227.61,0.0
 2026-12-22,IT_SARD,IT,zone,187.97,147.45,225.5,0.0
 2026-12-23,IT_SARD,IT,zone,190.62,158.25,237.31,0.0
-2025-06-23,IT_SICI,IT,zone,138.72,114.55,168.87,0.0
+2026-12-24,IT_SARD,IT,zone,183.86,145.41,237.31,0.0
 2025-06-24,IT_SICI,IT,zone,133.03,119.77,167.89,0.0
 2025-06-25,IT_SICI,IT,zone,133.42,111.15,209.4,0.0
 2025-06-26,IT_SICI,IT,zone,133.19,113.87,237.36,0.0
@@ -18098,7 +18097,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT_SICI,IT,zone,205.69,152.96,367.94,0.0
 2026-12-22,IT_SICI,IT,zone,188.07,147.45,286.35,0.0
 2026-12-23,IT_SICI,IT,zone,201.08,158.25,355.0,0.0
-2025-06-23,IT_SUD,IT,zone,138.16,114.55,168.35,0.0
+2026-12-24,IT_SICI,IT,zone,144.8,0.0,237.31,0.0
 2025-06-24,IT_SUD,IT,zone,133.03,119.77,167.89,0.0
 2025-06-25,IT_SUD,IT,zone,133.42,111.15,209.4,0.0
 2025-06-26,IT_SUD,IT,zone,133.19,113.87,237.36,0.0
@@ -18647,7 +18646,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,IT_SUD,IT,zone,196.9,152.96,228.89,0.0
 2026-12-22,IT_SUD,IT,zone,186.35,147.45,225.5,0.0
 2026-12-23,IT_SUD,IT,zone,191.1,158.25,237.31,0.0
-2025-06-23,SE_1,SE,zone,2.23,0.08,5.15,0.0
+2026-12-24,IT_SUD,IT,zone,144.8,0.0,237.31,0.0
 2025-06-24,SE_1,SE,zone,1.94,-1.42,6.03,4.0
 2025-06-25,SE_1,SE,zone,0.55,-7.03,4.68,11.0
 2025-06-26,SE_1,SE,zone,12.51,2.01,39.74,0.0
@@ -19196,7 +19195,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,SE_1,SE,zone,89.27,67.13,111.61,0.0
 2026-12-22,SE_1,SE,zone,102.74,47.1,163.91,0.0
 2026-12-23,SE_1,SE,zone,38.74,19.67,55.16,0.0
-2025-06-23,SE_2,SE,zone,1.59,-2.15,4.96,7.0
+2026-12-24,SE_1,SE,zone,56.98,17.87,100.1,0.0
 2025-06-24,SE_2,SE,zone,2.18,-1.84,6.36,7.0
 2025-06-25,SE_2,SE,zone,1.51,-3.25,5.5,11.0
 2025-06-26,SE_2,SE,zone,16.72,2.36,49.33,0.0
@@ -19745,7 +19744,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,SE_2,SE,zone,93.86,73.65,114.99,0.0
 2026-12-22,SE_2,SE,zone,112.97,52.62,166.03,0.0
 2026-12-23,SE_2,SE,zone,41.77,18.88,62.06,0.0
-2025-06-23,SE_3,SE,zone,7.63,-0.45,27.99,1.0
+2026-12-24,SE_2,SE,zone,63.63,17.77,115.9,0.0
 2025-06-24,SE_3,SE,zone,3.51,-1.84,15.38,5.0
 2025-06-25,SE_3,SE,zone,13.48,-0.02,40.1,1.0
 2025-06-26,SE_3,SE,zone,39.58,25.39,53.73,0.0
@@ -20294,7 +20293,7 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,SE_3,SE,zone,151.11,115.71,185.7,0.0
 2026-12-22,SE_3,SE,zone,150.36,109.62,199.25,0.0
 2026-12-23,SE_3,SE,zone,101.17,39.68,126.53,0.0
-2025-06-23,SE_4,SE,zone,12.91,-0.68,50.85,1.0
+2026-12-24,SE_3,SE,zone,75.29,10.4,120.99,0.0
 2025-06-24,SE_4,SE,zone,4.23,-1.99,21.05,6.0
 2025-06-25,SE_4,SE,zone,24.63,0.0,79.99,0.0
 2025-06-26,SE_4,SE,zone,59.63,30.29,97.65,0.0
@@ -20843,3 +20842,4 @@ date,area,country,level,avg_eur_mwh,min_eur_mwh,max_eur_mwh,negative_hours
 2026-12-21,SE_4,SE,zone,192.86,144.11,227.31,0.0
 2026-12-22,SE_4,SE,zone,178.46,143.28,217.53,0.0
 2026-12-23,SE_4,SE,zone,147.61,38.14,191.37,0.0
+2026-12-24,SE_4,SE,zone,84.89,7.71,146.84,0.0
