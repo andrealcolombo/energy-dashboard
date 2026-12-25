@@ -1,12 +1,12 @@
 {
-  "last_run_utc": "2026-12-24T22:24:41Z",
+  "last_run_utc": "2026-12-25T19:38:41Z",
   "rows": {
-    "prices_daily": 74278,
+    "prices_daily": 74312,
     "generation_monthly": 20239,
     "load_monthly": 1849
   },
   "latest": {
-    "prices_daily": "2026-12-25",
+    "prices_daily": "2026-12-26",
     "generation_monthly": "2026-12",
     "load_monthly": "2026-12"
   },
