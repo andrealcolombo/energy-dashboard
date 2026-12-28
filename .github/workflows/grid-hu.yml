@@ -1,41 +1,31 @@
-name: Hungary grid map inputs and JAO history
+name: Hungary grid map inputs
 
-# Runs only on the branch jao-hungary-grid. Results are workflow artifacts (14 days): nothing is committed.
+# Runs only on the branch jao-hungary-grid; writes data/hungary_grid/ on that same branch, never on main.
 on:
   push:
     branches: [jao-hungary-grid]
     paths: [src/fetch_grid_hu.py, .github/workflows/grid-hu.yml]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {part: grid, year: ""}
-          - {part: recent, year: ""}
-          - {part: history, year: "2023"}
-          - {part: history, year: "2024"}
-          - {part: history, year: "2025"}
-          - {part: history, year: "2026"}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt requests
+      - run: PART=grid python -u src/fetch_grid_hu.py
       - env:
-          ENTSOE_API_KEY: ${{ matrix.part == 'recent' && secrets.ENTSOE_API_KEY || '' }}
-          PART: ${{ matrix.part }}
-          YEAR: ${{ matrix.year }}
-        run: python -u src/fetch_grid_hu.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.part }}${{ matrix.year }}
-          path: out/
-          retention-days: 14
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+        run: PART=recent python -u src/fetch_grid_hu.py
+      - name: Commit to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/hungary_grid && cp -r out/* data/hungary_grid/
+          git add data/hungary_grid && git commit -m "Hungary grid map: inputs (OSM, GeoNames, ENTSO-E)"
+          git push origin HEAD:jao-hungary-grid
