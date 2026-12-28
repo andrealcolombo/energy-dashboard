@@ -39,8 +39,8 @@ and the CSV files in `data/dashboard/`.
 - `data/hungary/` — separate data set for an analysis of Hungary (not used by the app or the site): `src/fetch_hungary.py`,
   `src/hu_balancing_raw.py` (balancing data from ENTSO-E's raw XML, currency kept), workflow `hungary.yml` (manual).
   Notes on sources and gaps in `data/hungary/README.md`.
-- `src/fetch_hungary_hourly.py`, workflow `hungary-hourly.yml` (every hour): continues `hu_hourly.csv` on the branch
-  `hungary-hourly-data` (one file per month, generation units too). Notes in `data/hungary_hourly_README.md`.
+- `src/fetch_hungary_hourly.py`, workflow `hungary-hourly.yml` (about every 30 minutes): continues `hu_hourly.csv` on the branch
+  `hungary-hourly-data` (hourly by month; 15-minute, units and weather by day). Notes in `data/hungary_hourly_README.md`.
 - `site/` — public website built from `app/` (`build_site.py`, `runtime.js`, `extra.js`);
   `.github/workflows/pages.yml` deploys it to GitHub Pages after each data update.
 - `app/index.html` — the dashboard page (Claude "Data" dashboard type: d3 + `dash` runtime). One country selector (`EDS.c`) drives every tab;

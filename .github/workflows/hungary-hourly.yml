@@ -1,21 +1,27 @@
 name: Hungary hourly data
 
-# Every hour: ENTSO-E load, generation (by type and by unit), day-ahead price and border flows of Hungary.
-# The code runs from main; the data go to the branch hungary-hourly-data, so main and the website are not touched.
+# About every 30 minutes: ENTSO-E load, generation (by type and by unit), day-ahead price and border flows of Hungary;
+# wind and solar radiation from Open-Meteo. Code from main; data to the branch hungary-hourly-data.
+#
+# GitHub starts scheduled runs of this repository hours late or not at all. So each run can start the next one: the job
+# "next" waits in the environment "hungary-wait", with no machine in use, then dispatches. This needs one setting:
+# Settings > Environments > hungary-wait > Wait timer: 25 minutes. Without it the chain does nothing and only the
+# schedule is left. TO STOP: Actions > Hungary hourly data > Disable workflow.
 on:
   schedule:
-    - cron: "49 * * * *"    # GitHub may start late or skip a run: the next one fills the gap
+    - cron: "19,49 * * * *"
   workflow_dispatch:
     inputs:
       hours_back:
         description: "Hours to download again"
         default: "48"
   push:
-    branches: [main, hungary-hourly]
+    branches: [main]
     paths: [src/fetch_hungary_hourly.py, .github/workflows/hungary-hourly.yml]
 
 permissions:
   contents: write
+  actions: write   # start the next run
 
 concurrency:
   group: hungary-hourly
@@ -25,6 +31,8 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    outputs:
+      ended: ${{ steps.end.outputs.ended }}
     env:
       BRANCH: hungary-hourly-data
     steps:
@@ -61,6 +69,23 @@ jobs:
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git commit -q -m "Hungary hourly data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push origin "HEAD:$BRANCH"
+      - id: end
+        run: echo "ended=$(date +%s)" >> "$GITHUB_OUTPUT"
       - name: Report a failed download
         if: steps.get.outcome == 'failure'
         run: exit 1
+
+  next:
+    needs: fetch
+    if: always() && github.ref == 'refs/heads/main' && !cancelled()
+    runs-on: ubuntu-latest
+    environment: hungary-wait
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ENDED: ${{ needs.fetch.outputs.ended }}
+        run: |
+          waited=$(( $(date +%s) - ${ENDED:-$(date +%s)} ))
+          if [ "$waited" -lt 600 ]; then echo "No wait timer (only $waited s): not starting the next run"; exit 0; fi
+          gh workflow run hungary-hourly.yml --ref main -R "$GITHUB_REPOSITORY"

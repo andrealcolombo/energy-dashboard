@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-28 | Andrea | Claude | Hungary data every 15 minutes, with wind and solar radiation; runs no longer depend on GitHub's schedule only |
 | 2026-12-28 | Andrea | Claude | Hungary: hourly ENTSO-E download, every hour, on the branch hungary-hourly-data |
 | 2026-12-12 | Andrea | Claude | Hungary data: missing aFRR/mFRR daily contracts of Sep–Dec 2025 restored |
 | 2026-12-11 | Andrea | Claude | Hungary data set for a separate analysis (data/hungary/), not shown in the dashboard |
@@ -74,6 +75,9 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 ### 2026-12-28
 
+- **Hungary: quarter-hours, weather, restart** (quarter-hours and wind asked by Andrea; restart found by Claude: no scheduled run had
+  started in eight hours). New daily files `quarter/`, `quarter_units/`, `weather/` (Open-Meteo) on `hungary-hourly-data`. Each run can
+  start the next one after a wait timer, to be set once in the environment `hungary-wait`.
 - **Hungary, hourly data** (asked by Andrea, for a map of flows on the Hungarian grid, private for now). Every hour the workflow
   `hungary-hourly.yml` downloads load, generation by type and by unit, day-ahead price and border flows from ENTSO-E
   (`src/fetch_hungary_hourly.py`). The files continue `data/hungary/hu_hourly.csv`, one per month, on the separate branch
