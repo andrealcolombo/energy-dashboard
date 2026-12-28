@@ -1,0 +1,66 @@
+name: Hungary hourly data
+
+# Every hour: ENTSO-E load, generation (by type and by unit), day-ahead price and border flows of Hungary.
+# The code runs from main; the data go to the branch hungary-hourly-data, so main and the website are not touched.
+on:
+  schedule:
+    - cron: "49 * * * *"    # GitHub may start late or skip a run: the next one fills the gap
+  workflow_dispatch:
+    inputs:
+      hours_back:
+        description: "Hours to download again"
+        default: "48"
+  push:
+    branches: [main, hungary-hourly]
+    paths: [src/fetch_hungary_hourly.py, .github/workflows/hungary-hourly.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hungary-hourly
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      BRANCH: hungary-hourly-data
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open the data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin "$BRANCH"; then
+            git worktree add -B "$BRANCH" ../hourly FETCH_HEAD
+          else
+            git worktree add --orphan -b "$BRANCH" ../hourly
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download
+        id: get
+        continue-on-error: true
+        env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          # once a day (03 UTC) go back ten days, to catch late corrections
+          HOURS_BACK: ${{ inputs.hours_back }}
+        run: |
+          if [ -z "$HOURS_BACK" ] && [ "$(date -u +%H)" = "03" ]; then HOURS_BACK=240; fi
+          OUT="$GITHUB_WORKSPACE/../hourly" HOURS_BACK="${HOURS_BACK:-48}" python -u src/fetch_hungary_hourly.py
+      - name: Save
+        working-directory: ../hourly
+        run: |
+          cp "$GITHUB_WORKSPACE/data/hungary_hourly_README.md" README.md
+          git add -A
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -q -m "Hungary hourly data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin "HEAD:$BRANCH"
+      - name: Report a failed download
+        if: steps.get.outcome == 'failure'
+        run: exit 1
