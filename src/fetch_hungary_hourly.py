@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -80,13 +81,22 @@ def units(df: pd.DataFrame) -> pd.DataFrame:
 def weather(start) -> pd.DataFrame:
     pts = [(round(45.8 + 0.4 * i, 1), float(16 + j)) for i in range(8) for j in range(8)]
     names = {"wind_speed_80m": "w80", "wind_direction_80m": "d80", "shortwave_radiation": "rad"}
-    r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=120, params={
-        "latitude": ",".join(str(a) for a, _ in pts), "longitude": ",".join(str(b) for _, b in pts),
-        "hourly": ",".join(names), "start_date": f"{start:%Y-%m-%d}", "timezone": "GMT",
-        "end_date": f"{pd.Timestamp.now(tz='UTC'):%Y-%m-%d}"})
-    r.raise_for_status()
+    answer = []
+    for i in range(0, len(pts), 16):  # small groups: the free service limits requests per address, shared with other GitHub users
+        part = pts[i:i + 16]
+        for attempt in range(6):
+            r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=120, params={
+                "latitude": ",".join(str(a) for a, _ in part), "longitude": ",".join(str(b) for _, b in part),
+                "hourly": ",".join(names), "start_date": f"{start:%Y-%m-%d}", "timezone": "GMT",
+                "end_date": f"{pd.Timestamp.now(tz='UTC'):%Y-%m-%d}"})
+            if r.status_code != 429:
+                break
+            print("weather 429", r.text[:120], flush=True)
+            time.sleep(65)
+        r.raise_for_status()
+        answer += r.json()
     cols = {}
-    for (a, b), d in zip(pts, r.json()):
+    for (a, b), d in zip(pts, answer):
         for k, short in names.items():
             cols[f"{short}_{a}_{b:.0f}"] = pd.Series(d["hourly"][k], index=pd.to_datetime(d["hourly"]["time"], utc=True))
     return pd.DataFrame(cols)
@@ -153,7 +163,7 @@ def main() -> None:
     if q:
         store(pd.DataFrame(q).dropna(how="all"), "quarter/", "%Y-%m-%d", "15min")
     try:
-        store(weather(start), "weather/", "%Y-%m-%d")
+        store(weather(start if list(OUT.glob("weather/*.csv")) else now.normalize() - pd.Timedelta(days=14)), "weather/", "%Y-%m-%d")
     except Exception as exc:  # noqa: BLE001
         failed["weather"] = f"{type(exc).__name__}: {str(exc)[:120]}"
         print("weather", failed["weather"], flush=True)
