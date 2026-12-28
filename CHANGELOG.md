@@ -8,6 +8,7 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 
 | Date | Requested by | Made by | Change |
 |---|---|---|---|
+| 2026-12-28 | Andrea | Claude | Hungary: hourly ENTSO-E download, every hour, on the branch hungary-hourly-data |
 | 2026-12-12 | Andrea | Claude | Hungary data: missing aFRR/mFRR daily contracts of Sep–Dec 2025 restored |
 | 2026-12-11 | Andrea | Claude | Hungary data set for a separate analysis (data/hungary/), not shown in the dashboard |
 | 2026-12-03 | Andrea | Claude | Prices: daily and monthly charts merged (Day/Month buttons); hourly profile moved to "More detail" |
@@ -70,6 +71,13 @@ Git history has the line-by-line detail. Routine data updates are not listed.
 "Requested by: Claude" means a fix Claude found and made while working on another request.
 
 ## Details
+
+### 2026-12-28
+
+- **Hungary, hourly data** (asked by Andrea, for a map of flows on the Hungarian grid, private for now). Every hour the workflow
+  `hungary-hourly.yml` downloads load, generation by type and by unit, day-ahead price and border flows from ENTSO-E
+  (`src/fetch_hungary_hourly.py`). The files continue `data/hungary/hu_hourly.csv`, one per month, on the separate branch
+  `hungary-hourly-data`: 24 commits a day on `main` would bury the other changes. Not used by the dashboard or the public site.
 
 ### 2026-12-12
 
