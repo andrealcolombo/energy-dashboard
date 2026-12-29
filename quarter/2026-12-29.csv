@@ -1,0 +1,6 @@
+utc,load_mw,cons_fossil_oil_mw,gen_biomass_mw,gen_fossil_brown_coal_lignite_mw,gen_fossil_gas_mw,gen_fossil_hard_coal_mw,gen_fossil_oil_mw,gen_geothermal_mw,gen_hydro_run_of_river_and_pondage_mw,gen_hydro_water_reservoir_mw,gen_nuclear_mw,gen_other_mw,gen_other_renewable_mw,gen_solar_mw,gen_waste_mw,gen_wind_onshore_mw,price_da_eur_mwh,flow_HU_AT_mw,flow_AT_HU_mw,flow_HU_SK_mw,flow_SK_HU_mw,flow_HU_RO_mw,flow_RO_HU_mw,flow_HU_HR_mw,flow_HR_HU_mw,flow_HU_RS_mw,flow_RS_HU_mw,flow_HU_UA_mw,flow_UA_HU_mw,flow_HU_SI_mw,flow_SI_HU_mw
+2026-12-29T00:00:00Z,4557.796,0.049,79.816,86.864,267.342,0.0,,0.457,12.1,9.041,1957.656,47.97,13.924,35.594,12.542,118.437,27.95,0.0,1474.2,0.0,2974.406,629.905,0.0,1306.32,0.0,,,,,204.544,0.0
+2026-12-29T00:15:00Z,4568.325,0.065,80.171,86.228,262.138,0.0,,0.457,12.084,9.08,1957.742,47.97,14.523,34.54,13.471,111.81,27.92,0.0,1407.342,0.0,3001.211,614.792,0.0,1269.28,0.0,,,,,220.365,0.0
+2026-12-29T00:30:00Z,4619.359,0.036,80.003,85.865,260.371,0.0,,0.457,12.108,9.087,1957.908,47.969,14.978,35.14,12.494,101.47,31.62,0.0,1388.171,0.0,2984.327,605.888,0.0,1222.48,0.0,,,,,218.652,0.0
+2026-12-29T00:45:00Z,,,,,,,,,,,,,,,,,33.51,,,,,,,1184.52,0.0,,,,,,
+2026-12-29T01:00:00Z,,,,,,,,,,,,,,,,,33.39,,,,,,,,,,,,,,
