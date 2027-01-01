@@ -1,0 +1,457 @@
+country,period,from,to,group,renewable,gwh,share_pct
+EU27,last_7,2026-12-21,2026-12-27,Battery storage,False,155.5,0.33
+EU27,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,1699.8,3.58
+EU27,last_7,2026-12-21,2026-12-27,Coal & lignite,False,4725.7,9.94
+EU27,last_7,2026-12-21,2026-12-27,Gas,False,7155.7,15.06
+EU27,last_7,2026-12-21,2026-12-27,Hydro,True,5332.9,11.22
+EU27,last_7,2026-12-21,2026-12-27,Nuclear,False,12809.0,26.96
+EU27,last_7,2026-12-21,2026-12-27,Oil,False,168.8,0.36
+EU27,last_7,2026-12-21,2026-12-27,Other,False,1172.4,2.47
+EU27,last_7,2026-12-21,2026-12-27,Pumped storage,False,715.3,1.51
+EU27,last_7,2026-12-21,2026-12-27,Solar,True,2015.9,4.24
+EU27,last_7,2026-12-21,2026-12-27,Wind,True,11567.6,24.34
+AT,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,48.4,4.63
+AT,last_7,2026-12-21,2026-12-27,Coal & lignite,False,0.0,0.0
+AT,last_7,2026-12-21,2026-12-27,Gas,False,214.7,20.56
+AT,last_7,2026-12-21,2026-12-27,Hydro,True,543.8,52.06
+AT,last_7,2026-12-21,2026-12-27,Oil,False,0.0,0.0
+AT,last_7,2026-12-21,2026-12-27,Other,False,19.9,1.9
+AT,last_7,2026-12-21,2026-12-27,Pumped storage,False,41.7,3.99
+AT,last_7,2026-12-21,2026-12-27,Solar,True,17.4,1.66
+AT,last_7,2026-12-21,2026-12-27,Wind,True,158.8,15.2
+BE,last_7,2026-12-21,2026-12-27,Battery storage,False,15.1,1.17
+BE,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,29.4,2.29
+BE,last_7,2026-12-21,2026-12-27,Gas,False,315.8,24.56
+BE,last_7,2026-12-21,2026-12-27,Hydro,True,5.9,0.46
+BE,last_7,2026-12-21,2026-12-27,Nuclear,False,338.3,26.31
+BE,last_7,2026-12-21,2026-12-27,Oil,False,7.4,0.58
+BE,last_7,2026-12-21,2026-12-27,Other,False,89.4,6.96
+BE,last_7,2026-12-21,2026-12-27,Pumped storage,False,12.6,0.98
+BE,last_7,2026-12-21,2026-12-27,Solar,True,38.8,3.02
+BE,last_7,2026-12-21,2026-12-27,Wind,True,433.0,33.68
+BG,last_7,2026-12-21,2026-12-27,Battery storage,False,36.4,4.75
+BG,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,1.5,0.2
+BG,last_7,2026-12-21,2026-12-27,Coal & lignite,False,240.8,31.45
+BG,last_7,2026-12-21,2026-12-27,Gas,False,47.9,6.25
+BG,last_7,2026-12-21,2026-12-27,Hydro,True,50.3,6.56
+BG,last_7,2026-12-21,2026-12-27,Nuclear,False,299.5,39.12
+BG,last_7,2026-12-21,2026-12-27,Other,False,0.6,0.08
+BG,last_7,2026-12-21,2026-12-27,Pumped storage,False,5.9,0.77
+BG,last_7,2026-12-21,2026-12-27,Solar,True,53.1,6.93
+BG,last_7,2026-12-21,2026-12-27,Wind,True,29.7,3.88
+CY,last_7,2026-12-21,2026-12-27,Gas,False,0.0,0.0
+CY,last_7,2026-12-21,2026-12-27,Oil,False,68.2,80.07
+CY,last_7,2026-12-21,2026-12-27,Solar,True,12.0,14.12
+CY,last_7,2026-12-21,2026-12-27,Wind,True,4.9,5.81
+CZ,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,91.1,6.86
+CZ,last_7,2026-12-21,2026-12-27,Coal & lignite,False,457.6,34.44
+CZ,last_7,2026-12-21,2026-12-27,Gas,False,75.1,5.66
+CZ,last_7,2026-12-21,2026-12-27,Hydro,True,28.2,2.12
+CZ,last_7,2026-12-21,2026-12-27,Nuclear,False,610.5,45.95
+CZ,last_7,2026-12-21,2026-12-27,Oil,False,0.7,0.05
+CZ,last_7,2026-12-21,2026-12-27,Other,False,16.8,1.27
+CZ,last_7,2026-12-21,2026-12-27,Pumped storage,False,19.5,1.47
+CZ,last_7,2026-12-21,2026-12-27,Solar,True,15.9,1.2
+CZ,last_7,2026-12-21,2026-12-27,Wind,True,13.2,1.0
+DE,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,712.2,8.9
+DE,last_7,2026-12-21,2026-12-27,Coal & lignite,False,1627.4,20.34
+DE,last_7,2026-12-21,2026-12-27,Gas,False,1324.9,16.56
+DE,last_7,2026-12-21,2026-12-27,Hydro,True,222.2,2.78
+DE,last_7,2026-12-21,2026-12-27,Oil,False,17.5,0.22
+DE,last_7,2026-12-21,2026-12-27,Other,False,180.8,2.26
+DE,last_7,2026-12-21,2026-12-27,Pumped storage,False,130.4,1.63
+DE,last_7,2026-12-21,2026-12-27,Solar,True,168.8,2.11
+DE,last_7,2026-12-21,2026-12-27,Wind,True,3616.9,45.2
+EE,last_7,2026-12-21,2026-12-27,Battery storage,False,2.8,2.79
+EE,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,11.9,11.71
+EE,last_7,2026-12-21,2026-12-27,Coal & lignite,False,44.7,43.85
+EE,last_7,2026-12-21,2026-12-27,Gas,False,11.7,11.45
+EE,last_7,2026-12-21,2026-12-27,Hydro,True,0.1,0.12
+EE,last_7,2026-12-21,2026-12-27,Other,False,2.8,2.79
+EE,last_7,2026-12-21,2026-12-27,Solar,True,3.6,3.5
+EE,last_7,2026-12-21,2026-12-27,Wind,True,24.2,23.8
+ES,last_7,2026-12-21,2026-12-27,Battery storage,False,1.6,0.03
+ES,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,84.1,1.71
+ES,last_7,2026-12-21,2026-12-27,Coal & lignite,False,0.0,0.0
+ES,last_7,2026-12-21,2026-12-27,Gas,False,834.2,16.99
+ES,last_7,2026-12-21,2026-12-27,Hydro,True,432.7,8.81
+ES,last_7,2026-12-21,2026-12-27,Nuclear,False,988.3,20.13
+ES,last_7,2026-12-21,2026-12-27,Oil,False,2.7,0.06
+ES,last_7,2026-12-21,2026-12-27,Other,False,43.0,0.88
+ES,last_7,2026-12-21,2026-12-27,Pumped storage,False,149.2,3.04
+ES,last_7,2026-12-21,2026-12-27,Solar,True,785.6,16.0
+ES,last_7,2026-12-21,2026-12-27,Wind,True,1588.5,32.35
+FI,last_7,2026-12-21,2026-12-27,Battery storage,False,18.5,1.14
+FI,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,189.7,11.62
+FI,last_7,2026-12-21,2026-12-27,Coal & lignite,False,29.8,1.82
+FI,last_7,2026-12-21,2026-12-27,Gas,False,3.6,0.22
+FI,last_7,2026-12-21,2026-12-27,Hydro,True,303.5,18.6
+FI,last_7,2026-12-21,2026-12-27,Nuclear,False,675.6,41.4
+FI,last_7,2026-12-21,2026-12-27,Oil,False,0.1,0.01
+FI,last_7,2026-12-21,2026-12-27,Other,False,38.2,2.34
+FI,last_7,2026-12-21,2026-12-27,Solar,True,0.5,0.03
+FI,last_7,2026-12-21,2026-12-27,Wind,True,372.1,22.81
+FR,last_7,2026-12-21,2026-12-27,Battery storage,False,6.8,0.06
+FR,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,46.3,0.42
+FR,last_7,2026-12-21,2026-12-27,Coal & lignite,False,0.1,0.0
+FR,last_7,2026-12-21,2026-12-27,Gas,False,380.5,3.45
+FR,last_7,2026-12-21,2026-12-27,Hydro,True,914.0,8.29
+FR,last_7,2026-12-21,2026-12-27,Nuclear,False,7832.0,71.01
+FR,last_7,2026-12-21,2026-12-27,Oil,False,7.2,0.06
+FR,last_7,2026-12-21,2026-12-27,Other,False,66.5,0.6
+FR,last_7,2026-12-21,2026-12-27,Pumped storage,False,113.3,1.03
+FR,last_7,2026-12-21,2026-12-27,Solar,True,252.3,2.29
+FR,last_7,2026-12-21,2026-12-27,Wind,True,1410.0,12.78
+GR,last_7,2026-12-21,2026-12-27,Battery storage,False,11.7,1.44
+GR,last_7,2026-12-21,2026-12-27,Coal & lignite,False,28.0,3.45
+GR,last_7,2026-12-21,2026-12-27,Gas,False,284.9,35.18
+GR,last_7,2026-12-21,2026-12-27,Hydro,True,36.8,4.55
+GR,last_7,2026-12-21,2026-12-27,Oil,False,0.0,0.0
+GR,last_7,2026-12-21,2026-12-27,Pumped storage,False,5.5,0.68
+GR,last_7,2026-12-21,2026-12-27,Solar,True,125.9,15.55
+GR,last_7,2026-12-21,2026-12-27,Wind,True,317.0,39.15
+HR,last_7,2026-12-21,2026-12-27,Battery storage,False,1.2,0.31
+HR,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,16.7,4.34
+HR,last_7,2026-12-21,2026-12-27,Coal & lignite,False,29.3,7.59
+HR,last_7,2026-12-21,2026-12-27,Gas,False,69.4,17.99
+HR,last_7,2026-12-21,2026-12-27,Hydro,True,154.3,40.0
+HR,last_7,2026-12-21,2026-12-27,Oil,False,0.0,0.0
+HR,last_7,2026-12-21,2026-12-27,Other,False,1.3,0.34
+HR,last_7,2026-12-21,2026-12-27,Pumped storage,False,32.0,8.31
+HR,last_7,2026-12-21,2026-12-27,Solar,True,8.7,2.27
+HR,last_7,2026-12-21,2026-12-27,Wind,True,72.7,18.85
+HU,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,26.9,4.94
+HU,last_7,2026-12-21,2026-12-27,Coal & lignite,False,16.1,2.96
+HU,last_7,2026-12-21,2026-12-27,Gas,False,151.3,27.83
+HU,last_7,2026-12-21,2026-12-27,Hydro,True,4.3,0.79
+HU,last_7,2026-12-21,2026-12-27,Nuclear,False,289.6,53.26
+HU,last_7,2026-12-21,2026-12-27,Oil,False,0.0,0.0
+HU,last_7,2026-12-21,2026-12-27,Other,False,10.3,1.9
+HU,last_7,2026-12-21,2026-12-27,Solar,True,36.6,6.73
+HU,last_7,2026-12-21,2026-12-27,Wind,True,8.6,1.58
+IE,last_7,2026-12-21,2026-12-27,Coal & lignite,False,8.0,1.42
+IE,last_7,2026-12-21,2026-12-27,Gas,False,133.1,23.56
+IE,last_7,2026-12-21,2026-12-27,Hydro,True,13.8,2.44
+IE,last_7,2026-12-21,2026-12-27,Oil,False,20.1,3.55
+IE,last_7,2026-12-21,2026-12-27,Other,False,0.0,0.0
+IE,last_7,2026-12-21,2026-12-27,Pumped storage,False,5.3,0.94
+IE,last_7,2026-12-21,2026-12-27,Solar,True,0.0,0.0
+IE,last_7,2026-12-21,2026-12-27,Wind,True,384.6,68.09
+IT,last_7,2026-12-21,2026-12-27,Battery storage,False,33.0,0.84
+IT,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,213.0,5.44
+IT,last_7,2026-12-21,2026-12-27,Gas,False,1793.8,45.84
+IT,last_7,2026-12-21,2026-12-27,Hydro,True,462.2,11.81
+IT,last_7,2026-12-21,2026-12-27,Other,False,326.7,8.35
+IT,last_7,2026-12-21,2026-12-27,Pumped storage,False,38.1,0.97
+IT,last_7,2026-12-21,2026-12-27,Solar,True,307.8,7.87
+IT,last_7,2026-12-21,2026-12-27,Wind,True,738.6,18.87
+LT,last_7,2026-12-21,2026-12-27,Battery storage,False,8.4,5.73
+LT,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,3.2,2.16
+LT,last_7,2026-12-21,2026-12-27,Gas,False,8.4,5.71
+LT,last_7,2026-12-21,2026-12-27,Hydro,True,7.5,5.09
+LT,last_7,2026-12-21,2026-12-27,Other,False,22.1,15.1
+LT,last_7,2026-12-21,2026-12-27,Pumped storage,False,6.9,4.69
+LT,last_7,2026-12-21,2026-12-27,Solar,True,1.0,0.71
+LT,last_7,2026-12-21,2026-12-27,Wind,True,89.1,60.81
+LU,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,4.4,19.28
+LU,last_7,2026-12-21,2026-12-27,Gas,False,1.1,4.75
+LU,last_7,2026-12-21,2026-12-27,Hydro,True,1.7,7.53
+LU,last_7,2026-12-21,2026-12-27,Other,False,1.8,7.92
+LU,last_7,2026-12-21,2026-12-27,Solar,True,1.0,4.46
+LU,last_7,2026-12-21,2026-12-27,Wind,True,12.9,56.05
+LV,last_7,2026-12-21,2026-12-27,Battery storage,False,0.8,0.54
+LV,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,2.6,1.8
+LV,last_7,2026-12-21,2026-12-27,Gas,False,30.4,20.94
+LV,last_7,2026-12-21,2026-12-27,Hydro,True,85.3,58.71
+LV,last_7,2026-12-21,2026-12-27,Other,False,4.0,2.74
+LV,last_7,2026-12-21,2026-12-27,Solar,True,3.0,2.09
+LV,last_7,2026-12-21,2026-12-27,Wind,True,19.1,13.18
+NL,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,43.9,2.76
+NL,last_7,2026-12-21,2026-12-27,Coal & lignite,False,277.0,17.42
+NL,last_7,2026-12-21,2026-12-27,Gas,False,528.8,33.25
+NL,last_7,2026-12-21,2026-12-27,Hydro,True,0.0,0.0
+NL,last_7,2026-12-21,2026-12-27,Nuclear,False,78.7,4.95
+NL,last_7,2026-12-21,2026-12-27,Other,False,68.4,4.3
+NL,last_7,2026-12-21,2026-12-27,Solar,True,0.8,0.05
+NL,last_7,2026-12-21,2026-12-27,Wind,True,593.0,37.28
+PL,last_7,2026-12-21,2026-12-27,Battery storage,False,5.2,0.17
+PL,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,82.9,2.77
+PL,last_7,2026-12-21,2026-12-27,Coal & lignite,False,1808.1,60.36
+PL,last_7,2026-12-21,2026-12-27,Gas,False,500.1,16.7
+PL,last_7,2026-12-21,2026-12-27,Hydro,True,32.5,1.08
+PL,last_7,2026-12-21,2026-12-27,Oil,False,30.0,1.0
+PL,last_7,2026-12-21,2026-12-27,Other,False,51.5,1.72
+PL,last_7,2026-12-21,2026-12-27,Pumped storage,False,21.7,0.73
+PL,last_7,2026-12-21,2026-12-27,Solar,True,52.1,1.74
+PL,last_7,2026-12-21,2026-12-27,Wind,True,411.3,13.73
+PT,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,54.9,6.06
+PT,last_7,2026-12-21,2026-12-27,Coal & lignite,False,0.0,0.0
+PT,last_7,2026-12-21,2026-12-27,Gas,False,96.5,10.65
+PT,last_7,2026-12-21,2026-12-27,Hydro,True,175.9,19.41
+PT,last_7,2026-12-21,2026-12-27,Other,False,2.7,0.29
+PT,last_7,2026-12-21,2026-12-27,Pumped storage,False,119.8,13.21
+PT,last_7,2026-12-21,2026-12-27,Solar,True,93.2,10.28
+PT,last_7,2026-12-21,2026-12-27,Wind,True,363.5,40.1
+RO,last_7,2026-12-21,2026-12-27,Battery storage,False,14.2,1.47
+RO,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,9.2,0.95
+RO,last_7,2026-12-21,2026-12-27,Coal & lignite,False,81.5,8.4
+RO,last_7,2026-12-21,2026-12-27,Gas,False,275.8,28.42
+RO,last_7,2026-12-21,2026-12-27,Hydro,True,183.6,18.92
+RO,last_7,2026-12-21,2026-12-27,Nuclear,False,200.6,20.67
+RO,last_7,2026-12-21,2026-12-27,Solar,True,24.4,2.52
+RO,last_7,2026-12-21,2026-12-27,Wind,True,180.9,18.65
+SE,last_7,2026-12-21,2026-12-27,Gas,False,0.2,0.01
+SE,last_7,2026-12-21,2026-12-27,Hydro,True,1469.9,43.72
+SE,last_7,2026-12-21,2026-12-27,Nuclear,False,961.2,28.59
+SE,last_7,2026-12-21,2026-12-27,Other,False,205.1,6.1
+SE,last_7,2026-12-21,2026-12-27,Solar,True,1.3,0.04
+SE,last_7,2026-12-21,2026-12-27,Wind,True,724.5,21.55
+SI,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,3.2,0.94
+SI,last_7,2026-12-21,2026-12-27,Coal & lignite,False,75.9,22.63
+SI,last_7,2026-12-21,2026-12-27,Gas,False,26.7,7.97
+SI,last_7,2026-12-21,2026-12-27,Hydro,True,100.4,29.96
+SI,last_7,2026-12-21,2026-12-27,Nuclear,False,115.0,34.32
+SI,last_7,2026-12-21,2026-12-27,Oil,False,0.0,0.0
+SI,last_7,2026-12-21,2026-12-27,Other,False,0.1,0.02
+SI,last_7,2026-12-21,2026-12-27,Pumped storage,False,4.0,1.19
+SI,last_7,2026-12-21,2026-12-27,Solar,True,9.9,2.95
+SI,last_7,2026-12-21,2026-12-27,Wind,True,0.1,0.02
+SK,last_7,2026-12-21,2026-12-27,Bio & other renewables,True,24.2,3.77
+SK,last_7,2026-12-21,2026-12-27,Coal & lignite,False,1.7,0.27
+SK,last_7,2026-12-21,2026-12-27,Gas,False,46.7,7.27
+SK,last_7,2026-12-21,2026-12-27,Hydro,True,103.8,16.15
+SK,last_7,2026-12-21,2026-12-27,Nuclear,False,419.7,65.27
+SK,last_7,2026-12-21,2026-12-27,Oil,False,15.0,2.33
+SK,last_7,2026-12-21,2026-12-27,Other,False,20.0,3.12
+SK,last_7,2026-12-21,2026-12-27,Pumped storage,False,9.6,1.49
+SK,last_7,2026-12-21,2026-12-27,Solar,True,2.1,0.32
+SK,last_7,2026-12-21,2026-12-27,Wind,True,0.1,0.01
+EU27,prev_28,2026-11-23,2026-12-20,Battery storage,False,788.2,0.35
+EU27,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,7302.0,3.26
+EU27,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,27334.5,12.2
+EU27,prev_28,2026-11-23,2026-12-20,Gas,False,53012.1,23.67
+EU27,prev_28,2026-11-23,2026-12-20,Hydro,True,20631.7,9.21
+EU27,prev_28,2026-11-23,2026-12-20,Nuclear,False,50264.6,22.44
+EU27,prev_28,2026-11-23,2026-12-20,Oil,False,1092.7,0.49
+EU27,prev_28,2026-11-23,2026-12-20,Other,False,6038.3,2.7
+EU27,prev_28,2026-11-23,2026-12-20,Pumped storage,False,3634.8,1.62
+EU27,prev_28,2026-11-23,2026-12-20,Solar,True,9796.5,4.37
+EU27,prev_28,2026-11-23,2026-12-20,Wind,True,44083.4,19.68
+AT,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,192.4,3.99
+AT,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,0.0,0.0
+AT,prev_28,2026-11-23,2026-12-20,Gas,False,1510.1,31.31
+AT,prev_28,2026-11-23,2026-12-20,Hydro,True,1471.1,30.5
+AT,prev_28,2026-11-23,2026-12-20,Oil,False,0.0,0.0
+AT,prev_28,2026-11-23,2026-12-20,Other,False,82.0,1.7
+AT,prev_28,2026-11-23,2026-12-20,Pumped storage,False,480.9,9.97
+AT,prev_28,2026-11-23,2026-12-20,Solar,True,101.4,2.1
+AT,prev_28,2026-11-23,2026-12-20,Wind,True,985.4,20.43
+BE,prev_28,2026-11-23,2026-12-20,Battery storage,False,82.9,1.27
+BE,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,155.8,2.39
+BE,prev_28,2026-11-23,2026-12-20,Gas,False,2845.1,43.63
+BE,prev_28,2026-11-23,2026-12-20,Hydro,True,13.4,0.21
+BE,prev_28,2026-11-23,2026-12-20,Nuclear,False,1393.5,21.37
+BE,prev_28,2026-11-23,2026-12-20,Oil,False,56.7,0.87
+BE,prev_28,2026-11-23,2026-12-20,Other,False,370.1,5.67
+BE,prev_28,2026-11-23,2026-12-20,Pumped storage,False,57.9,0.89
+BE,prev_28,2026-11-23,2026-12-20,Solar,True,239.5,3.67
+BE,prev_28,2026-11-23,2026-12-20,Wind,True,1306.8,20.04
+BG,prev_28,2026-11-23,2026-12-20,Battery storage,False,287.0,7.11
+BG,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,9.8,0.24
+BG,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,1302.9,32.3
+BG,prev_28,2026-11-23,2026-12-20,Gas,False,221.9,5.5
+BG,prev_28,2026-11-23,2026-12-20,Hydro,True,276.8,6.86
+BG,prev_28,2026-11-23,2026-12-20,Nuclear,False,1305.7,32.37
+BG,prev_28,2026-11-23,2026-12-20,Other,False,2.5,0.06
+BG,prev_28,2026-11-23,2026-12-20,Pumped storage,False,14.9,0.37
+BG,prev_28,2026-11-23,2026-12-20,Solar,True,403.6,10.0
+BG,prev_28,2026-11-23,2026-12-20,Wind,True,209.2,5.19
+CY,prev_28,2026-11-23,2026-12-20,Gas,False,0.0,0.0
+CY,prev_28,2026-11-23,2026-12-20,Oil,False,300.7,85.17
+CY,prev_28,2026-11-23,2026-12-20,Solar,True,39.7,11.25
+CY,prev_28,2026-11-23,2026-12-20,Wind,True,12.6,3.58
+CZ,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,395.6,6.12
+CZ,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,2906.1,44.97
+CZ,prev_28,2026-11-23,2026-12-20,Gas,False,752.1,11.64
+CZ,prev_28,2026-11-23,2026-12-20,Hydro,True,84.2,1.3
+CZ,prev_28,2026-11-23,2026-12-20,Nuclear,False,2033.7,31.47
+CZ,prev_28,2026-11-23,2026-12-20,Oil,False,2.9,0.05
+CZ,prev_28,2026-11-23,2026-12-20,Other,False,68.2,1.05
+CZ,prev_28,2026-11-23,2026-12-20,Pumped storage,False,84.0,1.3
+CZ,prev_28,2026-11-23,2026-12-20,Solar,True,67.0,1.04
+CZ,prev_28,2026-11-23,2026-12-20,Wind,True,68.0,1.05
+DE,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,3054.8,7.65
+DE,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,10375.7,25.98
+DE,prev_28,2026-11-23,2026-12-20,Gas,False,9365.5,23.45
+DE,prev_28,2026-11-23,2026-12-20,Hydro,True,867.4,2.17
+DE,prev_28,2026-11-23,2026-12-20,Oil,False,285.8,0.72
+DE,prev_28,2026-11-23,2026-12-20,Other,False,729.7,1.83
+DE,prev_28,2026-11-23,2026-12-20,Pumped storage,False,684.0,1.71
+DE,prev_28,2026-11-23,2026-12-20,Solar,True,1308.8,3.28
+DE,prev_28,2026-11-23,2026-12-20,Wind,True,13262.7,33.21
+EE,prev_28,2026-11-23,2026-12-20,Battery storage,False,14.1,2.38
+EE,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,57.9,9.75
+EE,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,302.5,50.94
+EE,prev_28,2026-11-23,2026-12-20,Gas,False,42.8,7.21
+EE,prev_28,2026-11-23,2026-12-20,Hydro,True,0.5,0.09
+EE,prev_28,2026-11-23,2026-12-20,Other,False,10.6,1.79
+EE,prev_28,2026-11-23,2026-12-20,Solar,True,21.8,3.67
+EE,prev_28,2026-11-23,2026-12-20,Wind,True,143.5,24.17
+ES,prev_28,2026-11-23,2026-12-20,Battery storage,False,5.9,0.03
+ES,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,339.2,1.52
+ES,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,104.4,0.47
+ES,prev_28,2026-11-23,2026-12-20,Gas,False,7095.9,31.74
+ES,prev_28,2026-11-23,2026-12-20,Hydro,True,2017.7,9.02
+ES,prev_28,2026-11-23,2026-12-20,Nuclear,False,4090.1,18.29
+ES,prev_28,2026-11-23,2026-12-20,Oil,False,17.5,0.08
+ES,prev_28,2026-11-23,2026-12-20,Other,False,185.7,0.83
+ES,prev_28,2026-11-23,2026-12-20,Pumped storage,False,790.4,3.54
+ES,prev_28,2026-11-23,2026-12-20,Solar,True,3086.6,13.81
+ES,prev_28,2026-11-23,2026-12-20,Wind,True,4624.3,20.68
+FI,prev_28,2026-11-23,2026-12-20,Battery storage,False,56.3,0.75
+FI,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,836.9,11.17
+FI,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,194.4,2.6
+FI,prev_28,2026-11-23,2026-12-20,Gas,False,79.4,1.06
+FI,prev_28,2026-11-23,2026-12-20,Hydro,True,1204.6,16.08
+FI,prev_28,2026-11-23,2026-12-20,Nuclear,False,2351.8,31.4
+FI,prev_28,2026-11-23,2026-12-20,Oil,False,1.0,0.01
+FI,prev_28,2026-11-23,2026-12-20,Other,False,166.6,2.23
+FI,prev_28,2026-11-23,2026-12-20,Solar,True,5.6,0.07
+FI,prev_28,2026-11-23,2026-12-20,Wind,True,2592.6,34.62
+FR,prev_28,2026-11-23,2026-12-20,Battery storage,False,27.2,0.06
+FR,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,185.5,0.4
+FR,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,106.2,0.23
+FR,prev_28,2026-11-23,2026-12-20,Gas,False,3542.3,7.72
+FR,prev_28,2026-11-23,2026-12-20,Hydro,True,4034.6,8.8
+FR,prev_28,2026-11-23,2026-12-20,Nuclear,False,31645.3,69.01
+FR,prev_28,2026-11-23,2026-12-20,Oil,False,82.0,0.18
+FR,prev_28,2026-11-23,2026-12-20,Other,False,280.2,0.61
+FR,prev_28,2026-11-23,2026-12-20,Pumped storage,False,567.4,1.24
+FR,prev_28,2026-11-23,2026-12-20,Solar,True,1091.1,2.38
+FR,prev_28,2026-11-23,2026-12-20,Wind,True,4296.9,9.37
+GR,prev_28,2026-11-23,2026-12-20,Battery storage,False,55.5,1.18
+GR,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,239.6,5.09
+GR,prev_28,2026-11-23,2026-12-20,Gas,False,2054.2,43.65
+GR,prev_28,2026-11-23,2026-12-20,Hydro,True,260.8,5.54
+GR,prev_28,2026-11-23,2026-12-20,Oil,False,0.0,0.0
+GR,prev_28,2026-11-23,2026-12-20,Pumped storage,False,38.2,0.81
+GR,prev_28,2026-11-23,2026-12-20,Solar,True,702.2,14.92
+GR,prev_28,2026-11-23,2026-12-20,Wind,True,1355.1,28.8
+HR,prev_28,2026-11-23,2026-12-20,Battery storage,False,4.1,0.29
+HR,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,68.0,4.77
+HR,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,103.9,7.3
+HR,prev_28,2026-11-23,2026-12-20,Gas,False,373.4,26.23
+HR,prev_28,2026-11-23,2026-12-20,Hydro,True,441.0,30.98
+HR,prev_28,2026-11-23,2026-12-20,Oil,False,1.5,0.1
+HR,prev_28,2026-11-23,2026-12-20,Other,False,4.4,0.31
+HR,prev_28,2026-11-23,2026-12-20,Pumped storage,False,70.4,4.95
+HR,prev_28,2026-11-23,2026-12-20,Solar,True,34.6,2.43
+HR,prev_28,2026-11-23,2026-12-20,Wind,True,322.2,22.63
+HU,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,131.3,4.7
+HU,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,144.7,5.18
+HU,prev_28,2026-11-23,2026-12-20,Gas,False,1286.2,46.05
+HU,prev_28,2026-11-23,2026-12-20,Hydro,True,15.7,0.56
+HU,prev_28,2026-11-23,2026-12-20,Nuclear,False,946.9,33.9
+HU,prev_28,2026-11-23,2026-12-20,Oil,False,7.4,0.26
+HU,prev_28,2026-11-23,2026-12-20,Other,False,47.7,1.71
+HU,prev_28,2026-11-23,2026-12-20,Solar,True,161.5,5.78
+HU,prev_28,2026-11-23,2026-12-20,Wind,True,51.6,1.85
+IE,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,54.6,2.54
+IE,prev_28,2026-11-23,2026-12-20,Gas,False,811.3,37.72
+IE,prev_28,2026-11-23,2026-12-20,Hydro,True,53.5,2.49
+IE,prev_28,2026-11-23,2026-12-20,Oil,False,174.1,8.09
+IE,prev_28,2026-11-23,2026-12-20,Other,False,6.9,0.32
+IE,prev_28,2026-11-23,2026-12-20,Pumped storage,False,20.6,0.96
+IE,prev_28,2026-11-23,2026-12-20,Solar,True,0.0,0.0
+IE,prev_28,2026-11-23,2026-12-20,Wind,True,1030.2,47.89
+IT,prev_28,2026-11-23,2026-12-20,Battery storage,False,136.9,0.63
+IT,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,860.2,3.95
+IT,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,3.4,0.02
+IT,prev_28,2026-11-23,2026-12-20,Gas,False,13724.3,62.95
+IT,prev_28,2026-11-23,2026-12-20,Hydro,True,1464.9,6.72
+IT,prev_28,2026-11-23,2026-12-20,Oil,False,0.1,0.0
+IT,prev_28,2026-11-23,2026-12-20,Other,False,1512.5,6.94
+IT,prev_28,2026-11-23,2026-12-20,Pumped storage,False,167.4,0.77
+IT,prev_28,2026-11-23,2026-12-20,Solar,True,1479.0,6.78
+IT,prev_28,2026-11-23,2026-12-20,Wind,True,2452.6,11.25
+LT,prev_28,2026-11-23,2026-12-20,Battery storage,False,39.8,5.28
+LT,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,13.8,1.84
+LT,prev_28,2026-11-23,2026-12-20,Gas,False,46.2,6.13
+LT,prev_28,2026-11-23,2026-12-20,Hydro,True,23.2,3.07
+LT,prev_28,2026-11-23,2026-12-20,Other,False,124.1,16.46
+LT,prev_28,2026-11-23,2026-12-20,Pumped storage,False,40.5,5.38
+LT,prev_28,2026-11-23,2026-12-20,Solar,True,17.7,2.35
+LT,prev_28,2026-11-23,2026-12-20,Wind,True,448.4,59.48
+LU,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,16.7,19.5
+LU,prev_28,2026-11-23,2026-12-20,Gas,False,4.4,5.18
+LU,prev_28,2026-11-23,2026-12-20,Hydro,True,4.9,5.78
+LU,prev_28,2026-11-23,2026-12-20,Other,False,7.4,8.66
+LU,prev_28,2026-11-23,2026-12-20,Solar,True,5.9,6.94
+LU,prev_28,2026-11-23,2026-12-20,Wind,True,46.2,53.94
+LV,prev_28,2026-11-23,2026-12-20,Battery storage,False,4.1,0.54
+LV,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,20.2,2.7
+LV,prev_28,2026-11-23,2026-12-20,Gas,False,403.5,53.76
+LV,prev_28,2026-11-23,2026-12-20,Hydro,True,206.1,27.46
+LV,prev_28,2026-11-23,2026-12-20,Other,False,11.3,1.5
+LV,prev_28,2026-11-23,2026-12-20,Solar,True,22.3,2.97
+LV,prev_28,2026-11-23,2026-12-20,Wind,True,83.0,11.07
+NL,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,255.4,2.58
+NL,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,1980.6,19.98
+NL,prev_28,2026-11-23,2026-12-20,Gas,False,4310.9,43.48
+NL,prev_28,2026-11-23,2026-12-20,Hydro,True,0.0,0.0
+NL,prev_28,2026-11-23,2026-12-20,Nuclear,False,325.6,3.28
+NL,prev_28,2026-11-23,2026-12-20,Other,False,925.1,9.33
+NL,prev_28,2026-11-23,2026-12-20,Solar,True,5.8,0.06
+NL,prev_28,2026-11-23,2026-12-20,Wind,True,2110.4,21.29
+PL,prev_28,2026-11-23,2026-12-20,Battery storage,False,14.1,0.1
+PL,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,331.0,2.26
+PL,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,8794.3,60.03
+PL,prev_28,2026-11-23,2026-12-20,Gas,False,2099.4,14.33
+PL,prev_28,2026-11-23,2026-12-20,Hydro,True,83.2,0.57
+PL,prev_28,2026-11-23,2026-12-20,Oil,False,127.9,0.87
+PL,prev_28,2026-11-23,2026-12-20,Other,False,249.0,1.7
+PL,prev_28,2026-11-23,2026-12-20,Pumped storage,False,106.7,0.73
+PL,prev_28,2026-11-23,2026-12-20,Solar,True,422.5,2.88
+PL,prev_28,2026-11-23,2026-12-20,Wind,True,2422.0,16.53
+PT,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,219.7,5.84
+PT,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,0.0,0.0
+PT,prev_28,2026-11-23,2026-12-20,Gas,False,779.7,20.72
+PT,prev_28,2026-11-23,2026-12-20,Hydro,True,1058.7,28.14
+PT,prev_28,2026-11-23,2026-12-20,Other,False,12.9,0.34
+PT,prev_28,2026-11-23,2026-12-20,Pumped storage,False,450.2,11.96
+PT,prev_28,2026-11-23,2026-12-20,Solar,True,356.3,9.47
+PT,prev_28,2026-11-23,2026-12-20,Wind,True,885.3,23.53
+RO,prev_28,2026-11-23,2026-12-20,Battery storage,False,60.4,1.35
+RO,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,43.8,0.98
+RO,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,385.7,8.62
+RO,prev_28,2026-11-23,2026-12-20,Gas,False,1178.9,26.34
+RO,prev_28,2026-11-23,2026-12-20,Hydro,True,879.1,19.64
+RO,prev_28,2026-11-23,2026-12-20,Nuclear,False,820.2,18.32
+RO,prev_28,2026-11-23,2026-12-20,Solar,True,160.7,3.59
+RO,prev_28,2026-11-23,2026-12-20,Wind,True,946.9,21.16
+SE,prev_28,2026-11-23,2026-12-20,Gas,False,1.0,0.01
+SE,prev_28,2026-11-23,2026-12-20,Hydro,True,5743.4,39.59
+SE,prev_28,2026-11-23,2026-12-20,Nuclear,False,3184.4,21.95
+SE,prev_28,2026-11-23,2026-12-20,Other,False,1140.2,7.86
+SE,prev_28,2026-11-23,2026-12-20,Solar,True,13.1,0.09
+SE,prev_28,2026-11-23,2026-12-20,Wind,True,4426.0,30.51
+SI,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,18.3,1.47
+SI,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,325.2,26.16
+SI,prev_28,2026-11-23,2026-12-20,Gas,False,136.9,11.01
+SI,prev_28,2026-11-23,2026-12-20,Hydro,True,233.5,18.79
+SI,prev_28,2026-11-23,2026-12-20,Nuclear,False,472.2,37.99
+SI,prev_28,2026-11-23,2026-12-20,Oil,False,0.3,0.03
+SI,prev_28,2026-11-23,2026-12-20,Other,False,0.2,0.02
+SI,prev_28,2026-11-23,2026-12-20,Pumped storage,False,18.5,1.49
+SI,prev_28,2026-11-23,2026-12-20,Solar,True,36.8,2.96
+SI,prev_28,2026-11-23,2026-12-20,Wind,True,0.9,0.07
+SK,prev_28,2026-11-23,2026-12-20,Bio & other renewables,True,95.6,3.77
+SK,prev_28,2026-11-23,2026-12-20,Coal & lignite,False,10.3,0.41
+SK,prev_28,2026-11-23,2026-12-20,Gas,False,346.5,13.68
+SK,prev_28,2026-11-23,2026-12-20,Hydro,True,193.4,7.63
+SK,prev_28,2026-11-23,2026-12-20,Nuclear,False,1695.2,66.91
+SK,prev_28,2026-11-23,2026-12-20,Oil,False,34.8,1.37
+SK,prev_28,2026-11-23,2026-12-20,Other,False,101.3,4.0
+SK,prev_28,2026-11-23,2026-12-20,Pumped storage,False,42.9,1.69
+SK,prev_28,2026-11-23,2026-12-20,Solar,True,13.0,0.51
+SK,prev_28,2026-11-23,2026-12-20,Wind,True,0.5,0.02
